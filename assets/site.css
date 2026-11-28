@@ -7,3 +7,34 @@
 @media(max-width:700px){.wrap{width:calc(100% - 30px)}.nav{height:66px}.menu-toggle{display:block}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#0c1014;border-bottom:1px solid var(--line);padding:9px 20px 15px;flex-direction:column;align-items:stretch;gap:0}.nav-links.is-open{display:flex}.nav-links a{padding:12px 2px;border-bottom:1px solid #ffffff14;font-size:10px}.hero{min-height:0}.hero-grid{grid-template-columns:1fr;padding:66px 0;gap:40px}.hero h1{font-size:clamp(67px,15vw,91px)}.arena-card{max-width:100%}.section{padding:56px 0}.section-head{display:block}.section-head>p{margin-top:12px}.feature-grid{grid-template-columns:1fr}.event-row{grid-template-columns:48px 1fr;gap:12px}.event-status{grid-column:2}.cta-inner{display:block}.cta-inner .button{margin-top:18px}.form-body{padding:18px}.form-grid{grid-template-columns:1fr}.form-section,.field.wide,.form-submit{grid-column:auto}.form-head{align-items:flex-start;flex-direction:column;gap:4px}.owner-card{align-items:flex-start}.footer-top{display:block}.footer-note{text-align:left;margin-top:12px}.footer-bottom{flex-direction:column}.manager-panel{padding:13px}.manager-top{align-items:flex-start}.manager-title{font-size:27px}.manager-actions{flex-direction:column}.manager-stats{gap:7px}.manager-stat{padding:11px}.manager-stat strong{font-size:27px}.manager-stat span{font-size:7px}.manager-toolbar{display:block}.manager-toolbar input{max-width:100%;margin-bottom:7px}}
 @media(max-width:440px){.success-box{padding:30px 18px}.success-box h1{font-size:46px}.entry-card{grid-template-columns:1fr}.entry-controls{grid-column:auto}.manager-top{display:block}.manager-actions{flex-direction:row;margin-top:10px}.manager-actions .button{flex:1;padding:10px 7px;font-size:8px}.gateway-actions{flex-direction:column}.manager-stats{grid-template-columns:1fr 1fr}.manager-stat:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Official crest placements and animated form states */
+.brand-mark{width:52px;height:52px;min-width:52px;padding:0;display:block;overflow:hidden;background:#050607;border:1px solid #5c3430;border-radius:7px;clip-path:none;box-shadow:0 4px 18px #e34b3520;cursor:pointer}
+.brand-mark .brand-logo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .25s ease}
+.brand-mark:hover .brand-logo{transform:scale(1.09)}
+.brand a.brand-mark{flex-shrink:0}.brand button.brand-mark{appearance:none}
+.hero-logo-wrap{width:100%;max-width:490px;justify-self:end;overflow:hidden;background:#050607;border:1px solid #6c3931;box-shadow:12px 12px 0 #8d302766;animation:crestArrival .7s ease both}
+.hero-logo{display:block;width:100%;height:auto}
+.footer-logo{display:block;width:148px;max-width:100%;height:auto;margin-bottom:12px;border:1px solid #34383d;box-shadow:0 5px 20px #0008}
+.about-logo-banner{width:min(620px,100%);margin:0 auto 26px;overflow:hidden;border:1px solid #453a36;box-shadow:8px 8px 0 #7f2c2366;background:#050607}
+.about-logo-banner img{display:block;width:100%;height:auto}
+.success-logo{display:block;width:150px;max-width:62%;height:auto;margin:0 auto 18px;border:1px solid #45403b;box-shadow:0 8px 25px #0007}
+.form-shell{animation:formEntrance .55s cubic-bezier(.2,.75,.25,1) both}
+.form-submit .button[disabled]{opacity:.8;cursor:wait;position:relative}
+.form-submit .button[disabled]::before{content:"";width:13px;height:13px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:formSpin .7s linear infinite;display:inline-block}
+.success-box{animation:formEntrance .55s cubic-bezier(.2,.75,.25,1) both}
+.success-mark{animation:successPop .55s cubic-bezier(.2,.85,.25,1.25) both;box-shadow:0 0 22px #b7d88b30}
+.email-status{min-height:18px;color:#aeb8a8;font-size:10px}
+.contact-form-shell{margin-top:24px}
+.contact-success{max-width:800px;margin:24px 0 0;padding:26px;text-align:center;background:#12181d;border:1px solid #49523f;box-shadow:8px 8px 0 #536a3866}
+.contact-success h2{font:900 31px var(--head);text-transform:uppercase;margin:8px 0 4px}
+.contact-success p{color:#b3bbb0;font-size:11px;margin:0}
+.contact-success .success-mark{margin:0 auto 13px}
+.contact-success[hidden]{display:none}
+@keyframes crestArrival{from{opacity:0;transform:translateY(13px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes formEntrance{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes formSpin{to{transform:rotate(360deg)}}
+@keyframes successPop{0%{opacity:0;transform:scale(.55) rotate(-18deg)}70%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@media(max-width:700px){.brand-mark{width:47px;height:47px;min-width:47px}.hero-logo-wrap{justify-self:stretch;max-width:100%;box-shadow:7px 7px 0 #8d302766}.footer-logo{width:125px}}
+@media(prefers-reduced-motion:reduce){.brand-mark .brand-logo,.hero-logo-wrap,.form-shell,.success-box,.success-mark{animation:none!important;transition:none!important}}
