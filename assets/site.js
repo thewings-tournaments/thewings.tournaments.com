@@ -20,6 +20,20 @@
 
   const form = document.querySelector("#registration");
   if (form) {
+    const eventSelect = form.querySelector("#tournament");
+    const formatSelect = form.querySelector("#format");
+    const eventFormats = {
+      "BR Solo":"Solo",
+      "BR Duo":"Duo",
+      "BR Squad":"Squad",
+      "Clash Squad":"Squad"
+    };
+    if (eventSelect && formatSelect) {
+      eventSelect.addEventListener("change", () => {
+        const mapped = eventFormats[eventSelect.value];
+        if (mapped) formatSelect.value = mapped;
+      });
+    }
     form.addEventListener("submit", event => {
       event.preventDefault();
       const error = document.querySelector("#form-error");
@@ -28,14 +42,20 @@
       const phone = String(data.whatsapp || "").trim();
       const format = String(data.format || "");
       const members = String(data.members || "").trim();
+      const email = String(data.email || "").trim();
       const showError = message => {
         error.textContent = message;
         error.style.display = "block";
         error.scrollIntoView({behavior:"smooth",block:"center"});
       };
       error.style.display = "none";
+      if (!data.tournament) return showError("Choose the tournament format you are interested in.");
+      if (!format) return showError("Select your team format.");
+      if (!String(data.ign || "").trim()) return showError("Enter your Free Fire in-game name.");
       if (!/^[0-9]{6,15}$/.test(uid)) return showError("Enter a valid Free Fire UID containing 6 to 15 digits.");
       if (phone.replace(/[^\d]/g,"").length < 8) return showError("Enter a valid WhatsApp contact number.");
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Enter a valid email address, or leave the email field blank.");
+      if (eventFormats[data.tournament] && eventFormats[data.tournament] !== format) return showError("The selected team format does not match the tournament format.");
       if (format === "Solo" && members) return showError("For Solo interest, leave teammate details blank.");
       if ((format === "Duo" || format === "Squad") && !members) return showError("Add your teammate details for Duo or Squad interest.");
       const record = {...data, submittedAt:new Date().toISOString(), previewOnly:true};
