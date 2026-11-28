@@ -18,11 +18,7 @@ Under Project Settings → Environment Variables, add:
 - SESSION_SECRET — a random secret with at least 32 characters.
 - IP_HASH_SECRET — a separate random secret with at least 32 characters.
 
-Optional email alert settings:
-- RESEND_API_KEY — API key from your Resend account.
-- RESEND_FROM_EMAIL — a sender address verified with Resend.
-
-Entry alerts, when Resend is configured, go to thewings.tournaments@gmail.com. Without the optional email settings, entries are still saved in the manager panel, but no email alert is sent.
+Form email delivery uses the Web3Forms access key embedded in the public player-entry and contact forms. Web3Forms is called from the browser after the entry has been stored in the manager database. This access key is intended for browser-side form submissions; never place Supabase or manager secrets in the page.
 
 Generate secrets on your own computer with: openssl rand -hex 32
 Never commit real keys or access codes to GitHub and never send them through chat.

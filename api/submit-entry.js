@@ -22,15 +22,7 @@ module.exports=async function(req,res){
   const reference="TW-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+crypto.randomBytes(3).toString("hex").toUpperCase();
   const inserted=await db("tournament_entries?select=id,reference,created_at",{method:"POST",prefer:"return=representation",body:[{reference,tournament,format:formats[tournament],full_name,team,ign,uid,whatsapp,email,teammates,notes,status:"pending"}]});
   if(!Array.isArray(inserted)||!inserted[0])throw new Error("ENTRY_SAVE_FAILED");
-  let notificationSent=false;
-  if(process.env.RESEND_API_KEY&&process.env.RESEND_FROM_EMAIL){
-   try{
-    const text=["New THE WINGS TOURNAMENTS entry","Reference: "+reference,"Player: "+full_name,"IGN: "+ign,"UID: "+uid,"Tournament: "+tournament,"Team: "+(team||"Not supplied"),"WhatsApp: "+whatsapp,"Email: "+(email||"Not supplied"),"Teammates: "+(teammates||"Not supplied"),"Notes: "+(notes||"Not supplied")].join("\n");
-    const mail=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.RESEND_FROM_EMAIL,to:["thewings.tournaments@gmail.com"],subject:"New tournament entry · "+reference,text,reply_to:email||undefined})});
-    notificationSent=mail.ok;
-   }catch(_){notificationSent=false}
-  }
-  return json(res,201,{ok:true,reference,notificationSent});
+  return json(res,201,{ok:true,reference});
  }catch(err){
   if(err.message==="DATABASE_NOT_CONFIGURED"||err.message==="SESSION_SECRET_NOT_CONFIGURED")return json(res,503,{error:"Tournament entries are not connected yet. Please contact the tournament team."});
   return json(res,500,{error:"We could not save your entry right now. Please try again later."});

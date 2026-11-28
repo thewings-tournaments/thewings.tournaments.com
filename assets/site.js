@@ -28,13 +28,63 @@ if(form){
    var response=await fetch("/api/submit-entry",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify(payload)});
    var result=await response.json().catch(function(){return {};});
    if(!response.ok)throw new Error(result.error||"We could not submit your entry. Please try again.");
-   try{sessionStorage.setItem("wingsEntryReference",result.reference||"ENTRY RECEIVED");}catch(e){}
+   var reference=result.reference||"ENTRY RECEIVED";
+   var emailSent=false;
+   try{
+    var emailData=new FormData(form);
+    emailData.set("access_key","89494083-e938-47c9-8a3a-e56e018b6620");
+    emailData.set("subject","New tournament entry | "+reference);
+    emailData.set("from_name","THE WINGS TOURNAMENTS");
+    emailData.delete("website");
+    var emailResponse=await fetch("https://api.web3forms.com/submit",{method:"POST",body:emailData});
+    var emailResult=await emailResponse.json().catch(function(){return {};});
+    emailSent=emailResponse.ok&&emailResult.success===true;
+   }catch(mailError){emailSent=false;}
+   try{
+    sessionStorage.setItem("wingsEntryReference",reference);
+    sessionStorage.setItem("wingsEntryEmailStatus",emailSent?"sent":"failed");
+   }catch(e){}
    window.location.href="thank-you.html";
   }catch(err){fail(err.message||"Connection issue. Please try again.");submit.disabled=false;submit.textContent="Submit tournament entry ↗";}
  });
 }
+
+var contactForm=$("#contact-form");
+if(contactForm){
+ var contactSubmit=$("#contact-submit"),contactError=$("#contact-form-error"),contactSuccess=$("#contact-success");
+ contactForm.addEventListener("submit",async function(event){
+  event.preventDefault();contactError.style.display="none";
+  var d=new FormData(contactForm);
+  if(String(d.get("name")||"").trim().length<2){contactError.textContent="Please enter your name.";contactError.style.display="block";return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.get("email")||"").trim())){contactError.textContent="Please enter a valid email address.";contactError.style.display="block";return;}
+  if(String(d.get("subject_line")||"").trim().length<3){contactError.textContent="Please enter a subject.";contactError.style.display="block";return;}
+  if(String(d.get("message")||"").trim().length<8){contactError.textContent="Please write a little more in your message.";contactError.style.display="block";return;}
+  d.set("access_key","89494083-e938-47c9-8a3a-e56e018b6620");
+  d.set("subject","Website enquiry | "+String(d.get("subject_line")||""));
+  d.set("from_name","THE WINGS TOURNAMENTS");
+  d.delete("subject_line");
+  contactSubmit.disabled=true;contactSubmit.textContent="Sending message…";
+  try{
+   var response=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d});
+   var result=await response.json().catch(function(){return {};});
+   if(!response.ok||result.success!==true)throw new Error(result.message||"The message could not be sent. Please try again.");
+   contactForm.hidden=true;contactSuccess.hidden=false;contactSuccess.classList.add("is-visible");
+   contactSuccess.scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(err){
+   contactError.textContent=err.message||"Connection problem. Please try again.";
+   contactError.style.display="block";
+   contactSubmit.disabled=false;contactSubmit.textContent="Send message ↗";
+  }
+ });
+}
+
 var reference=$("#entry-reference");
-if(reference){try{reference.textContent=sessionStorage.getItem("wingsEntryReference")||"ENTRY RECEIVED";}catch(e){}}
+if(reference){
+ try{reference.textContent=sessionStorage.getItem("wingsEntryReference")||"ENTRY RECEIVED";}catch(e){}
+ var emailStatus=$("#entry-email-status"),mailState="";
+ try{mailState=sessionStorage.getItem("wingsEntryEmailStatus")||"";}catch(e){}
+ if(emailStatus)emailStatus.textContent=mailState==="sent"?"Email notification successfully sent to the tournament inbox.":mailState==="failed"?"Your entry is saved for manager review, but email delivery could not be confirmed. Please do not submit the same entry again.":"";
+}
 var trigger=$("#manager-trigger"),gateway=$("#manager-gateway"),panel=$("#manager-panel");
 if(!trigger||!gateway||!panel)return;
 var clicks=0,lastClick=0,entries=[];
