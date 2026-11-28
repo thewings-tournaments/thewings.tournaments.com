@@ -1,0 +1,40 @@
+# THE WINGS TOURNAMENTS — backend setup
+
+The website uses a server-side API and a private Supabase database. The browser never receives the Supabase secret key or Ahmed Raza's manager access code.
+
+## 1. Create the database
+1. Create a Supabase project.
+2. Open SQL Editor.
+3. Run the complete file at database/schema.sql.
+
+## 2. Deploy with API support
+This repository contains Vercel serverless API routes in the api folder. Deploy the repository to Vercel and connect it to this GitHub repository. GitHub Pages is static hosting and cannot execute these API routes.
+
+## 3. Add Vercel Environment Variables
+Under Project Settings → Environment Variables, add:
+- SUPABASE_URL — your Supabase project URL.
+- SUPABASE_SECRET_KEY — your Supabase sb_secret_ key. Keep it server-only.
+- MANAGER_ACCESS_CODE — a private code of at least 12 characters.
+- SESSION_SECRET — a random secret with at least 32 characters.
+- IP_HASH_SECRET — a separate random secret with at least 32 characters.
+
+Optional email alert settings:
+- RESEND_API_KEY — API key from your Resend account.
+- RESEND_FROM_EMAIL — a sender address verified with Resend.
+
+Entry alerts, when Resend is configured, go to thewings.tournaments@gmail.com. Without the optional email settings, entries are still saved in the manager panel, but no email alert is sent.
+
+Generate secrets on your own computer with: openssl rand -hex 32
+Never commit real keys or access codes to GitHub and never send them through chat.
+
+## 4. Redeploy
+After adding the variables, create a new Vercel deployment. Test one entry, then log in to the manager panel and confirm that the entry appears.
+
+## Manager entrance
+On the homepage, click the small TW emblem 14 times in a row. Every click must happen less than one second after the previous click. A gap of one second or more resets the counter to zero. Select Ahmed Raza and enter the manager access code.
+
+## Slot booking
+Entries arrive as Pending. In the manager panel choose a status and enter a slot number to confirm and book it. The database prevents the same slot number from being confirmed twice in the same tournament format. Changing an entry to Pending, Waitlisted or Rejected releases its slot.
+
+## Important
+The GitHub repository now contains application code and the database schema. Live form storage and manager login are not active until the Supabase SQL is run, Vercel is deployed and the environment variables are configured. Do not use the manager panel for real entries before those steps are complete.

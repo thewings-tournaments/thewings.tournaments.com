@@ -1,0 +1,9 @@
+{
+  "name": "the-wings-tournaments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THE WINGS TOURNAMENTS player entry and manager slot panel",
+  "engines": {
+    "node": ">=20"
+  }
+}
