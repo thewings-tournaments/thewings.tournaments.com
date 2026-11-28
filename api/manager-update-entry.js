@@ -6,7 +6,7 @@ module.exports=async function(req,res){
  if(!sameOrigin(req))return json(res,403,{error:"Request rejected."});
  if(!managerSession(req))return json(res,401,{error:"Manager session required."});
  const d=body(req)||{},id=String(d.id||""),status=String(d.status||"");
- const slot=d.slotNumber===null||d.slotNumber===""?null:Number(d.slotNumber);
+ const slot=status==="confirmed"?(d.slotNumber===null||d.slotNumber===""?null:Number(d.slotNumber)):null;
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return json(res,400,{error:"Invalid entry reference."});
  if(!["pending","confirmed","waitlisted","rejected"].includes(status))return json(res,400,{error:"Invalid entry status."});
  if(slot!==null&&(!Number.isInteger(slot)||slot<1||slot>9999))return json(res,400,{error:"Slot number must be between 1 and 9999."});
