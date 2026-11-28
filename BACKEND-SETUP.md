@@ -14,7 +14,7 @@ This repository contains Vercel serverless API routes in the api folder. Deploy 
 Under Project Settings → Environment Variables, add:
 - SUPABASE_URL — your Supabase project URL.
 - SUPABASE_SECRET_KEY — your Supabase sb_secret_ key. Keep it server-only.
-- MANAGER_ACCESS_CODE — a private code of at least 12 characters.
+- MANAGER_ACCESS_CODE — the manager's six-digit numeric access code. Set it only in Vercel Environment Variables; do not put its value in GitHub files.
 - SESSION_SECRET — a random secret with at least 32 characters.
 - IP_HASH_SECRET — a separate random secret with at least 32 characters.
 
@@ -27,7 +27,7 @@ Never commit real keys or access codes to GitHub and never send them through cha
 After adding the variables, create a new Vercel deployment. Test one entry, then log in to the manager panel and confirm that the entry appears.
 
 ## Manager entrance
-On the homepage, click the small TW emblem 14 times in a row. Every click must happen less than one second after the previous click. A gap of one second or more resets the counter to zero. Select Ahmed Raza and enter the manager access code.
+On the homepage, click the Founder & Owner credit card (the card showing Ammar Talib and Ahmed Raza) 14 times continuously. Every click must happen less than one second after the previous click. A gap of one second or more resets the counter to zero. Select Ahmed Raza and enter the six-digit access code configured privately in Vercel.
 
 ## Slot booking
 Entries arrive as Pending. In the manager panel choose a status and enter a slot number to confirm and book it. The database prevents the same slot number from being confirmed twice in the same tournament format. Changing an entry to Pending, Waitlisted or Rejected releases its slot.

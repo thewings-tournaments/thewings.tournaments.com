@@ -7,7 +7,7 @@ module.exports=async function(req,res){
  const d=body(req)||{},name=String(d.managerName||"").trim(),code=String(d.accessCode||"");
  if(name!=="Ahmed Raza"||!code)return json(res,401,{error:"Access denied."});
  const expected=process.env.MANAGER_ACCESS_CODE;
- if(!expected||expected.length<12||!process.env.SESSION_SECRET||process.env.SESSION_SECRET.length<32)return json(res,503,{error:"Manager security is not configured yet. Please contact the site owner."});
+ if(!expected||!/^[0-9]{6}$/.test(expected)||!process.env.SESSION_SECRET||process.env.SESSION_SECRET.length<32)return json(res,503,{error:"Manager security is not configured yet. Please contact the site owner."});
  try{
   if(!await rateLimit("consume_manager_login_attempt",req))return json(res,429,{error:"Too many attempts. Access is temporarily locked. Try again later."});
   if(!compareSecret(code,expected))return json(res,401,{error:"Incorrect access code."});

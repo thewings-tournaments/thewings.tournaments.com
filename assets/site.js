@@ -106,9 +106,23 @@ var selectStep=$('[data-gateway-step="select"]',gateway),codeStep=$('[data-gatew
 var loginForm=$("#manager-login-form"),codeInput=$("#manager-code"),loginButton=$("#manager-login-button"),gateError=$("#gate-error"),entryList=$("#entry-list"),managerMessage=$("#manager-message");
 function openGateway(){gateway.hidden=false;selectStep.hidden=false;codeStep.hidden=true;gateError.textContent="";codeInput.value="";}
 function closeGateway(){gateway.hidden=true;selectStep.hidden=false;codeStep.hidden=true;}
-trigger.addEventListener("click",function(){
- var now=Date.now();if(now-lastClick>=1000)clicks=0;lastClick=now;clicks++;
- if(clicks===14){clicks=0;lastClick=0;openGateway();}
+function countManagerClick(){
+ var now=Date.now();
+ if(now-lastClick>=1000)clicks=0;
+ lastClick=now;
+ clicks++;
+ if(clicks===14){
+  clicks=0;lastClick=0;openGateway();
+  var firstOption=$("#select-ahmed");
+  if(firstOption)firstOption.focus();
+ }
+}
+trigger.addEventListener("click",countManagerClick);
+trigger.addEventListener("keydown",function(event){
+ if(event.key==="Enter"||event.key===" "){
+  event.preventDefault();
+  countManagerClick();
+ }
 });
 $("#gateway-close").addEventListener("click",closeGateway);
 gateway.addEventListener("click",function(e){if(e.target===gateway)closeGateway();});

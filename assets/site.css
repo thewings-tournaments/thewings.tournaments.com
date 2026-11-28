@@ -121,3 +121,35 @@
  .footer-credits span{font-size:6px}
  .footer-credits strong{font-size:8px}
 }
+
+
+/* Secure manager entrance is attached to the visible founder-credit card */
+.hero-meta[role="button"]{
+  display:grid;
+  gap:8px;
+  width:min(100%,360px);
+  margin-top:25px;
+  padding:13px 15px;
+  border:1px solid #ffffff24;
+  border-left:2px solid var(--orange);
+  border-top:1px solid #ffffff24;
+  border-radius:2px;
+  background:linear-gradient(105deg,#171c21d9,#101419b8);
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .18s ease,background .18s ease,transform .18s ease;
+}
+.hero-meta[role="button"]:hover{
+  border-color:#ff9b3870;
+  border-left-color:var(--orange);
+  background:linear-gradient(105deg,#20252bdc,#12171dbd);
+}
+.hero-meta[role="button"]:active{transform:translateY(1px)}
+.hero-meta[role="button"]:focus-visible{
+  outline:2px solid var(--orange);
+  outline-offset:4px;
+}
+@media(max-width:700px){
+ .hero-meta[role="button"]{width:100%;max-width:360px}
+}
