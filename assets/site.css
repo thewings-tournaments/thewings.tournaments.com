@@ -80,3 +80,44 @@
 @media(prefers-reduced-motion:reduce){
   .hero-logo-wrap.hero-emblem{animation:none!important}
 }
+
+
+/* Final brand credits, responsive entry navigation and consistent form polish */
+.hero-meta{display:grid;grid-template-columns:1fr;gap:8px}
+.credit-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px}
+.credit-line span{font:700 8px var(--mono);letter-spacing:1.1px;color:var(--orange)}
+.credit-line strong{font:800 11px var(--mono);letter-spacing:.6px;color:var(--white)}
+.footer-credits{display:flex;flex-wrap:wrap;gap:22px;margin-top:12px}
+.footer-credits>div{display:grid;gap:2px}
+.footer-credits span{font:700 7px var(--mono);letter-spacing:1px;color:var(--orange)}
+.footer-credits strong{font:700 9px var(--mono);letter-spacing:.7px;color:#f4f2eb}
+.manager-credit-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 21px;margin:12px 0 25px;background:#131920;border:1px solid #343e47;border-left:3px solid var(--orange)}
+.manager-credit-card>div{display:grid;gap:3px;min-width:160px}
+.manager-credit-card span{font:700 8px var(--mono);letter-spacing:1.5px;color:var(--orange)}
+.manager-credit-card strong{font:900 24px var(--head);color:var(--white);line-height:1}
+.manager-credit-card small{font:600 8px var(--mono);letter-spacing:1px;color:#96a0a7}
+.manager-credit-card p{max-width:400px;margin:0;font-size:10px;line-height:1.7;color:#aeb6bc}
+.mobile-nav-entry{display:none}
+.field input::placeholder,.field textarea::placeholder{color:#727e87;opacity:1}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#63717b}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.form-submit .button:disabled{opacity:.68;transform:none}
+.event-row{transition:background .18s ease,padding .18s ease}
+.event-row:hover{background:#ffffff06}
+.site-header .brand-name:hover{color:var(--white)}
+.site-footer a:focus-visible,.nav-links a:focus-visible{outline-offset:4px}
+@media(max-width:700px){
+ .nav-links a.mobile-nav-entry{display:flex;align-items:center;justify-content:center;margin-top:12px;padding:13px 15px;border:1px solid var(--red);background:var(--red);color:#fff;font:800 9px var(--mono);letter-spacing:1px;text-transform:uppercase}
+ .nav-links a.mobile-nav-entry:hover{background:var(--orange);border-color:var(--orange);color:#17120d}
+ .manager-credit-card{display:block}
+ .manager-credit-card p{margin-top:11px}
+ .footer-credits{gap:17px}
+}
+@media(max-width:440px){
+ .credit-line{gap:6px}
+ .credit-line span{font-size:7px}
+ .credit-line strong{font-size:9px}
+ .footer-credits{gap:13px}
+ .footer-credits span{font-size:6px}
+ .footer-credits strong{font-size:8px}
+}

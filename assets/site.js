@@ -119,6 +119,7 @@ loginForm.addEventListener("submit",async function(e){
  try{
   var response=await fetch("/api/manager-login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify({managerName:"Ahmed Raza",accessCode:codeInput.value})});
   var result=await response.json().catch(function(){return {};});
+  if(response.status===404)throw new Error("The secure manager backend is not connected to this GitHub Pages site yet. Vercel and Supabase setup is required before Ahmed Raza can log in.");
   if(!response.ok)throw new Error(result.error||"Access denied.");
   codeInput.value="";closeGateway();panel.hidden=false;document.body.style.overflow="hidden";await loadEntries();
  }catch(err){gateError.textContent=err.message||"Access denied.";codeInput.value="";codeInput.focus();}
@@ -136,6 +137,7 @@ async function loadEntries(){
   var response=await fetch("/api/manager-entries",{method:"GET",credentials:"same-origin",cache:"no-store"});
   var result=await response.json().catch(function(){return {};});
   if(response.status===401){panel.hidden=true;document.body.style.overflow="";openGateway();throw new Error("Manager session expired. Please verify again.");}
+  if(response.status===404)throw new Error("Manager API unavailable on GitHub Pages. The secure backend must be deployed to Vercel.");
   if(!response.ok)throw new Error(result.error||"Could not load entries.");
   entries=Array.isArray(result.entries)?result.entries:[];managerMessage.textContent="Entries updated.";updateStats();renderEntries();
  }catch(err){
