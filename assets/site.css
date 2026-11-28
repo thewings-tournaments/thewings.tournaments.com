@@ -38,3 +38,45 @@
 @keyframes successPop{0%{opacity:0;transform:scale(.55) rotate(-18deg)}70%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
 @media(max-width:700px){.brand-mark{width:47px;height:47px;min-width:47px}.hero-logo-wrap{justify-self:stretch;max-width:100%;box-shadow:7px 7px 0 #8d302766}.footer-logo{width:125px}}
 @media(prefers-reduced-motion:reduce){.brand-mark .brand-logo,.hero-logo-wrap,.form-shell,.success-box,.success-mark{animation:none!important;transition:none!important}}
+
+
+/* Homepage: use only the mascot crest, not the full wordmark artwork */
+.hero-logo-wrap.hero-emblem{
+  width:100%;
+  max-width:520px;
+  aspect-ratio:3 / 1;
+  height:auto;
+  min-height:0;
+  position:relative;
+  justify-self:end;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 54%,#9c2c2538 0%,#3d19151c 48%,transparent 76%);
+  border:0;
+  box-shadow:none;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);
+  animation:crestArrival .7s ease both;
+}
+.hero-logo-wrap.hero-emblem .hero-logo{
+  display:block;
+  position:absolute;
+  inset:0 auto auto 0;
+  width:100%;
+  max-width:none;
+  height:auto;
+  object-fit:cover;
+  object-position:center top;
+  mix-blend-mode:screen;
+  filter:drop-shadow(0 10px 24px #e34b3525);
+}
+@media(max-width:700px){
+  .hero-logo-wrap.hero-emblem{
+    width:100%;
+    max-width:440px;
+    justify-self:center;
+    aspect-ratio:2.8 / 1;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-logo-wrap.hero-emblem{animation:none!important}
+}
