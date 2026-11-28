@@ -25,24 +25,32 @@ if(form){
   var payload={tournament:String(d.tournament||"").trim(),fullName:String(d.fullName||"").trim(),team:String(d.team||"").trim(),ign:String(d.ign||"").trim(),uid:String(d.uid||"").trim(),whatsapp:String(d.whatsapp||"").trim(),email:String(d.email||"").trim(),teammates:String(d.teammates||"").trim(),notes:String(d.notes||"").trim(),website:String(d.website||"").trim()};
   submit.disabled=true;submit.textContent="Submitting entry…";
   try{
-   var response=await fetch("/api/submit-entry",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify(payload)});
-   var result=await response.json().catch(function(){return {};});
-   if(!response.ok)throw new Error(result.error||"We could not submit your entry. Please try again.");
-   var reference=result.reference||"ENTRY RECEIVED";
-   var emailSent=false;
-   try{
-    var emailData=new FormData(form);
-    emailData.set("access_key","89494083-e938-47c9-8a3a-e56e018b6620");
-    emailData.set("subject","New tournament entry | "+reference);
-    emailData.set("from_name","THE WINGS TOURNAMENTS");
-    emailData.delete("website");
-    var emailResponse=await fetch("https://api.web3forms.com/submit",{method:"POST",body:emailData});
-    var emailResult=await emailResponse.json().catch(function(){return {};});
-    emailSent=emailResponse.ok&&emailResult.success===true;
-   }catch(mailError){emailSent=false;}
+   var reference="TW-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0").toUpperCase();
+   payload.reference=reference;
+   var emailData=new FormData(form);
+   emailData.set("access_key","89494083-e938-47c9-8a3a-e56e018b6620");
+   emailData.set("subject","New tournament entry | "+reference);
+   emailData.set("from_name","THE WINGS TOURNAMENTS");
+   emailData.set("reference",reference);
+   emailData.delete("website");
+   var emailTask=fetch("https://api.web3forms.com/submit",{method:"POST",body:emailData}).then(async function(response){
+    var result=await response.json().catch(function(){return {};});
+    return {ok:response.ok&&result.success===true,message:result.message||""};
+   });
+   var databaseTask=fetch("/api/submit-entry",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify(payload)}).then(async function(response){
+    var result=await response.json().catch(function(){return {};});
+    return {ok:response.ok,reference:result.reference||reference,message:result.error||""};
+   });
+   var outcomes=await Promise.allSettled([emailTask,databaseTask]);
+   var emailResult=outcomes[0].status==="fulfilled"?outcomes[0].value:{ok:false};
+   var databaseResult=outcomes[1].status==="fulfilled"?outcomes[1].value:{ok:false};
+   var emailSent=!!emailResult.ok,databaseSaved=!!databaseResult.ok;
+   if(databaseSaved)reference=databaseResult.reference||reference;
+   if(!emailSent&&!databaseSaved)throw new Error(databaseResult.message||emailResult.message||"Neither email delivery nor manager registration could be confirmed.");
    try{
     sessionStorage.setItem("wingsEntryReference",reference);
     sessionStorage.setItem("wingsEntryEmailStatus",emailSent?"sent":"failed");
+    sessionStorage.setItem("wingsEntryDatabaseStatus",databaseSaved?"saved":"not-saved");
    }catch(e){}
    window.location.href="thank-you.html";
   }catch(err){fail(err.message||"Connection issue. Please try again.");submit.disabled=false;submit.textContent="Submit tournament entry ↗";}
@@ -83,7 +91,13 @@ if(reference){
  try{reference.textContent=sessionStorage.getItem("wingsEntryReference")||"ENTRY RECEIVED";}catch(e){}
  var emailStatus=$("#entry-email-status"),mailState="";
  try{mailState=sessionStorage.getItem("wingsEntryEmailStatus")||"";}catch(e){}
- if(emailStatus)emailStatus.textContent=mailState==="sent"?"Email notification successfully sent to the tournament inbox.":mailState==="failed"?"Your entry is saved for manager review, but email delivery could not be confirmed. Please do not submit the same entry again.":"";
+ var databaseState="";try{databaseState=sessionStorage.getItem("wingsEntryDatabaseStatus")||"";}catch(e){}
+  if(emailStatus){
+   if(mailState==="sent"&&databaseState==="saved")emailStatus.textContent="Your entry is saved for manager review and the email notification was sent.";
+   else if(mailState==="sent"&&databaseState!=="saved")emailStatus.textContent="Your entry email was sent to the tournament team. The online manager database is not connected yet, so the team may need to review this email manually. No slot is booked until the manager confirms it.";
+   else if(mailState!=="sent"&&databaseState==="saved")emailStatus.textContent="Your entry is safely saved for manager review, but email delivery could not be confirmed. Please do not submit the same entry again.";
+   else emailStatus.textContent="";
+  }
 }
 var trigger=$("#manager-trigger"),gateway=$("#manager-gateway"),panel=$("#manager-panel");
 if(!trigger||!gateway||!panel)return;

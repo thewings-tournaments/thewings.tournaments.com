@@ -19,7 +19,7 @@ module.exports=async function(req,res){
   const phone=whatsapp.replace(/\D/g,"");if(phone.length<8||phone.length>16)return json(res,400,{error:"Enter a valid WhatsApp number with country code."});
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json(res,400,{error:"Enter a valid email address."});
   if((tournament==="BR Duo"||tournament==="BR Squad"||tournament==="Clash Squad")&&!teammates)return json(res,400,{error:"Add teammate IGN and UID details for this team format."});
-  const reference="TW-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+crypto.randomBytes(3).toString("hex").toUpperCase();
+  const proposedReference=clean(d.reference,32);const reference=/^TW-[0-9]{8}-[A-F0-9]{6}$/.test(proposedReference)?proposedReference:"TW-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+crypto.randomBytes(3).toString("hex").toUpperCase();
   const inserted=await db("tournament_entries?select=id,reference,created_at",{method:"POST",prefer:"return=representation",body:[{reference,tournament,format:formats[tournament],full_name,team,ign,uid,whatsapp,email,teammates,notes,status:"pending"}]});
   if(!Array.isArray(inserted)||!inserted[0])throw new Error("ENTRY_SAVE_FAILED");
   return json(res,201,{ok:true,reference});

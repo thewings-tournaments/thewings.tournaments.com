@@ -18,7 +18,7 @@ Under Project Settings → Environment Variables, add:
 - SESSION_SECRET — a random secret with at least 32 characters.
 - IP_HASH_SECRET — a separate random secret with at least 32 characters.
 
-Form email delivery uses the Web3Forms access key embedded in the public player-entry and contact forms. Web3Forms is called from the browser after the entry has been stored in the manager database. This access key is intended for browser-side form submissions; never place Supabase or manager secrets in the page.
+Form email delivery uses the Web3Forms access key embedded in the public player-entry and contact forms. The player form sends the email and attempts the manager database save in parallel. If the database is not configured, the email can still reach the tournament inbox for manual review; the manager panel will show entries only after the Supabase and Vercel backend is live. This access key is intended for browser-side form submissions; never place Supabase or manager secrets in the page.
 
 Generate secrets on your own computer with: openssl rand -hex 32
 Never commit real keys or access codes to GitHub and never send them through chat.
