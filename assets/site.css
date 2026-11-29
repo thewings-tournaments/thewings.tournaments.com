@@ -191,3 +191,13 @@
 @media(prefers-reduced-motion:reduce){
   .hero-logo-wrap.hero-poster-wrap{animation:none!important}
 }
+
+/* The About page Founder card is the only visible 14-click manager entrance */
+.owner-card.manager-secret-trigger{
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.owner-card.manager-secret-trigger:focus-visible{
+  outline:2px solid var(--orange);
+  outline-offset:4px;
+}
