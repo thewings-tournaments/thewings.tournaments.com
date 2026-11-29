@@ -2,7 +2,7 @@
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy"><div class="eyebrow">Free Fire · Competitive Tournament Arena</div><h1>Drop in.<br>Fight hard.<span>Own the win.</span></h1><p>Ready for the next match? Explore tournament formats, send your entry and let the tournament manager confirm your slot. Keep your game sharp and your team ready.</p><div class="hero-actions"><a class="button" href="register.html">Submit your entry ↗</a><a class="button button-ghost" href="tournaments.html">View tournaments</a></div></div>
-<div class="hero-logo-wrap hero-poster-wrap" id="manager-trigger" role="button" tabindex="0" aria-label="Founder and management access" aria-keyshortcuts="Enter Space"><img class="hero-logo" src="thewingstournamentposter.png" alt="The Wings Tournaments poster featuring founder Ammar Talib and manager Ahmed Raza"></div>
+<div class="hero-logo-wrap hero-poster-wrap"><img class="hero-logo" src="thewingstournamentposter.png" alt="The Wings Tournaments poster featuring founder Ammar Talib and manager Ahmed Raza"></div>
 </div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Tournament selection</div><h2>Choose your game mode</h2></div><p>Select the format that suits your team. Submit your entry and the manager will review it and allocate a slot when approved.</p></div>
 <div class="event-list">
@@ -16,19 +16,4 @@
 </div></section>
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Your squad. Your moment.</h2><p>Submit your entry with the correct UID and contact details. The manager will handle slot allocation.</p></div><a class="button" href="register.html">Register now ↗</a></div></section>
 </main>
-<div class="modal-layer" id="manager-gateway" hidden>
-  <div class="gateway-card" role="dialog" aria-modal="true" aria-labelledby="gateway-title">
-    <div class="eyebrow">Restricted access / Staff only</div>
-    <div data-gateway-step="select"><h2 id="gateway-title">Select your panel</h2><p>Choose the authorised management profile to continue.</p><button class="manager-option" id="select-ahmed" type="button"><span><strong>Ahmed Raza</strong><small>TOURNAMENT MANAGER</small></span><span>→</span></button></div>
-    <form id="manager-login-form" data-gateway-step="code" hidden><h2>Manager verification</h2><p>Enter the private access code to open the management panel.</p><label class="eyebrow" for="manager-code">Access code</label><input class="gateway-input" id="manager-code" type="password" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" maxlength="6" minlength="6" placeholder="Enter 6-digit code" required><div class="gate-error" id="gate-error" role="alert"></div><div class="gateway-actions"><button class="button button-ghost" id="gateway-back" type="button">Back</button><button class="button" type="submit" id="manager-login-button">Enter panel ↗</button></div></form>
-    <button type="button" id="gateway-close" style="position:absolute;right:14px;top:12px;background:none;border:0;color:#9ba3a8;font-size:18px;cursor:pointer" aria-label="Close">×</button>
-  </div>
-</div>
-<section class="manager-panel" id="manager-panel" hidden aria-label="Ahmed Raza manager panel">
- <div class="manager-wrap">
-  <div class="manager-top"><div class="manager-title">AHMED RAZA <small>TOURNAMENT MANAGER · PRIVATE PANEL</small></div><div class="manager-actions"><button class="button button-ghost" id="manager-refresh" type="button">Refresh</button><button class="button" id="manager-logout" type="button">Lock panel ×</button></div></div>
-  <div class="manager-stats"><div class="manager-stat"><strong id="stat-total">—</strong><span>Total entries</span></div><div class="manager-stat"><strong id="stat-pending">—</strong><span>Pending review</span></div><div class="manager-stat"><strong id="stat-booked">—</strong><span>Slots booked</span></div></div>
-  <div class="manager-toolbar"><input id="entry-search" type="search" placeholder="Search player, UID, reference or mode…" aria-label="Search applications"><span class="manager-message" id="manager-message" aria-live="polite"></span></div>
-  <div class="entry-list" id="entry-list"><div class="empty-entries">Loading applications…</div></div>
- </div>
-</section><footer class="site-footer"><div class="wrap"><div class="footer-top"><div><img class="footer-logo" src="thewings.png" alt="The Wings Tournaments" loading="lazy"><div class="footer-credits"><div><span>FOUNDED &amp; OWNED BY</span><strong>AMMAR TALIB</strong></div><div><span>MANAGED BY</span><strong>AHMED RAZA</strong></div></div></div><div class="footer-note">Tournament enquiries: <a href="mailto:thewings.tournaments@gmail.com" style="color:var(--orange)">thewings.tournaments@gmail.com</a></div></div><div class="footer-bottom"><span>© <span data-year></span> THE WINGS TOURNAMENTS</span><span>COMPETE WITH RESPECT · PLAY TO WIN</span></div></div></footer><script src="assets/site.js" defer></script></body></html>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><div><img class="footer-logo" src="thewings.png" alt="The Wings Tournaments" loading="lazy"><div class="footer-credits"><div><span>FOUNDED &amp; OWNED BY</span><strong>AMMAR TALIB</strong></div><div><span>MANAGED BY</span><strong>AHMED RAZA</strong></div></div></div><div class="footer-note">Tournament enquiries: <a href="mailto:thewings.tournaments@gmail.com" style="color:var(--orange)">thewings.tournaments@gmail.com</a></div></div><div class="footer-bottom"><span>© <span data-year></span> THE WINGS TOURNAMENTS</span><span>COMPETE WITH RESPECT · PLAY TO WIN</span></div></div></footer><script src="assets/site.js" defer></script></body></html>
