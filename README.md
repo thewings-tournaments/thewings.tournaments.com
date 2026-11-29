@@ -25,3 +25,6 @@ GitHub Pages currently hosts the public website. Server-side API routes and data
 Shared site files are in `assets/`. Server API handlers are in `api/`, shared server-side helpers are in `lib/`, and the private Supabase schema is in `database/schema.sql`.
 
 Never commit database secret keys, manager access codes or session secrets.
+
+## Private operations file
+The About page Founder & Owner card opens the separate no-index operations file after 14 clicks, with a four-second reset window. The standalone panel keeps its manual register in the current browser and supports CSV/JSON backup and restore. It does not synchronise player registrations between devices. Because GitHub Pages serves static files, this client-side access gate is an obfuscation barrier, not server-enforced authentication.
