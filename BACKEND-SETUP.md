@@ -27,7 +27,11 @@ Never commit real keys or access codes to GitHub and never send them through cha
 After adding the variables, create a new Vercel deployment. Test one entry, then log in to the manager panel and confirm that the entry appears.
 
 ## Manager entrance
-On the About page, click the Founder & Owner card (Ammar Talib) 14 times continuously. No other page or element opens the manager gateway. Each click must happen within four seconds of the previous click; a gap of four seconds or more resets the counter to zero. Select Ahmed Raza and enter the six-digit access code configured privately in Vercel.
+
+The current static-site manager entrance is in the separate file `tw-4n8q-ops.html`. On the About page, click the Founder & Owner card (Ammar Talib) 14 times continuously. Each click must happen within four seconds of the previous click; a gap of four seconds or more resets the counter to zero. The file opens its own access-code screen and then the local operations panel.
+
+This static panel stores manually maintained records in the current browser's local storage. It includes search, status/slot management, CSV export, and JSON backup/restore. It does not automatically read registrations from other visitors' devices or synchronise records across browsers. The access gate is client-side and is not secure authentication; the access code can be recovered from the publicly served source file. Use a server-backed authenticated panel for sensitive or shared live records.
+
 
 ## Slot booking
 Entries arrive as Pending. In the manager panel choose a status and enter a slot number to confirm and book it. The database prevents the same slot number from being confirmed twice in the same tournament format. Changing an entry to Pending, Waitlisted or Rejected releases its slot.
