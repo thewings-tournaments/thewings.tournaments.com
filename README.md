@@ -1,15 +1,15 @@
 # THE WINGS TOURNAMENTS
 
-A dark, competitive Free Fire tournament website with player entry and a restricted tournament-manager panel.
+A dark, competitive Free Fire tournament website built around organised events, player registration and fair play.
 
 ## Public pages
 - Home — brand introduction, tournament formats and entry link.
 - Tournaments — available competition formats.
 - Rules — player entry and fair-play requirements.
 - About — founder and tournament-management credits.
-- Contact — Web3Forms enquiry form.
-- Player Registration — Web3Forms email entry plus optional database submission.
-- Thank You — entry reference and delivery status.
+- Contact — tournament support and general enquiries.
+- Player Registration — player and team registration.
+- Thank You — entry confirmation and reference.
 
 ## Brand ownership
 - **Founded & owned by:** Ammar Talib
