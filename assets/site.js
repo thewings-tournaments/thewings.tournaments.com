@@ -46,11 +46,9 @@ if(form){
    var databaseResult=outcomes[1].status==="fulfilled"?outcomes[1].value:{ok:false};
    var emailSent=!!emailResult.ok,databaseSaved=!!databaseResult.ok;
    if(databaseSaved)reference=databaseResult.reference||reference;
-   if(!emailSent&&!databaseSaved)throw new Error(databaseResult.message||emailResult.message||"Neither email delivery nor manager registration could be confirmed.");
+   if(!emailSent&&!databaseSaved)throw new Error("We could not process your entry just now. Please check your connection and try again.");
    try{
     sessionStorage.setItem("wingsEntryReference",reference);
-    sessionStorage.setItem("wingsEntryEmailStatus",emailSent?"sent":"failed");
-    sessionStorage.setItem("wingsEntryDatabaseStatus",databaseSaved?"saved":"not-saved");
    }catch(e){}
    window.location.href="thank-you.html";
   }catch(err){fail(err.message||"Connection issue. Please try again.");submit.disabled=false;submit.textContent="Submit tournament entry ↗";}
@@ -75,7 +73,7 @@ if(contactForm){
   try{
    var response=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d});
    var result=await response.json().catch(function(){return {};});
-   if(!response.ok||result.success!==true)throw new Error(result.message||"The message could not be sent. Please try again.");
+   if(!response.ok||result.success!==true)throw new Error("We could not process your message just now. Please try again.");
    contactForm.hidden=true;contactSuccess.hidden=false;contactSuccess.classList.add("is-visible");
    contactSuccess.scrollIntoView({behavior:"smooth",block:"center"});
   }catch(err){
@@ -89,15 +87,6 @@ if(contactForm){
 var reference=$("#entry-reference");
 if(reference){
  try{reference.textContent=sessionStorage.getItem("wingsEntryReference")||"ENTRY RECEIVED";}catch(e){}
- var emailStatus=$("#entry-email-status"),mailState="";
- try{mailState=sessionStorage.getItem("wingsEntryEmailStatus")||"";}catch(e){}
- var databaseState="";try{databaseState=sessionStorage.getItem("wingsEntryDatabaseStatus")||"";}catch(e){}
-  if(emailStatus){
-   if(mailState==="sent"&&databaseState==="saved")emailStatus.textContent="Your entry is saved for manager review and the email notification was sent.";
-   else if(mailState==="sent"&&databaseState!=="saved")emailStatus.textContent="Your entry email was sent to the tournament team. The online manager database is not connected yet, so the team may need to review this email manually. No slot is booked until the manager confirms it.";
-   else if(mailState!=="sent"&&databaseState==="saved")emailStatus.textContent="Your entry is safely saved for manager review, but email delivery could not be confirmed. Please do not submit the same entry again.";
-   else emailStatus.textContent="";
-  }
 }
 var trigger=$("#manager-trigger"),gateway=$("#manager-gateway"),panel=$("#manager-panel");
 if(!trigger||!gateway||!panel)return;
@@ -108,7 +97,7 @@ function openGateway(){gateway.hidden=false;selectStep.hidden=false;codeStep.hid
 function closeGateway(){gateway.hidden=true;selectStep.hidden=false;codeStep.hidden=true;}
 function countManagerClick(){
  var now=Date.now();
- if(now-lastClick>=1000)clicks=0;
+ if(now-lastClick>=4000)clicks=0;
  lastClick=now;
  clicks++;
  if(clicks===14){
