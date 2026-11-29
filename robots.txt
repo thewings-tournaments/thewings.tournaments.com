@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /tw-4n8q-ops.html
 
 Sitemap: https://thewings-tournaments.github.io/thewings.tournaments.com/sitemap.xml
