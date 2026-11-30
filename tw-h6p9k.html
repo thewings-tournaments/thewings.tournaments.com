@@ -120,7 +120,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 <main class="shell" id="managerApp">
 <header class="topbar">
  <div class="brand"><img src="thewings.png" alt="The Wings"><div><strong>THE WINGS TOURNAMENTS</strong><small>MANAGER OPERATIONS · AHMED RAZA</small></div></div>
- <div class="top-right"><span class="live" id="liveStatus"><i></i> CONNECTING LIVE DATA</span><button class="btn ghost" id="refreshBtn" type="button">↻ Refresh</button><button class="btn" id="logoutBtn" type="button">Lock Panel</button></div>
+ <div class="top-right"><span class="live" id="liveStatus"><i></i> CONNECTING LIVE DATA</span><button class="btn ghost" id="refreshBtn" type="button" aria-label="Refresh registration records">↻ Refresh Register</button><button class="btn" id="logoutBtn" type="button">Lock Panel</button></div>
 </header>
 
 <section class="title">
@@ -364,6 +364,35 @@ async function loadEntries(){
   setLive("DATABASE ERROR",false);
  }finally{refreshing=false;}
 }
+async function manualRefresh(){
+ var button=$("refreshBtn");
+ if(!sb||button.disabled)return;
+ button.disabled=true;button.textContent="↻ Refreshing…";
+ setLive("SYNCING LATEST ENTRIES",false);
+ setMessage("Contacting Supabase for the latest registrations…");
+ try{
+  var sessionResult=await sb.auth.getSession();
+  var session=sessionResult.data&&sessionResult.data.session;
+  var user=session&&session.user;
+  if(!session||!user||String(user.email||"").toLowerCase()!==managerEmail){
+   await sb.auth.signOut();goAccess();return;
+  }
+  var result=await sb.from("tournament_entries")
+   .select(selectFields)
+   .order("created_at",{ascending:false})
+   .limit(1000);
+  if(result.error)throw result.error;
+  entries=Array.isArray(result.data)?result.data:[];
+  updateCounts();render();
+  setLive("LIVE REGISTER CONNECTED",true);
+  setMessage("Refresh successful · "+entries.length+" total entries · "+new Date().toLocaleTimeString());
+ }catch(error){
+  setLive("REFRESH FAILED",false);
+  setMessage("Refresh failed: "+(error&&error.message?error.message:"Check the connection and try again."),true);
+ }finally{
+  button.disabled=false;button.textContent="↻ Refresh Register";
+ }
+}
 async function moveToPending(entry,button){
  if(!entry||entry.status!=="incomplete")return;
  if(button){button.disabled=true;button.textContent="Converting…";}
@@ -446,7 +475,7 @@ async function start(){
   var auth=await sb.auth.getUser();
   var user=auth.data&&auth.data.user;
   if(auth.error||!user||String(user.email||"").toLowerCase()!==managerEmail){goAccess();return;}
-  $("refreshBtn").addEventListener("click",loadEntries);
+  $("refreshBtn").addEventListener("click",manualRefresh);
   $("searchInput").addEventListener("input",render);
   document.querySelectorAll("[data-view]").forEach(function(button){
    button.addEventListener("click",function(){activeView=button.dataset.view;render();$("entriesSection").scrollIntoView({behavior:"smooth",block:"start"});});
