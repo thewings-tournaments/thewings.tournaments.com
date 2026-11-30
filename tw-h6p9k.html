@@ -14,7 +14,7 @@
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:21px 0 12px}.filters{display:flex;gap:8px;flex:1}.filters input,.filters select{padding:11px 12px;min-width:0;background:#0e141a;border:1px solid #394550;color:var(--white);font-size:11px}.filters input{width:min(100%,400px)}.count{font:700 9px ui-monospace,monospace;color:#93a0aa;white-space:nowrap}.table-wrap{overflow:auto;background:#0d1217;border:1px solid var(--line)}table{width:100%;min-width:1000px;border-collapse:collapse}th{padding:12px;text-align:left;background:#171f27;color:#adb8c1;border-bottom:1px solid var(--line);font:800 8px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}td{padding:13px 12px;border-bottom:1px solid #29333c;font-size:11px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}td strong{display:block;font-size:12px}td small{display:block;color:#929faa;font-size:9px;margin-top:3px}.ref{color:#ffae76;font:700 9px ui-monospace,monospace}.status{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid #59636d;font:800 8px ui-monospace,monospace;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}.status.incomplete{color:var(--amber);border-color:#8e6839}.status.pending{color:var(--blue);border-color:#476f91}.status.complete{color:var(--green);border-color:#3f8055}.status.waitlisted{color:#d4b5ef;border-color:#735c89}.status.rejected{color:#f3948e;border-color:#82443f}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{padding:8px 10px;font-size:8px}.wa{color:#9ad5a7;text-decoration:none;font-size:10px}.wa:hover{text-decoration:underline}.empty{padding:48px 18px;text-align:center;color:var(--muted);font-size:12px}.message{min-height:20px;margin:12px 0;color:#b9c4cd;font-size:10px}.note{margin:18px 0 0;color:#687681;font-size:9px;text-align:center;line-height:1.8}
 .modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:#000d}.modal-card{width:min(100%,440px);padding:25px;background:linear-gradient(145deg,#19212a,#0e141a);border:1px solid #62433b;box-shadow:0 24px 80px #000b}.modal-card h2{font-size:25px;margin:0 0 7px}.modal-card p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 18px}.modal-card label{display:block;font:800 8px ui-monospace,monospace;color:var(--orange);letter-spacing:1.2px;margin-bottom:7px}.modal-card input{width:100%;padding:14px;background:#080d12;border:1px solid #46525d;color:#fff;font-size:19px;outline:none}.modal-card input:focus{border-color:var(--orange)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.modal-error{min-height:18px;margin-top:9px;color:#ff8d87;font-size:10px}
 .success-screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#050a0ddd;backdrop-filter:blur(8px)}.success-card{width:min(100%,390px);padding:34px 26px;text-align:center;background:linear-gradient(145deg,#17251d,#0d1511);border:1px solid #3d8655;box-shadow:0 24px 90px #000b;animation:pop .32s ease-out both}.check{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#1c7240;color:#d8ffe2;font-size:39px;box-shadow:0 0 0 9px #1c724022;animation:checkIn .45s .1s ease-out both}.success-card h2{margin:0;color:#b2f1c2;font-size:28px}.success-card p{color:#a5b9ab;font-size:11px;line-height:1.8}.slot-big{display:block;color:#fff;font-size:45px;font-weight:900;letter-spacing:1px;margin:8px 0 2px}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes checkIn{from{transform:scale(.4) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-@media(max-width:800px){.shell{padding:13px 11px 40px}.topbar,.title{align-items:flex-start;flex-direction:column}.top-right{width:100%;justify-content:space-between}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch;flex-direction:column}.filters{flex-direction:column}.filters input,.filters select{width:100%}.count{align-self:flex-end}}
+ .detail-card{width:min(100%,760px);max-height:min(88vh,900px);overflow:auto}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}.detail-item{min-width:0;padding:12px;background:#0a1016;border:1px solid #303c47}.detail-item span{display:block;color:#9ba7b2;font:800 8px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}.detail-item strong,.detail-item a{display:block;color:#f5f3ee;font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}.detail-item a{color:#9ad5a7;text-decoration:none}.detail-item.wide{grid-column:1/-1}.workflow-note{margin:0 0 12px;padding:11px 13px;border:1px solid #303c47;background:#111820;color:#aab6c0;font-size:10px;line-height:1.7}.detail-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.payment-details{padding:12px;background:#0a1016;border:1px solid #303c47;margin:10px 0 16px;max-height:30vh;overflow:auto}.payment-details .detail-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.payment-details .detail-item{padding:8px}.payment-details .detail-item strong,.payment-details .detail-item a{font-size:10px}@media(max-width:800px){.shell{padding:13px 11px 40px}.topbar,.title{align-items:flex-start;flex-direction:column}.top-right{width:100%;justify-content:space-between}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch;flex-direction:column}.filters{flex-direction:column}.filters input,.filters select{width:100%}.count{align-self:flex-end}.detail-grid,.payment-details .detail-grid{grid-template-columns:1fr}.detail-item.wide{grid-column:auto}.detail-card{padding:18px}.detail-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -41,6 +41,7 @@
  <div class="filters"><input type="search" id="searchInput" placeholder="Search player, IGN, UID, reference or phone…"><select id="statusFilter"><option value="">All statuses</option><option value="incomplete">Incomplete</option><option value="pending">Pending</option><option value="complete">Complete</option><option value="waitlisted">Waitlisted</option><option value="rejected">Rejected</option></select></div>
  <span class="count" id="shownCount">0 SHOWN</span>
 </section>
+<div class="workflow-note"><strong>ENTRY FLOW:</strong> INCOMPLETE → <strong>CONVERT TO BOOK A SLOT</strong> → PENDING PAYMENT → <strong>COMPLETE ENTRY</strong> (record the received amount and assign a slot). Each action updates the same registration record.</div>
 <div class="message" id="panelMessage" role="status"></div>
 <div class="table-wrap">
 <table><thead><tr><th>Reference / Player</th><th>Game Profile</th><th>Format / Team</th><th>Contact</th><th>Status</th><th>Payment</th><th>Slot</th><th>Action</th></tr></thead><tbody id="entryRows"></tbody></table>
@@ -49,13 +50,22 @@
 <p class="note">Easypaisa screenshots are checked manually by the tournament manager on WhatsApp. A slot is booked only after the payment has been verified and recorded here.</p>
 </main>
 
+<div class="modal hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+ <div class="modal-card detail-card">
+  <div class="eyebrow">PLAYER REGISTRATION · FULL RECORD</div><h2 id="detailsTitle">Entry details</h2>
+  <div id="detailsContent" class="detail-grid"></div>
+  <div class="detail-actions"><button class="btn ghost" id="closeDetails" type="button">Close</button><button class="btn review hidden" id="convertFromDetails" type="button">Convert to Book a Slot</button><button class="btn success hidden" id="completeFromDetails" type="button">Complete Entry</button></div>
+ </div>
+</div>
+
 <div class="modal hidden" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
  <div class="modal-card">
   <div class="eyebrow">PAYMENT VERIFICATION · EASYPaisa</div><h2 id="paymentTitle">Confirm payment</h2>
-  <p id="paymentPlayer">Check the player's WhatsApp screenshot first. Enter the exact amount received to book the next available slot.</p>
+  <p id="paymentPlayer">Check the player's WhatsApp screenshot first. Confirm the registration details and enter the exact amount received.</p>
+  <div id="paymentEntryDetails" class="payment-details"></div>
   <label for="paymentAmount">AMOUNT RECEIVED (PKR)</label><input id="paymentAmount" type="number" min="1" max="100000000" step="1" placeholder="e.g. 500">
   <div class="modal-error" id="paymentError" role="alert"></div>
-  <div class="modal-actions"><button class="btn ghost" id="cancelPayment" type="button">Cancel</button><button class="btn success" id="confirmPayment" type="button">Paid · Book Slot</button></div>
+  <div class="modal-actions"><button class="btn ghost" id="cancelPayment" type="button">Cancel</button><button class="btn success" id="confirmPayment" type="button">Complete Entry · Book Slot</button></div>
  </div>
 </div>
 <div class="success-screen hidden" id="successScreen" aria-live="polite">
@@ -70,7 +80,7 @@
 var ACCESS_ROUTE=[116,119,45,110,50,120,55,99,46,104,116,109,108];
 var sb=window.twGetSupabase?window.twGetSupabase():null;
 var managerEmail=String(window.TW_MANAGER_EMAIL||"").toLowerCase();
-var entries=[],activePayment=null,channel=null,refreshing=false;
+var entries=[],activePayment=null,activeDetails=null,channel=null,refreshing=false;
 var $=function(id){return document.getElementById(id);};
 function money(value){return "Rs. "+Number(value||0).toLocaleString("en-PK",{maximumFractionDigits:0});}
 function goAccess(){window.location.replace(String.fromCharCode.apply(null,ACCESS_ROUTE));}
@@ -81,7 +91,7 @@ function statusBadge(status){var label=status==="confirmed"?"LEGACY CONFIRMED":s
 function render(){
  var query=$("searchInput").value.trim().toLowerCase(),filter=$("statusFilter").value;
  var shown=entries.filter(function(e){
-  return (!filter||e.status===filter)&&[e.reference,e.full_name,e.team,e.ign,e.uid,e.tournament,e.whatsapp,e.email].join(" ").toLowerCase().includes(query);
+  return (!filter||e.status===filter)&&[e.reference,e.full_name,e.team,e.ign,e.uid,e.tournament,e.whatsapp,e.email,e.teammates,e.notes].join(" ").toLowerCase().includes(query);
  });
  var incomplete=entries.filter(function(e){return e.status==="incomplete";}).length;
  var pending=entries.filter(function(e){return e.status==="pending";}).length;
@@ -101,10 +111,11 @@ function render(){
   if(e.payment_method)safeCell(payment,"small",e.payment_method);if(e.payment_received_at)safeCell(payment,"small",new Date(e.payment_received_at).toLocaleString());
   safeCell(slot,"strong",e.assigned_slot?"#"+String(e.assigned_slot).padStart(3,"0"):"—");
   var group=document.createElement("div");group.className="actions";
+  var details=document.createElement("button");details.type="button";details.className="btn ghost";details.textContent="View Details";details.addEventListener("click",function(){openDetails(e);});group.appendChild(details);
   if(e.status==="incomplete"){
-   var review=document.createElement("button");review.type="button";review.className="btn review";review.textContent="Review → Pending";review.addEventListener("click",function(){moveToPending(e);});group.appendChild(review);
+   var review=document.createElement("button");review.type="button";review.className="btn review";review.textContent="Convert to Book a Slot";review.addEventListener("click",function(){moveToPending(e);});group.appendChild(review);
   }else if(e.status==="pending"){
-   var pay=document.createElement("button");pay.type="button";pay.className="btn success";pay.textContent="Mark Paid";pay.addEventListener("click",function(){openPayment(e);});group.appendChild(pay);
+   var pay=document.createElement("button");pay.type="button";pay.className="btn success";pay.textContent="Complete Entry";pay.addEventListener("click",function(){openPayment(e);});group.appendChild(pay);
    var wait=document.createElement("button");wait.type="button";wait.className="btn ghost";wait.textContent="Waitlist";wait.addEventListener("click",function(){changeStatus(e,"waitlisted");});group.appendChild(wait);
   }else if(e.status==="complete"){
    safeCell(group,"span","✓ COMPLETE","status complete");
@@ -124,11 +135,48 @@ async function loadEntries(){
  }catch(error){setMessage("Could not load the shared register. Check the database setup and manager permissions.",true);setLive("DATABASE ISSUE",false);}
  finally{refreshing=false;}
 }
+function addDetail(container,label,value,wide,link){
+ var item=document.createElement("div");item.className="detail-item"+(wide?" wide":"");
+ safeCell(item,"span",label);
+ if(link&&value){var a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener noreferrer";a.textContent=value;item.appendChild(a);}
+ else safeCell(item,"strong",value||"Not provided");
+ container.appendChild(item);
+}
+function renderEntryDetails(container,entry){
+ container.replaceChildren();
+ addDetail(container,"Registration reference",entry.reference);
+ addDetail(container,"Submitted at",entry.created_at?new Date(entry.created_at).toLocaleString():"Not available");
+ addDetail(container,"Current status",String(entry.status||"").toUpperCase());
+ addDetail(container,"Tournament / match",entry.tournament);
+ addDetail(container,"Battle format",entry.format);
+ addDetail(container,"Player / team leader",entry.full_name);
+ addDetail(container,"Team name",entry.team);
+ addDetail(container,"In-game name (IGN)",entry.ign);
+ addDetail(container,"Free Fire UID",entry.uid);
+ var digits=String(entry.whatsapp||"").replace(/\D/g,"");
+ addDetail(container,"WhatsApp",entry.whatsapp,false,digits?"https://wa.me/"+digits:null);
+ addDetail(container,"Email",entry.email);
+ addDetail(container,"Teammate IGN and UID",entry.teammates,true);
+ addDetail(container,"Additional message / notes",entry.notes,true);
+ addDetail(container,"Assigned slot",entry.assigned_slot?"#"+String(entry.assigned_slot).padStart(3,"0"):"Not booked");
+ addDetail(container,"Payment received",entry.payment_amount?money(entry.payment_amount):"Not recorded");
+ addDetail(container,"Payment method",entry.payment_method);
+ addDetail(container,"Payment date",entry.payment_received_at?new Date(entry.payment_received_at).toLocaleString():"Not recorded");
+}
+function openDetails(entry){
+ activeDetails=entry;renderEntryDetails($("detailsContent"),entry);
+ $("convertFromDetails").classList.toggle("hidden",entry.status!=="incomplete");
+ $("completeFromDetails").classList.toggle("hidden",entry.status!=="pending");
+ $("detailsTitle").textContent=(entry.full_name||"Player entry")+" · "+(entry.reference||"");
+ $("detailsModal").classList.remove("hidden");
+}
+function closeDetails(){$("detailsModal").classList.add("hidden");activeDetails=null;}
 async function moveToPending(entry){
- setMessage("Updating "+entry.reference+"…");
- var result=await sb.from("tournament_entries").update({status:"pending"}).eq("id",entry.id).eq("status","incomplete");
- if(result.error){setMessage("Could not update this entry. Please refresh and try again.",true);return;}
- setMessage("Entry moved to Pending.");await loadEntries();
+ setMessage("Moving "+entry.reference+" to Pending…");
+ var result=await sb.from("tournament_entries").update({status:"pending"}).eq("id",entry.id).eq("status","incomplete").select("id,status").maybeSingle();
+ if(result.error){setMessage("Could not update this entry: "+result.error.message,true);return;}
+ if(!result.data||result.data.status!=="pending"){setMessage("This entry is no longer Incomplete. Refresh the register and check its current status.",true);await loadEntries();return;}
+ closeDetails();setMessage("Entry converted successfully. The same registration is now in Pending Payment.");await loadEntries();
 }
 async function changeStatus(entry,status){
  var result=await sb.from("tournament_entries").update({status:status}).eq("id",entry.id);
@@ -137,7 +185,8 @@ async function changeStatus(entry,status){
 }
 function openPayment(entry){
  activePayment=entry;$("paymentAmount").value="";$("paymentError").textContent="";
- $("paymentPlayer").textContent="Player: "+entry.full_name+" · "+entry.tournament+" · "+entry.reference+". Verify the Easypaisa screenshot in WhatsApp, then enter the amount actually received.";
+ $("paymentPlayer").textContent="Verify this Pending entry before completing it. The original registration details below will remain attached to the same record.";
+ renderEntryDetails($("paymentEntryDetails"),entry);
  $("paymentModal").classList.remove("hidden");$("paymentAmount").focus();
 }
 function closePayment(){$("paymentModal").classList.add("hidden");activePayment=null;}
@@ -151,14 +200,14 @@ async function confirmPaid(){
   if(result.error)throw result.error;
   var record=Array.isArray(result.data)?result.data[0]:result.data;
   if(!record||!record.slot_number)throw new Error("Slot booking could not be confirmed.");
-  var current=activePayment;closePayment();
+  var current=activePayment;closePayment();closeDetails();
   $("successSlot").textContent="#"+String(record.slot_number).padStart(3,"0");
   $("successText").textContent=current.full_name+" · "+money(amount)+" received via Easypaisa. Entry is now complete.";
   $("successScreen").classList.remove("hidden");
   await loadEntries();
   window.setTimeout(function(){$("successScreen").classList.add("hidden");},2800);
  }catch(error){$("paymentError").textContent="Payment could not be recorded. The entry may no longer be Pending or no slot may be available."; }
- finally{btn.disabled=false;btn.textContent="Paid · Book Slot";}
+ finally{btn.disabled=false;btn.textContent="Complete Entry · Book Slot";}
 }
 async function start(){
  if(!sb){setLive("DATABASE NOT CONFIGURED",false);setMessage("Supabase project URL and public key still need to be added to the site configuration.",true);return;}
@@ -170,6 +219,10 @@ async function start(){
  $("searchInput").addEventListener("input",render);$("statusFilter").addEventListener("change",render);
  $("cancelPayment").addEventListener("click",closePayment);$("confirmPayment").addEventListener("click",confirmPaid);
  $("paymentModal").addEventListener("click",function(e){if(e.target===$("paymentModal"))closePayment();});
+ $("closeDetails").addEventListener("click",closeDetails);
+ $("convertFromDetails").addEventListener("click",function(){if(activeDetails)moveToPending(activeDetails);});
+ $("completeFromDetails").addEventListener("click",function(){if(activeDetails){var entry=activeDetails;closeDetails();openPayment(entry);}});
+ $("detailsModal").addEventListener("click",function(e){if(e.target===$("detailsModal"))closeDetails();});
  $("logoutBtn").addEventListener("click",async function(){await sb.auth.signOut();sessionStorage.removeItem("tw_manager_gate_v2");goAccess();});
  await loadEntries();
  try{
