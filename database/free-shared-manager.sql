@@ -150,3 +150,20 @@ begin
   end if;
 end;
 $$;
+
+-- Keep updated_at current when the manager changes an entry status.
+create or replace function public.touch_tournament_entry_updated_at()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists tournament_entries_touch_updated_at on public.tournament_entries;
+create trigger tournament_entries_touch_updated_at
+before update on public.tournament_entries
+for each row execute function public.touch_tournament_entry_updated_at();
