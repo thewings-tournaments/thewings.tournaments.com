@@ -14,7 +14,7 @@ if(form){
  form.addEventListener("submit",async function(event){
   event.preventDefault();error.style.display="none";
   var d=Object.fromEntries(new FormData(form).entries());
-  var digits=String(d.whatsapp||"").replace(/\\D/g,"");
+  var digits=String(d.whatsapp||"").replace(/\D/g,"");
   function fail(message){error.textContent=message;error.style.display="block";error.scrollIntoView({behavior:"smooth",block:"center"});}
   if(!d.tournament)return fail("Please select a tournament format.");
   if(String(d.fullName||"").trim().length<2)return fail("Please enter the player or team leader name.");
