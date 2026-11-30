@@ -93,12 +93,12 @@ function render(){
   var tr=document.createElement("tr"),player=tr.insertCell(),game=tr.insertCell(),format=tr.insertCell(),contact=tr.insertCell(),state=tr.insertCell(),payment=tr.insertCell(),slot=tr.insertCell(),action=tr.insertCell();
   safeCell(player,"span",e.reference,"ref");safeCell(player,"strong",e.full_name);if(e.team)safeCell(player,"small","Team: "+e.team);
   safeCell(game,"strong",e.ign);safeCell(game,"small","UID "+e.uid);
-  safeCell(format,"strong",e.tournament);if(e.format)safeCell(format,"small",e.format);
+  safeCell(format,"strong",e.tournament);if(e.format)safeCell(format,"small",e.format);if(e.teammates)safeCell(format,"small","Teammates: "+e.teammates);if(e.notes)safeCell(format,"small","Notes: "+e.notes);
   if(e.whatsapp){var digits=String(e.whatsapp).replace(/\D/g,"");var wa=document.createElement("a");wa.className="wa";wa.href="https://wa.me/"+digits;wa.target="_blank";wa.rel="noopener noreferrer";wa.textContent=e.whatsapp;contact.appendChild(wa);}else safeCell(contact,"small","No phone");
   if(e.email)safeCell(contact,"small",e.email);
   state.innerHTML=statusBadge(e.status);
   if(e.payment_amount)safeCell(payment,"strong",money(e.payment_amount));else safeCell(payment,"small",e.status==="pending"?"Awaiting verification":"—");
-  if(e.payment_method)safeCell(payment,"small",e.payment_method);
+  if(e.payment_method)safeCell(payment,"small",e.payment_method);if(e.payment_received_at)safeCell(payment,"small",new Date(e.payment_received_at).toLocaleString());
   safeCell(slot,"strong",e.assigned_slot?"#"+String(e.assigned_slot).padStart(3,"0"):"—");
   var group=document.createElement("div");group.className="actions";
   if(e.status==="incomplete"){
