@@ -103,7 +103,24 @@ if(form){
    try{sessionStorage.setItem("wingsRegistrationEmailSent","yes");}catch(e){}
    window.location.href="thank-you.html";
   }catch(err){
-   fail("We could not process your entry just now. Please check your details and try again.");
+   console.error("THE WINGS registration database insert failed:",{
+    code:err&&err.code||null,
+    message:err&&err.message||String(err),
+    details:err&&err.details||null,
+    hint:err&&err.hint||null
+   });
+   var code=String(err&&err.code||"");
+   var userMessage="We could not save your entry. Please reload the registration page and try again.";
+   if(code==="42501"){
+    userMessage="The registration service denied this request. Please reload the page and try again. Your entry was not saved.";
+   }else if(code==="23505"){
+    userMessage="A registration reference conflict occurred. Please submit once more; a new reference will be generated.";
+   }else if(code==="23514"){
+    userMessage="Some submitted details do not match the tournament requirements. Please review the selected format and player details.";
+   }else if(err&&/failed to fetch|networkerror|load failed/i.test(String(err.message||""))){
+    userMessage="Connection problem while saving your entry. Check your internet connection and submit again.";
+   }
+   fail(userMessage+(code?" (Error code: "+code+")":""));
    submit.disabled=false;submit.textContent="Submit tournament entry ↗";
   }
  });
