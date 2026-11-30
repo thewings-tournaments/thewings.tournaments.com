@@ -54,19 +54,49 @@ if(form){
    mailData.set("Email address",payload.email);
    mailData.set("Teammate IGN and UID",payload.teammates);
    mailData.set("Additional message",payload.notes);
-   var emailSent=false;
-   try{
+   async function sendRegistrationEmail(){
     var mailResponse=await fetch("https://api.web3forms.com/submit",{method:"POST",body:mailData});
     var mailResult=await mailResponse.json().catch(function(){return {};});
-    emailSent=mailResponse.ok&&mailResult.success===true;
-    if(!emailSent)console.warn("Registration was saved to Supabase, but its Web3Forms email notification was not confirmed.",mailResult);
-   }catch(mailError){
-    console.warn("Registration was saved to Supabase, but the Web3Forms email notification failed.",mailError);
+    if(!mailResponse.ok||mailResult.success!==true)throw new Error("Web3Forms did not confirm the email notification.");
+    return true;
    }
+   var emailSent=false;
    try{
-    sessionStorage.setItem("wingsEntryReference",reference);
-    sessionStorage.setItem("wingsRegistrationEmailSent",emailSent?"yes":"no");
-   }catch(e){}
+    await sendRegistrationEmail();
+    emailSent=true;
+   }catch(mailError){
+    console.warn("Registration was saved to Supabase, but the Web3Forms email notification was not confirmed.",mailError);
+   }
+   try{sessionStorage.setItem("wingsEntryReference",reference);}catch(e){}
+   if(!emailSent){
+    submit.disabled=true;submit.textContent="Entry saved";
+    function showRetryMessage(message){
+     error.textContent=message;
+     error.style.display="block";
+     error.appendChild(document.createTextNode(" "));
+     error.appendChild(retryEmail);
+     error.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    var retryEmail=document.createElement("button");
+    retryEmail.type="button";
+    retryEmail.className="button";
+    retryEmail.style.marginTop="10px";
+    retryEmail.textContent="Retry email notification ↻";
+    retryEmail.addEventListener("click",async function(){
+     retryEmail.disabled=true;retryEmail.textContent="Retrying email…";
+     try{
+      await sendRegistrationEmail();
+      try{sessionStorage.setItem("wingsRegistrationEmailSent","yes");}catch(e){}
+      window.location.href="thank-you.html";
+     }catch(retryError){
+      retryEmail.disabled=false;retryEmail.textContent="Retry email notification ↻";
+      showRetryMessage("Your entry is safely saved in the manager panel (Reference: "+reference+"), but the email is still unconfirmed. Do not submit the form again; retry the email notification.");
+     }
+    });
+    showRetryMessage("Your entry is saved in the manager panel (Reference: "+reference+"), but the email notification was not confirmed. Do not submit again; retry the email notification.");
+    return;
+   }
+   try{sessionStorage.setItem("wingsRegistrationEmailSent","yes");}catch(e){}
    window.location.href="thank-you.html";
   }catch(err){
    fail("We could not process your entry just now. Please check your details and try again.");
