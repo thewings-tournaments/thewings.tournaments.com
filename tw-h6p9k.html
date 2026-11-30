@@ -8,68 +8,181 @@
 <title>THE WINGS | Manager Operations</title>
 <link rel="icon" type="image/png" href="thewings.png">
 <style>
-:root{color-scheme:dark;--bg:#080a0d;--panel:#11171e;--panel2:#171f28;--line:#303c47;--white:#f5f3ee;--muted:#9ba7b2;--red:#df3b32;--orange:#ff9954;--green:#8fdaa8;--amber:#e7b15f;--blue:#9cc7ed;font-family:Inter,Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#76231e30,transparent 43%),var(--bg);color:var(--white);font-size:14px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.shell{max-width:1440px;margin:0 auto;padding:22px 22px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 17px;border:1px solid var(--line);background:#111820e8}.brand{display:flex;align-items:center;gap:11px}.brand img{width:43px;height:43px;object-fit:cover;border-radius:6px;border:1px solid #633b35}.brand strong{display:block;font-size:13px;letter-spacing:1.3px}.brand small{display:block;color:#9da9b3;font:700 8px ui-monospace,monospace;letter-spacing:1.5px}.top-right{display:flex;align-items:center;gap:12px}.live{display:flex;align-items:center;gap:7px;color:#a6dcb3;font:700 8px ui-monospace,monospace;letter-spacing:1px}.live i{width:7px;height:7px;border-radius:50%;background:#7bdc9a;box-shadow:0 0 10px #70d991;display:block}.btn{border:1px solid var(--red);background:var(--red);color:#fff;padding:10px 14px;font:800 9px ui-monospace,monospace;letter-spacing:.8px;text-transform:uppercase}.btn:hover{background:#f04e42}.btn:disabled{opacity:.55;cursor:wait}.btn.ghost{background:transparent;border-color:#48545f;color:#d8e0e5}.btn.ghost:hover{border-color:var(--orange);color:#fff}.btn.success{background:#1e7541;border-color:#2c9b5b}.btn.review{background:#8a5b1f;border-color:#ba8138}.title{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:28px 0 18px}.eyebrow{color:var(--orange);font:800 9px ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase}.title h1{font-size:clamp(31px,5.5vw,48px);letter-spacing:-1.4px;line-height:1;margin:8px 0 7px}.title p{margin:0;color:var(--muted);font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{padding:17px 18px;background:linear-gradient(145deg,#18212a,#10161c);border:1px solid var(--line)}.stat span{display:block;color:#aab4bd;font:700 8px ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}.stat strong{display:block;margin-top:5px;font-size:29px;line-height:1.2}.stat.incomplete strong{color:var(--amber)}.stat.pending strong{color:var(--blue)}.stat.complete strong{color:var(--green)}.stat.collected strong{font-size:23px;color:var(--green)}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:21px 0 12px}.filters{display:flex;gap:8px;flex:1}.filters input,.filters select{padding:11px 12px;min-width:0;background:#0e141a;border:1px solid #394550;color:var(--white);font-size:11px}.filters input{width:min(100%,400px)}.count{font:700 9px ui-monospace,monospace;color:#93a0aa;white-space:nowrap}.table-wrap{overflow:auto;background:#0d1217;border:1px solid var(--line)}table{width:100%;min-width:1000px;border-collapse:collapse}th{padding:12px;text-align:left;background:#171f27;color:#adb8c1;border-bottom:1px solid var(--line);font:800 8px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}td{padding:13px 12px;border-bottom:1px solid #29333c;font-size:11px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}td strong{display:block;font-size:12px}td small{display:block;color:#929faa;font-size:9px;margin-top:3px}.ref{color:#ffae76;font:700 9px ui-monospace,monospace}.status{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid #59636d;font:800 8px ui-monospace,monospace;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}.status.incomplete{color:var(--amber);border-color:#8e6839}.status.pending{color:var(--blue);border-color:#476f91}.status.complete{color:var(--green);border-color:#3f8055}.status.waitlisted{color:#d4b5ef;border-color:#735c89}.status.rejected{color:#f3948e;border-color:#82443f}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions .btn{padding:8px 10px;font-size:8px}.wa{color:#9ad5a7;text-decoration:none;font-size:10px}.wa:hover{text-decoration:underline}.empty{padding:48px 18px;text-align:center;color:var(--muted);font-size:12px}.message{min-height:20px;margin:12px 0;color:#b9c4cd;font-size:10px}.note{margin:18px 0 0;color:#687681;font-size:9px;text-align:center;line-height:1.8}
-.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:#000d}.modal-card{width:min(100%,440px);padding:25px;background:linear-gradient(145deg,#19212a,#0e141a);border:1px solid #62433b;box-shadow:0 24px 80px #000b}.modal-card h2{font-size:25px;margin:0 0 7px}.modal-card p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 18px}.modal-card label{display:block;font:800 8px ui-monospace,monospace;color:var(--orange);letter-spacing:1.2px;margin-bottom:7px}.modal-card input{width:100%;padding:14px;background:#080d12;border:1px solid #46525d;color:#fff;font-size:19px;outline:none}.modal-card input:focus{border-color:var(--orange)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.modal-error{min-height:18px;margin-top:9px;color:#ff8d87;font-size:10px}
-.success-screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#050a0ddd;backdrop-filter:blur(8px)}.success-card{width:min(100%,390px);padding:34px 26px;text-align:center;background:linear-gradient(145deg,#17251d,#0d1511);border:1px solid #3d8655;box-shadow:0 24px 90px #000b;animation:pop .32s ease-out both}.check{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#1c7240;color:#d8ffe2;font-size:39px;box-shadow:0 0 0 9px #1c724022;animation:checkIn .45s .1s ease-out both}.success-card h2{margin:0;color:#b2f1c2;font-size:28px}.success-card p{color:#a5b9ab;font-size:11px;line-height:1.8}.slot-big{display:block;color:#fff;font-size:45px;font-weight:900;letter-spacing:1px;margin:8px 0 2px}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes checkIn{from{transform:scale(.4) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
- .detail-card{width:min(100%,760px);max-height:min(88vh,900px);overflow:auto}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}.detail-item{min-width:0;padding:12px;background:#0a1016;border:1px solid #303c47}.detail-item span{display:block;color:#9ba7b2;font:800 8px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}.detail-item strong,.detail-item a{display:block;color:#f5f3ee;font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}.detail-item a{color:#9ad5a7;text-decoration:none}.detail-item.wide{grid-column:1/-1}.workflow-note{margin:0 0 12px;padding:11px 13px;border:1px solid #303c47;background:#111820;color:#aab6c0;font-size:10px;line-height:1.7}.detail-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.payment-details{padding:12px;background:#0a1016;border:1px solid #303c47;margin:10px 0 16px;max-height:30vh;overflow:auto}.payment-details .detail-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.payment-details .detail-item{padding:8px}.payment-details .detail-item strong,.payment-details .detail-item a{font-size:10px}@media(max-width:800px){.shell{padding:13px 11px 40px}.topbar,.title{align-items:flex-start;flex-direction:column}.top-right{width:100%;justify-content:space-between}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch;flex-direction:column}.filters{flex-direction:column}.filters input,.filters select{width:100%}.count{align-self:flex-end}.detail-grid,.payment-details .detail-grid{grid-template-columns:1fr}.detail-item.wide{grid-column:auto}.detail-card{padding:18px}.detail-actions .btn{flex:1}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{
+ color-scheme:dark;--bg:#080a0d;--panel:#111820;--panel2:#171f28;--line:#303c47;
+ --white:#f5f3ee;--muted:#9ba7b2;--red:#df3b32;--orange:#ff9954;--green:#8fdaa8;
+ --amber:#e7b15f;--blue:#9cc7ed;--purple:#c1a3f5;font-family:Inter,Arial,sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% -5%,#84282036,transparent 35%),radial-gradient(ellipse at 95% 15%,#1c3e5533,transparent 32%),var(--bg);color:var(--white);font-size:14px;line-height:1.5}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 76%);z-index:-1}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.shell{width:min(100%,1560px);margin:0 auto;padding:20px 24px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border:1px solid #34414d;background:linear-gradient(120deg,#151c24eF,#0f151beF);box-shadow:0 12px 45px #0005;backdrop-filter:blur(16px);position:sticky;top:10px;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand img{width:46px;height:46px;object-fit:cover;border-radius:8px;border:1px solid #754239;box-shadow:0 0 22px #df3b3222}
+.brand strong{display:block;font-size:13px;letter-spacing:1.5px}.brand small{display:block;color:#9da9b3;font:700 8px ui-monospace,monospace;letter-spacing:2px;margin-top:3px}
+.top-right{display:flex;align-items:center;gap:10px}.live{display:flex;align-items:center;gap:8px;color:#a6dcb3;font:800 8px ui-monospace,monospace;letter-spacing:1.2px;white-space:nowrap}.live i{width:7px;height:7px;border-radius:50%;background:#7bdc9a;box-shadow:0 0 12px #70d991;display:block;animation:livePulse 1.8s infinite}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--red);background:linear-gradient(135deg,#e2473e,#b72b2d);color:#fff;padding:11px 15px;font:900 9px ui-monospace,monospace;letter-spacing:.8px;text-transform:uppercase;transition:transform .18s,filter .18s,box-shadow .18s;border-radius:2px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 8px 22px #df3b3233}.btn:disabled{opacity:.55;cursor:wait;transform:none;box-shadow:none}
+.btn.ghost{background:#ffffff06;border-color:#48545f;color:#d8e0e5}.btn.ghost:hover{border-color:var(--orange);color:#fff;box-shadow:0 8px 22px #ff995414}
+.btn.success{background:linear-gradient(135deg,#237b49,#155a39);border-color:#399966}.btn.success:hover{box-shadow:0 8px 22px #258f5733}
+.btn.review{background:linear-gradient(135deg,#a96828,#754316);border-color:#b9813e}.btn.danger{background:linear-gradient(135deg,#a82c32,#741e27);border-color:#c54b52}.btn.danger:hover{box-shadow:0 8px 22px #df3b3233}
+.title{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:34px 0 22px;animation:fadeUp .55s both}
+.eyebrow{color:var(--orange);font:900 9px ui-monospace,monospace;letter-spacing:2.4px;text-transform:uppercase}
+.title h1{font-size:clamp(34px,5vw,58px);letter-spacing:-1.8px;line-height:.98;margin:10px 0 9px;font-weight:900}
+.title h1 span{color:transparent;background:linear-gradient(90deg,#fff 5%,#ffb27d 70%,#df3b32);background-clip:text;-webkit-background-clip:text}
+.title p{margin:0;color:var(--muted);font-size:12px;max-width:570px}
+.title-mark{border:1px solid #3c4852;padding:12px 16px;color:#bac5ce;font:800 8px ui-monospace,monospace;letter-spacing:1.3px;background:linear-gradient(145deg,#151d25,#0c1116);text-align:right}
+.title-mark strong{display:block;color:#fff;font-size:17px;letter-spacing:1px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:12px;animation:fadeUp .65s .05s both}
+.stat{min-width:0;position:relative;text-align:left;padding:16px 17px 15px;color:var(--white);background:linear-gradient(145deg,#18212a,#10161c);border:1px solid #34414d;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.stat:before{content:"";position:absolute;left:0;top:0;width:54px;height:2px;background:var(--stat-accent,var(--orange));box-shadow:0 0 14px var(--stat-accent,var(--orange))}
+.stat:after{content:"";position:absolute;right:-26px;top:-42px;width:95px;height:95px;border-radius:50%;background:var(--stat-accent,var(--orange));opacity:.07;filter:blur(18px)}
+.stat:hover,.stat.active{transform:translateY(-3px);border-color:var(--stat-accent,var(--orange));box-shadow:0 12px 32px #0006,0 0 0 1px color-mix(in srgb,var(--stat-accent,var(--orange)) 24%,transparent)}
+.stat:focus-visible{outline:2px solid var(--stat-accent,var(--orange));outline-offset:3px}
+.stat span{display:block;color:#aab4bd;font:800 8px ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}
+.stat strong{display:block;margin-top:8px;font-size:32px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.stat small{display:block;color:#7f8c97;font-size:9px;margin-top:7px}
+.stat.incomplete{--stat-accent:var(--amber)}.stat.pending{--stat-accent:var(--blue)}.stat.complete{--stat-accent:var(--green)}.stat.banned{--stat-accent:#ef7777}.stat.all{--stat-accent:var(--orange)}
+.finance{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 24px;padding:14px 17px;background:linear-gradient(105deg,#13221c,#111a20 58%,#17191e);border:1px solid #315b45;animation:fadeUp .72s .1s both}
+.finance .label{color:#9eb7a5;font:800 8px ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}.finance strong{display:block;color:#b6f2c5;font-size:22px;font-weight:900;margin-top:2px}.finance small{color:#7f9487;font-size:9px}
+.finance .live-chip{font:800 8px ui-monospace,monospace;letter-spacing:1px;color:#a6dcb3;border:1px solid #3e7954;padding:7px 10px;white-space:nowrap}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:28px 0 13px}
+.panel-head h2{font-size:22px;letter-spacing:-.4px;margin:5px 0 0}.panel-head p{margin:5px 0 0;color:#84919c;font-size:10px}
+.toolbar{display:flex;align-items:center;gap:10px;margin:15px 0 15px}.search-wrap{position:relative;flex:1}.search-wrap:before{content:"⌕";position:absolute;left:13px;top:6px;color:#87939e;font-size:22px}
+.filters input{width:100%;padding:12px 14px 12px 38px;min-width:0;background:#0e141a;border:1px solid #394550;color:var(--white);font-size:11px;outline:none;transition:border-color .2s,box-shadow .2s}
+.filters input:focus{border-color:#bb7055;box-shadow:0 0 0 3px #df3b321a}.count{font:800 9px ui-monospace,monospace;color:#93a0aa;white-space:nowrap}
+.entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.entry-card{position:relative;min-width:0;background:linear-gradient(145deg,#151e27f5,#0d1319f7);border:1px solid #36434e;box-shadow:0 13px 32px #0004;overflow:hidden;animation:cardIn .42s both;transition:transform .22s,border-color .22s,box-shadow .22s}
+.entry-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--card-accent,var(--amber));opacity:.85}
+.entry-card[data-status="incomplete"]{--card-accent:var(--amber)}.entry-card[data-status="pending"]{--card-accent:var(--blue)}.entry-card[data-status="complete"],.entry-card[data-status="confirmed"]{--card-accent:var(--green)}.entry-card[data-status="banned"]{--card-accent:#ef7777}
+.entry-card:hover,.entry-card.open{transform:translateY(-3px);border-color:#61717f;box-shadow:0 19px 42px #0008}
+.entry-card__toggle{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;text-align:left;padding:16px 17px 13px 20px;border:0;background:transparent;color:inherit}
+.entry-card__identity{min-width:0}.entry-card__ref{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#ffb27d;font:900 9px ui-monospace,monospace;letter-spacing:.8px}
+.entry-card__name{font-size:19px;line-height:1.15;font-weight:900;letter-spacing:-.3px;margin-top:6px;overflow-wrap:anywhere}
+.entry-card__sub{color:#96a3ad;font-size:10px;margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #53616d;color:#c4ced6;font:900 8px ui-monospace,monospace;letter-spacing:.75px;text-transform:uppercase;white-space:nowrap}
+.badge.incomplete{color:var(--amber);border-color:#8e6839;background:#8e68391a}.badge.pending{color:var(--blue);border-color:#476f91;background:#476f911a}.badge.complete,.badge.confirmed{color:var(--green);border-color:#3f8055;background:#3f80551a}.badge.banned,.badge.rejected{color:#ff9b9b;border-color:#82443f;background:#82443f1a}.badge.waitlisted{color:var(--purple);border-color:#735c89;background:#735c891a}
+.entry-card__chevron{flex:0 0 auto;color:#8b98a3;font-size:18px;transition:transform .2s}.entry-card.open .entry-card__chevron{transform:rotate(180deg);color:var(--orange)}
+.entry-card__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 17px 15px 20px}
+.entry-field{min-width:0;padding:9px 10px;background:#080e13a8;border:1px solid #27323b}
+.entry-field.wide{grid-column:1/-1}
+.entry-field span{display:block;color:#7f8c97;font:800 7px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.entry-field strong,.entry-field a{display:block;color:#e5e9eb;font-size:10px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:650;text-decoration:none}
+.entry-field a{color:#9bd7ab}.entry-field a:hover{text-decoration:underline}
+.entry-card__actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 17px 14px 20px;border-top:1px solid #34414d;background:linear-gradient(90deg,#202a34,#111820);animation:expandIn .2s ease-out}
+.entry-card__actions .btn{flex:1;min-width:145px}
+.entry-card__foot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:0 17px 12px 20px;color:#71808b;font:700 8px ui-monospace,monospace;letter-spacing:.7px;text-transform:uppercase}
+.empty{padding:55px 18px;text-align:center;color:#9aa6af;font-size:12px;background:linear-gradient(145deg,#121a22,#0c1116);border:1px dashed #46545f}
+.empty strong{display:block;color:#fff;font-size:16px;margin-bottom:5px}.message{min-height:20px;margin:12px 0;color:#b9c4cd;font-size:10px}.note{margin:22px 0 0;color:#687681;font-size:9px;text-align:center;line-height:1.8}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:#030609d9;backdrop-filter:blur(9px);animation:fadeIn .18s ease both}
+.modal-card{width:min(100%,530px);max-height:min(90vh,920px);overflow:auto;padding:25px;background:linear-gradient(145deg,#1b252f,#0c1218);border:1px solid #6b5148;box-shadow:0 28px 100px #000b;position:relative;animation:modalIn .24s ease-out both}
+.modal-card:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--orange),transparent)}
+.modal-card.wide{width:min(100%,800px)}
+.modal-card h2{font-size:26px;letter-spacing:-.7px;margin:6px 0 7px}.modal-card p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 16px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.detail-item{min-width:0;padding:11px 12px;background:#090f14;border:1px solid #303c47}
+.detail-item.wide{grid-column:1/-1}.detail-item span{display:block;color:#8b98a3;font:900 8px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.detail-item strong,.detail-item a{display:block;color:#f0f2f3;font-size:11px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:650;text-decoration:none}.detail-item a{color:#9bd7ab}
+.modal-label{display:block;font:900 8px ui-monospace,monospace;color:var(--orange);letter-spacing:1.4px;margin:14px 0 7px}
+.amount-input{width:100%;padding:15px 14px;background:#080d12;border:1px solid #46525d;color:#fff;font-size:22px;font-weight:800;outline:none}
+.amount-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff99541c}
+.modal-error{min-height:18px;margin-top:9px;color:#ff8d87;font-size:10px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}.modal-actions .btn{min-width:125px}
+.modal-footnote{margin-top:12px;color:#81909a;font-size:9px;line-height:1.7}
+.success-screen{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#050a0ddd;backdrop-filter:blur(10px);animation:fadeIn .2s both}
+.success-card{width:min(100%,410px);padding:36px 28px;text-align:center;background:linear-gradient(145deg,#17271e,#0b1510);border:1px solid #3d8655;box-shadow:0 24px 90px #000b;animation:modalIn .3s ease-out both}
+.check{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#1c7240;color:#d8ffe2;font-size:39px;box-shadow:0 0 0 9px #1c724022;animation:checkIn .45s .1s ease-out both}
+.success-card h2{margin:0;color:#b2f1c2;font-size:29px}.success-card p{color:#a5b9ab;font-size:11px;line-height:1.8}
+.slot-big{display:block;color:#fff;font-size:48px;font-weight:900;letter-spacing:1px;margin:8px 0 2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes expandIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes checkIn{from{transform:scale(.4) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.42}}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.entry-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .shell{padding:10px 10px 42px}.topbar{top:5px;padding:11px 12px;align-items:flex-start;flex-direction:column}.top-right{width:100%;justify-content:space-between;flex-wrap:wrap}
+ .title{margin:25px 0 17px;align-items:flex-start;flex-direction:column}.title-mark{width:100%;text-align:left}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:13px}.stat strong{font-size:27px}.stat small{font-size:8px}
+ .finance{padding:12px;align-items:flex-start}.finance strong{font-size:19px}.finance .live-chip{font-size:7px}
+ .panel-head{align-items:flex-start;flex-direction:column}.toolbar{flex-direction:column;align-items:stretch}.entry-card__grid{grid-template-columns:1fr}.entry-field.wide{grid-column:auto}
+ .entry-card__toggle{padding:14px 13px 12px 16px}.entry-card__grid{padding:0 13px 13px 16px}.entry-card__actions{padding:11px 13px 13px 16px}.entry-card__foot{padding:0 13px 12px 16px}
+ .entry-card__actions .btn{min-width:100%;width:100%}.detail-grid{grid-template-columns:1fr}.detail-item.wide{grid-column:auto}.modal-card{padding:20px 16px}.modal-actions{flex-direction:column-reverse}.modal-actions .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main class="shell" id="managerApp">
 <header class="topbar">
- <div class="brand"><img src="thewings.png" alt="The Wings"><div><strong>THE WINGS TOURNAMENTS</strong><small>TOURNAMENT OPERATIONS</small></div></div>
- <div class="top-right"><span class="live" id="liveStatus"><i></i> CONNECTING LIVE DATA</span><button class="btn ghost" id="refreshBtn" type="button">Refresh</button><button class="btn" id="logoutBtn" type="button">Lock Panel</button></div>
+ <div class="brand"><img src="thewings.png" alt="The Wings"><div><strong>THE WINGS TOURNAMENTS</strong><small>MANAGER OPERATIONS · AHMED RAZA</small></div></div>
+ <div class="top-right"><span class="live" id="liveStatus"><i></i> CONNECTING LIVE DATA</span><button class="btn ghost" id="refreshBtn" type="button">↻ Refresh</button><button class="btn" id="logoutBtn" type="button">Lock Panel</button></div>
 </header>
+
 <section class="title">
- <div><div class="eyebrow">AHMED RAZA · TOURNAMENT MANAGER</div><h1>Welcome, Ahmed Raza</h1><p>Review new registrations, verify Easypaisa payments and book tournament slots.</p></div>
+ <div><div class="eyebrow">TOURNAMENT CONTROL / PRIVATE WORKSPACE</div><h1>Welcome back,<br><span>Ahmed Raza.</span></h1><p>Review every player entry, move registrations to payment, verify Easypaisa and assign slots from one live register.</p></div>
+ <div class="title-mark">THE WINGS / OPERATIONS<strong>LIVE REGISTER</strong></div>
 </section>
-<section class="stats">
- <div class="stat"><span>Total Entries</span><strong id="totalCount">0</strong></div>
- <div class="stat incomplete"><span>Incomplete</span><strong id="incompleteCount">0</strong></div>
- <div class="stat pending"><span>Pending Payment</span><strong id="pendingCount">0</strong></div>
- <div class="stat complete"><span>Complete / Paid</span><strong id="completeCount">0</strong></div>
+
+<section class="stats" aria-label="Entry status filters">
+ <button class="stat incomplete active" type="button" data-view="incomplete" aria-pressed="true"><span>Incomplete Entries</span><strong id="incompleteCount">0</strong><small>New form submissions · review</small></button>
+ <button class="stat pending" type="button" data-view="pending" aria-pressed="false"><span>Pending Payment</span><strong id="pendingCount">0</strong><small>Converted · awaiting payment</small></button>
+ <button class="stat complete" type="button" data-view="complete" aria-pressed="false"><span>Complete / Paid</span><strong id="completeCount">0</strong><small>Payment verified · slot assigned</small></button>
+ <button class="stat banned" type="button" data-view="banned" aria-pressed="false"><span>Banned Entries</span><strong id="bannedCount">0</strong><small>Removed from active slots</small></button>
+ <button class="stat all" type="button" data-view="all" aria-pressed="false"><span>All Entries</span><strong id="allCount">0</strong><small>Full registration register</small></button>
 </section>
-<section class="stats" style="margin-top:12px">
- <div class="stat collected" style="grid-column:span 2"><span>Total Easypaisa Received</span><strong id="collectedCount">Rs. 0</strong></div>
- <div class="stat" style="grid-column:span 2"><span>Live Register</span><strong style="font-size:16px;margin-top:10px" id="recordCount">0 RECORDS</strong></div>
+
+<section class="finance">
+ <div><div class="label">TOTAL PAYMENT RECORDED</div><strong id="collectedCount">Rs. 0</strong><small>Recorded receipts · Easypaisa</small></div>
+ <span class="live-chip" id="recordCount">0 RECORDS · LIVE</span>
 </section>
-<section class="toolbar">
- <div class="filters"><input type="search" id="searchInput" placeholder="Search player, IGN, UID, reference or phone…"><select id="statusFilter"><option value="">All statuses</option><option value="incomplete">Incomplete</option><option value="pending">Pending</option><option value="complete">Complete</option><option value="waitlisted">Waitlisted</option><option value="rejected">Rejected</option></select></div>
- <span class="count" id="shownCount">0 SHOWN</span>
+
+<section id="entriesSection">
+ <div class="panel-head"><div><div class="eyebrow">REGISTRATION PIPELINE</div><h2 id="sectionTitle">Incomplete Entries</h2><p id="sectionSubtitle">New submissions from the player form appear here automatically.</p></div><span class="count" id="shownCount">0 SHOWN</span></div>
+ <div class="toolbar filters"><div class="search-wrap"><input type="search" id="searchInput" placeholder="Search player, IGN, UID, WhatsApp, email or reference…"></div></div>
+ <div class="message" id="panelMessage" role="status"></div>
+ <div class="entry-grid" id="entryGrid" aria-live="polite"></div>
+ <div class="empty hidden" id="emptyState"><strong id="emptyTitle">No incomplete entries</strong><span id="emptyText">New player submissions will appear here.</span></div>
 </section>
-<div class="workflow-note"><strong>ENTRY FLOW:</strong> INCOMPLETE → <strong>CONVERT TO BOOK A SLOT</strong> → PENDING PAYMENT → <strong>COMPLETE ENTRY</strong> (record the received amount and assign a slot). Each action updates the same registration record.</div>
-<div class="message" id="panelMessage" role="status"></div>
-<div class="table-wrap">
-<table><thead><tr><th>Reference / Player</th><th>Game Profile</th><th>Format / Team</th><th>Contact</th><th>Status</th><th>Payment</th><th>Slot</th><th>Action</th></tr></thead><tbody id="entryRows"></tbody></table>
-<div class="empty hidden" id="emptyState">No registrations have arrived yet.</div>
-</div>
-<p class="note">Easypaisa screenshots are checked manually by the tournament manager on WhatsApp. A slot is booked only after the payment has been verified and recorded here.</p>
+<p class="note">Player details are kept on the same registration record throughout the workflow. A tournament slot is assigned only after the manager records a verified payment.</p>
 </main>
 
 <div class="modal hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
- <div class="modal-card detail-card">
-  <div class="eyebrow">PLAYER REGISTRATION · FULL RECORD</div><h2 id="detailsTitle">Entry details</h2>
+ <div class="modal-card wide">
+  <div class="eyebrow">PLAYER REGISTRATION / FULL RECORD</div><h2 id="detailsTitle">Entry details</h2><p>All information submitted by the player is shown below.</p>
   <div id="detailsContent" class="detail-grid"></div>
-  <div class="detail-actions"><button class="btn ghost" id="closeDetails" type="button">Close</button><button class="btn review hidden" id="convertFromDetails" type="button">Convert to Book a Slot</button><button class="btn success hidden" id="completeFromDetails" type="button">Complete Entry</button></div>
+  <div class="modal-actions"><button class="btn ghost" id="closeDetails" type="button">Close</button></div>
  </div>
 </div>
 
 <div class="modal hidden" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
- <div class="modal-card">
-  <div class="eyebrow">PAYMENT VERIFICATION · EASYPaisa</div><h2 id="paymentTitle">Confirm payment</h2>
-  <p id="paymentPlayer">Check the player's WhatsApp screenshot first. Confirm the registration details and enter the exact amount received.</p>
-  <div id="paymentEntryDetails" class="payment-details"></div>
-  <label for="paymentAmount">AMOUNT RECEIVED (PKR)</label><input id="paymentAmount" type="number" min="1" max="100000000" step="1" placeholder="e.g. 500">
+ <div class="modal-card wide">
+  <div class="eyebrow">PENDING PAYMENT / EASYPaisa</div><h2 id="paymentTitle">Complete this slot</h2>
+  <p id="paymentPlayer">Confirm the player's details and the Easypaisa payment before completing the entry.</p>
+  <div id="paymentEntryDetails" class="detail-grid"></div>
+  <label class="modal-label" for="paymentAmount">AMOUNT RECEIVED (PKR)</label>
+  <input class="amount-input" id="paymentAmount" type="number" min="1" max="100000000" step="1" value="500" inputmode="numeric">
   <div class="modal-error" id="paymentError" role="alert"></div>
-  <div class="modal-actions"><button class="btn ghost" id="cancelPayment" type="button">Cancel</button><button class="btn success" id="confirmPayment" type="button">Complete Entry · Book Slot</button></div>
+  <div class="modal-actions"><button class="btn ghost" id="cancelPayment" type="button">Cancel</button><button class="btn success" id="confirmPayment" type="button">✓ Paid &amp; Complete</button></div>
+  <div class="modal-footnote">Default amount is Rs. 500. Change it to the exact amount received. Slot assignment and completion happen together after confirmation.</div>
  </div>
 </div>
+
+<div class="modal hidden" id="banModal" role="dialog" aria-modal="true" aria-labelledby="banTitle">
+ <div class="modal-card">
+  <div class="eyebrow">MANAGER ACTION / RESTRICT ENTRY</div><h2 id="banTitle">Ban this entry?</h2>
+  <p id="banText">This removes the entry from active completed slots. Its submitted details and payment history are preserved.</p>
+  <div class="modal-error" id="banError" role="alert"></div>
+  <div class="modal-actions"><button class="btn ghost" id="cancelBan" type="button">Cancel</button><button class="btn danger" id="confirmBan" type="button">Ban Entry</button></div>
+ </div>
+</div>
+
 <div class="success-screen hidden" id="successScreen" aria-live="polite">
- <div class="success-card"><div class="check">✓</div><div class="eyebrow">PAYMENT RECORDED</div><h2>SLOT BOOKED</h2><span class="slot-big" id="successSlot">#001</span><p id="successText">Entry marked complete successfully.</p><span class="status complete">ENTRY COMPLETE</span></div>
+ <div class="success-card"><div class="check">✓</div><div class="eyebrow">PAYMENT RECORDED SUCCESSFULLY</div><h2>SLOT BOOKED</h2><span class="slot-big" id="successSlot">#001</span><p id="successText">Entry marked complete successfully.</p><span class="badge complete">ENTRY COMPLETE</span></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -80,112 +193,205 @@
 var ACCESS_ROUTE=[116,119,45,110,50,120,55,99,46,104,116,109,108];
 var sb=window.twGetSupabase?window.twGetSupabase():null;
 var managerEmail=String(window.TW_MANAGER_EMAIL||"").toLowerCase();
-var entries=[],activePayment=null,activeDetails=null,channel=null,refreshing=false;
+var entries=[],activeView="incomplete",activePayment=null,activeBan=null,channel=null,refreshing=false;
 var $=function(id){return document.getElementById(id);};
+var sectionInfo={
+ incomplete:["Incomplete Entries","New player form submissions appear here. Review the full entry, then convert it to Pending."],
+ pending:["Pending Payment","These entries have been converted from Incomplete and are waiting for payment verification."],
+ complete:["Complete / Paid","Payments have been recorded and tournament slots have been assigned."],
+ banned:["Banned Entries","Banned entries are removed from active slots. Their registration and payment history remains preserved."],
+ all:["All Entries","Every registration, grouped by its current status."]
+};
+var selectFields="id,reference,created_at,updated_at,tournament,format,full_name,team,ign,uid,whatsapp,email,teammates,notes,status,assigned_slot,payment_amount,payment_method,payment_received_at";
 function money(value){return "Rs. "+Number(value||0).toLocaleString("en-PK",{maximumFractionDigits:0});}
 function goAccess(){window.location.replace(String.fromCharCode.apply(null,ACCESS_ROUTE));}
 function setMessage(text,isError){$("panelMessage").textContent=text||"";$("panelMessage").style.color=isError?"#ff8d87":"#b9c4cd";}
 function setLive(text,ok){$("liveStatus").innerHTML="<i></i> "+text;$("liveStatus").style.color=ok?"#a6dcb3":"#e7b15f";}
-function safeCell(parent,tag,text,cls){var el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text||"";parent.appendChild(el);return el;}
-function statusBadge(status){var label=status==="confirmed"?"LEGACY CONFIRMED":status.toUpperCase();return '<span class="status '+status+'">'+label+"</span>";}
+function safeText(value){return value===null||value===undefined||String(value).trim()===""?"Not provided":String(value);}
+function makeNode(tag,className,text){
+ var el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;
+}
+function makeBadge(status){
+ var label=status==="confirmed"?"CONFIRMED":String(status||"").replace(/_/g," ").toUpperCase();
+ return makeNode("span","badge "+status,label);
+}
+function addCardField(parent,label,value,wide,href){
+ var field=makeNode("div","entry-field"+(wide?" wide":""));
+ field.appendChild(makeNode("span","",label));
+ if(href&&value&&String(value).trim()){
+  var a=makeNode("a","",String(value));a.href=href;a.target="_blank";a.rel="noopener noreferrer";field.appendChild(a);
+ }else field.appendChild(makeNode("strong","",safeText(value)));
+ parent.appendChild(field);
+}
+function addDetail(container,label,value,wide,href){
+ var item=makeNode("div","detail-item"+(wide?" wide":""));
+ item.appendChild(makeNode("span","",label));
+ if(href&&value&&String(value).trim()){
+  var a=makeNode("a","",String(value));a.href=href;a.target="_blank";a.rel="noopener noreferrer";item.appendChild(a);
+ }else item.appendChild(makeNode("strong","",safeText(value)));
+ container.appendChild(item);
+}
+function renderEntryDetails(container,e){
+ container.replaceChildren();
+ var phone=String(e.whatsapp||"").replace(/\D/g,"");
+ var email=String(e.email||"").trim();
+ addDetail(container,"Registration reference",e.reference);
+ addDetail(container,"Submitted at",e.created_at?new Date(e.created_at).toLocaleString():"Not available");
+ addDetail(container,"Current status",String(e.status||"").toUpperCase());
+ addDetail(container,"Tournament / match",e.tournament);
+ addDetail(container,"Battle format",e.format);
+ addDetail(container,"Player / team leader",e.full_name);
+ addDetail(container,"Team name",e.team);
+ addDetail(container,"In-game name (IGN)",e.ign);
+ addDetail(container,"Free Fire UID",e.uid);
+ addDetail(container,"WhatsApp",e.whatsapp,false,phone?"https://wa.me/"+phone:null);
+ addDetail(container,"Email address",e.email,false,email?"mailto:"+email:null);
+ addDetail(container,"Teammate IGN and UID",e.teammates,true);
+ addDetail(container,"Additional message / notes",e.notes,true);
+ addDetail(container,"Assigned slot",e.assigned_slot?"#"+String(e.assigned_slot).padStart(3,"0"):"Not booked");
+ addDetail(container,"Payment amount",e.payment_amount?money(e.payment_amount):"Not recorded");
+ addDetail(container,"Payment method",e.payment_method);
+ addDetail(container,"Payment received at",e.payment_received_at?new Date(e.payment_received_at).toLocaleString():"Not recorded");
+}
+function openDetails(e){
+ $("detailsTitle").textContent=(e.full_name||"Player entry")+" · "+(e.reference||"");
+ renderEntryDetails($("detailsContent"),e);$("detailsModal").classList.remove("hidden");
+}
+function closeDetails(){$("detailsModal").classList.add("hidden");}
+function entryIsComplete(e){return e.status==="complete"||e.status==="confirmed";}
+function matchesView(e){
+ if(activeView==="all")return true;
+ if(activeView==="complete")return entryIsComplete(e);
+ return e.status===activeView;
+}
+function createCard(e,index){
+ var card=makeNode("article","entry-card"+(index>5?"":""));
+ card.dataset.status=e.status;
+ var toggle=makeNode("button","entry-card__toggle");
+ toggle.type="button";toggle.setAttribute("aria-expanded","false");
+ var identity=makeNode("div","entry-card__identity");
+ var refline=makeNode("div","entry-card__ref");
+ refline.appendChild(makeNode("span","",e.reference||"NO REFERENCE"));
+ refline.appendChild(makeBadge(e.status));
+ identity.appendChild(refline);
+ identity.appendChild(makeNode("div","entry-card__name",e.full_name||"Unnamed player"));
+ identity.appendChild(makeNode("div","entry-card__sub",(e.team?"Team: "+e.team+" · ":"")+(e.tournament||"Format not selected")+" · "+(e.format||"—")));
+ toggle.appendChild(identity);
+ toggle.appendChild(makeNode("span","entry-card__chevron","⌄"));
+ toggle.addEventListener("click",function(){
+  var open=card.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));
+  var actions=card.querySelector(".entry-card__actions");actions.classList.toggle("hidden",!open);
+ });
+ card.appendChild(toggle);
+
+ var grid=makeNode("div","entry-card__grid");
+ var phone=String(e.whatsapp||"").replace(/\D/g,"");
+ var email=String(e.email||"").trim();
+ addCardField(grid,"Tournament / match",e.tournament);
+ addCardField(grid,"Battle format",e.format);
+ addCardField(grid,"In-game name (IGN)",e.ign);
+ addCardField(grid,"Free Fire UID",e.uid);
+ addCardField(grid,"WhatsApp",e.whatsapp,false,phone?"https://wa.me/"+phone:null);
+ addCardField(grid,"Email address",e.email,false,email?"mailto:"+email:null);
+ addCardField(grid,"Team name",e.team);
+ addCardField(grid,"Submitted at",e.created_at?new Date(e.created_at).toLocaleString():"Not available");
+ addCardField(grid,"Teammate IGN and UID",e.teammates,true);
+ addCardField(grid,"Additional message / notes",e.notes,true);
+ if(e.payment_amount)addCardField(grid,"Payment amount",money(e.payment_amount));
+ if(e.payment_method)addCardField(grid,"Payment method",e.payment_method);
+ if(e.payment_received_at)addCardField(grid,"Payment received",new Date(e.payment_received_at).toLocaleString());
+ addCardField(grid,"Assigned slot",e.assigned_slot?"#"+String(e.assigned_slot).padStart(3,"0"):"Not booked");
+ card.appendChild(grid);
+
+ var actions=makeNode("div","entry-card__actions hidden");
+ var view=makeNode("button","btn ghost","View Details");view.type="button";view.addEventListener("click",function(){openDetails(e);});actions.appendChild(view);
+ if(e.status==="incomplete"){
+  var convert=makeNode("button","btn review","Convert to Book a Slot");convert.type="button";convert.addEventListener("click",function(){moveToPending(e,convert);});actions.appendChild(convert);
+ }else if(e.status==="pending"){
+  var complete=makeNode("button","btn success","Complete Slot");complete.type="button";complete.addEventListener("click",function(){openPayment(e);});actions.appendChild(complete);
+ }else if(entryIsComplete(e)){
+  var ban=makeNode("button","btn danger","Ban Entry");ban.type="button";ban.addEventListener("click",function(){openBan(e);});actions.appendChild(ban);
+ }else if(e.status==="waitlisted"||e.status==="rejected"){
+  var restore=makeNode("button","btn ghost","Move to Pending");restore.type="button";restore.addEventListener("click",function(){changeStatus(e,"pending");});actions.appendChild(restore);
+ }
+ card.appendChild(actions);
+ var foot=makeNode("div","entry-card__foot");
+ foot.appendChild(makeNode("span","",e.status==="pending"?"Payment pending":entryIsComplete(e)?"Slot "+(e.assigned_slot?"#"+e.assigned_slot:"assigned"):e.status==="banned"?"Entry banned":"Awaiting manager review"));
+ foot.appendChild(makeNode("span","",e.payment_amount?money(e.payment_amount):"—"));
+ card.appendChild(foot);
+ return card;
+}
 function render(){
- var query=$("searchInput").value.trim().toLowerCase(),filter=$("statusFilter").value;
- var shown=entries.filter(function(e){
-  return (!filter||e.status===filter)&&[e.reference,e.full_name,e.team,e.ign,e.uid,e.tournament,e.whatsapp,e.email,e.teammates,e.notes].join(" ").toLowerCase().includes(query);
+ var query=$("searchInput").value.trim().toLowerCase();
+ var viewEntries=entries.filter(function(e){
+  var hay=[e.reference,e.full_name,e.team,e.ign,e.uid,e.tournament,e.format,e.whatsapp,e.email,e.teammates,e.notes,e.status].join(" ").toLowerCase();
+  return matchesView(e)&&(!query||hay.includes(query));
  });
- var incomplete=entries.filter(function(e){return e.status==="incomplete";}).length;
- var pending=entries.filter(function(e){return e.status==="pending";}).length;
- var complete=entries.filter(function(e){return e.status==="complete";}).length;
- var collected=entries.reduce(function(sum,e){return sum+Number(e.payment_amount||0);},0);
- $("totalCount").textContent=entries.length;$("incompleteCount").textContent=incomplete;$("pendingCount").textContent=pending;$("completeCount").textContent=complete;$("collectedCount").textContent=money(collected);$("recordCount").textContent=entries.length+" RECORDS";$("shownCount").textContent=shown.length+" SHOWN";
- var body=$("entryRows");body.replaceChildren();$("emptyState").classList.toggle("hidden",shown.length!==0);
- shown.forEach(function(e){
-  var tr=document.createElement("tr"),player=tr.insertCell(),game=tr.insertCell(),format=tr.insertCell(),contact=tr.insertCell(),state=tr.insertCell(),payment=tr.insertCell(),slot=tr.insertCell(),action=tr.insertCell();
-  safeCell(player,"span",e.reference,"ref");safeCell(player,"strong",e.full_name);if(e.team)safeCell(player,"small","Team: "+e.team);
-  safeCell(game,"strong",e.ign);safeCell(game,"small","UID "+e.uid);
-  safeCell(format,"strong",e.tournament);if(e.format)safeCell(format,"small",e.format);if(e.teammates)safeCell(format,"small","Teammates: "+e.teammates);if(e.notes)safeCell(format,"small","Notes: "+e.notes);
-  if(e.whatsapp){var digits=String(e.whatsapp).replace(/\D/g,"");var wa=document.createElement("a");wa.className="wa";wa.href="https://wa.me/"+digits;wa.target="_blank";wa.rel="noopener noreferrer";wa.textContent=e.whatsapp;contact.appendChild(wa);}else safeCell(contact,"small","No phone");
-  if(e.email)safeCell(contact,"small",e.email);
-  state.innerHTML=statusBadge(e.status);
-  if(e.payment_amount)safeCell(payment,"strong",money(e.payment_amount));else safeCell(payment,"small",e.status==="pending"?"Awaiting verification":"—");
-  if(e.payment_method)safeCell(payment,"small",e.payment_method);if(e.payment_received_at)safeCell(payment,"small",new Date(e.payment_received_at).toLocaleString());
-  safeCell(slot,"strong",e.assigned_slot?"#"+String(e.assigned_slot).padStart(3,"0"):"—");
-  var group=document.createElement("div");group.className="actions";
-  var details=document.createElement("button");details.type="button";details.className="btn ghost";details.textContent="View Details";details.addEventListener("click",function(){openDetails(e);});group.appendChild(details);
-  if(e.status==="incomplete"){
-   var review=document.createElement("button");review.type="button";review.className="btn review";review.textContent="Convert to Book a Slot";review.addEventListener("click",function(){moveToPending(e);});group.appendChild(review);
-  }else if(e.status==="pending"){
-   var pay=document.createElement("button");pay.type="button";pay.className="btn success";pay.textContent="Complete Entry";pay.addEventListener("click",function(){openPayment(e);});group.appendChild(pay);
-   var wait=document.createElement("button");wait.type="button";wait.className="btn ghost";wait.textContent="Waitlist";wait.addEventListener("click",function(){changeStatus(e,"waitlisted");});group.appendChild(wait);
-  }else if(e.status==="complete"){
-   safeCell(group,"span","✓ COMPLETE","status complete");
-  }else if(e.status==="waitlisted"||e.status==="rejected"||e.status==="confirmed"){
-   var reopen=document.createElement("button");reopen.type="button";reopen.className="btn ghost";reopen.textContent="Move to Pending";reopen.addEventListener("click",function(){changeStatus(e,"pending");});group.appendChild(reopen);
-  }
-  action.appendChild(group);
+ $("entryGrid").replaceChildren();
+ viewEntries.forEach(function(e,index){$("entryGrid").appendChild(createCard(e,index));});
+ $("entryGrid").classList.toggle("hidden",viewEntries.length===0);
+ $("emptyState").classList.toggle("hidden",viewEntries.length!==0);
+ $("shownCount").textContent=viewEntries.length+" SHOWN";
+ $("sectionTitle").textContent=sectionInfo[activeView][0];
+ $("sectionSubtitle").textContent=sectionInfo[activeView][1];
+ $("emptyTitle").textContent="No "+sectionInfo[activeView][0].toLowerCase();
+ $("emptyText").textContent=activeView==="incomplete"?"New player submissions will appear here automatically.":"There are no entries in this section right now.";
+ document.querySelectorAll("[data-view]").forEach(function(button){
+  var isActive=button.dataset.view===activeView;button.classList.toggle("active",isActive);button.setAttribute("aria-pressed",String(isActive));
  });
+}
+function updateCounts(){
+ var count=function(status){return entries.filter(function(e){return e.status===status;}).length;};
+ $("incompleteCount").textContent=count("incomplete");
+ $("pendingCount").textContent=count("pending");
+ $("completeCount").textContent=entries.filter(entryIsComplete).length;
+ $("bannedCount").textContent=count("banned");
+ $("allCount").textContent=entries.length;
+ var total=entries.reduce(function(sum,e){return sum+Number(e.payment_amount||0);},0);
+ $("collectedCount").textContent=money(total);
+ $("recordCount").textContent=entries.length+" RECORDS · LIVE";
 }
 async function loadEntries(){
  if(!sb||refreshing)return;refreshing=true;
  try{
-  var result=await sb.from("tournament_entries").select("id,reference,created_at,updated_at,tournament,format,full_name,team,ign,uid,whatsapp,email,teammates,notes,status,assigned_slot,payment_amount,payment_method,payment_received_at").order("created_at",{ascending:false}).limit(1000);
+  var result=await sb.from("tournament_entries").select(selectFields).order("created_at",{ascending:false}).limit(1000);
   if(result.error)throw result.error;
   entries=Array.isArray(result.data)?result.data:[];
-  render();setMessage("Register updated · "+new Date().toLocaleTimeString());
- }catch(error){setMessage("Could not load the shared register. Check the database setup and manager permissions.",true);setLive("DATABASE ISSUE",false);}
- finally{refreshing=false;}
+  updateCounts();render();
+  setMessage("Register synchronised · "+new Date().toLocaleTimeString());
+ }catch(error){
+  setMessage("Register could not load: "+(error&&error.message?error.message:"Check manager permissions and database connection."),true);
+  setLive("DATABASE ERROR",false);
+ }finally{refreshing=false;}
 }
-function addDetail(container,label,value,wide,link){
- var item=document.createElement("div");item.className="detail-item"+(wide?" wide":"");
- safeCell(item,"span",label);
- if(link&&value){var a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener noreferrer";a.textContent=value;item.appendChild(a);}
- else safeCell(item,"strong",value||"Not provided");
- container.appendChild(item);
-}
-function renderEntryDetails(container,entry){
- container.replaceChildren();
- addDetail(container,"Registration reference",entry.reference);
- addDetail(container,"Submitted at",entry.created_at?new Date(entry.created_at).toLocaleString():"Not available");
- addDetail(container,"Current status",String(entry.status||"").toUpperCase());
- addDetail(container,"Tournament / match",entry.tournament);
- addDetail(container,"Battle format",entry.format);
- addDetail(container,"Player / team leader",entry.full_name);
- addDetail(container,"Team name",entry.team);
- addDetail(container,"In-game name (IGN)",entry.ign);
- addDetail(container,"Free Fire UID",entry.uid);
- var digits=String(entry.whatsapp||"").replace(/\D/g,"");
- addDetail(container,"WhatsApp",entry.whatsapp,false,digits?"https://wa.me/"+digits:null);
- addDetail(container,"Email",entry.email);
- addDetail(container,"Teammate IGN and UID",entry.teammates,true);
- addDetail(container,"Additional message / notes",entry.notes,true);
- addDetail(container,"Assigned slot",entry.assigned_slot?"#"+String(entry.assigned_slot).padStart(3,"0"):"Not booked");
- addDetail(container,"Payment received",entry.payment_amount?money(entry.payment_amount):"Not recorded");
- addDetail(container,"Payment method",entry.payment_method);
- addDetail(container,"Payment date",entry.payment_received_at?new Date(entry.payment_received_at).toLocaleString():"Not recorded");
-}
-function openDetails(entry){
- activeDetails=entry;renderEntryDetails($("detailsContent"),entry);
- $("convertFromDetails").classList.toggle("hidden",entry.status!=="incomplete");
- $("completeFromDetails").classList.toggle("hidden",entry.status!=="pending");
- $("detailsTitle").textContent=(entry.full_name||"Player entry")+" · "+(entry.reference||"");
- $("detailsModal").classList.remove("hidden");
-}
-function closeDetails(){$("detailsModal").classList.add("hidden");activeDetails=null;}
-async function moveToPending(entry){
- setMessage("Moving "+entry.reference+" to Pending…");
- var result=await sb.from("tournament_entries").update({status:"pending"}).eq("id",entry.id).eq("status","incomplete").select("id,status").maybeSingle();
- if(result.error){setMessage("Could not update this entry: "+result.error.message,true);return;}
- if(!result.data||result.data.status!=="pending"){setMessage("This entry is no longer Incomplete. Refresh the register and check its current status.",true);await loadEntries();return;}
- closeDetails();setMessage("Entry converted successfully. The same registration is now in Pending Payment.");await loadEntries();
+async function moveToPending(entry,button){
+ if(!entry||entry.status!=="incomplete")return;
+ if(button){button.disabled=true;button.textContent="Converting…";}
+ setMessage("Converting "+entry.reference+" to Pending Payment…");
+ try{
+  var result=await sb.from("tournament_entries").update({status:"pending"}).eq("id",entry.id).eq("status","incomplete").select("id,status").maybeSingle();
+  if(result.error)throw result.error;
+  if(!result.data||result.data.status!=="pending")throw new Error("This entry has already changed status. Refresh the register.");
+  setMessage("Entry converted. The same registration is now in Pending Payment.");
+  await loadEntries();
+ }catch(error){
+  setMessage("Conversion failed: "+(error.message||"Please refresh and try again."),true);
+  if(button){button.disabled=false;button.textContent="Convert to Book a Slot";}
+ }
 }
 async function changeStatus(entry,status){
- var result=await sb.from("tournament_entries").update({status:status}).eq("id",entry.id);
- if(result.error){setMessage("Status could not be changed. Refresh and try again.",true);return;}
- setMessage("Entry status updated.");await loadEntries();
+ try{
+  var result=await sb.from("tournament_entries").update({status:status}).eq("id",entry.id).eq("status",entry.status).select("id,status").maybeSingle();
+  if(result.error)throw result.error;
+  if(!result.data)throw new Error("Entry status has changed. Refresh the register.");
+  setMessage("Entry moved to Pending Payment.");await loadEntries();
+ }catch(error){setMessage("Status update failed: "+error.message,true);}
 }
 function openPayment(entry){
- activePayment=entry;$("paymentAmount").value="";$("paymentError").textContent="";
- $("paymentPlayer").textContent="Verify this Pending entry before completing it. The original registration details below will remain attached to the same record.";
+ if(!entry||entry.status!=="pending")return;
+ activePayment=entry;
+ $("paymentAmount").value="500";$("paymentError").textContent="";
+ $("paymentPlayer").textContent="Verify the Easypaisa payment for "+entry.full_name+" ("+entry.reference+"). The full original form details are shown below.";
  renderEntryDetails($("paymentEntryDetails"),entry);
  $("paymentModal").classList.remove("hidden");$("paymentAmount").focus();
 }
@@ -193,47 +399,84 @@ function closePayment(){$("paymentModal").classList.add("hidden");activePayment=
 async function confirmPaid(){
  if(!activePayment)return;
  var amount=Number($("paymentAmount").value);
- if(!Number.isInteger(amount)||amount<1||amount>100000000){$("paymentError").textContent="Enter a valid whole-rupee amount.";return;}
- var btn=$("confirmPayment");btn.disabled=true;btn.textContent="Recording payment…";$("paymentError").textContent="";
+ if(!Number.isSafeInteger(amount)||amount<1||amount>100000000){
+  $("paymentError").textContent="Enter the exact amount received (minimum Rs. 1).";return;
+ }
+ var button=$("confirmPayment");button.disabled=true;button.textContent="Recording payment…";$("paymentError").textContent="";
  try{
   var result=await sb.rpc("mark_entry_paid",{p_entry_id:activePayment.id,p_amount:amount});
   if(result.error)throw result.error;
   var record=Array.isArray(result.data)?result.data[0]:result.data;
-  if(!record||!record.slot_number)throw new Error("Slot booking could not be confirmed.");
-  var current=activePayment;closePayment();closeDetails();
+  if(!record||!record.slot_number)throw new Error("The database did not confirm the slot assignment.");
+  var current=activePayment;closePayment();
   $("successSlot").textContent="#"+String(record.slot_number).padStart(3,"0");
-  $("successText").textContent=current.full_name+" · "+money(amount)+" received via Easypaisa. Entry is now complete.";
+  $("successText").textContent=current.full_name+" · "+money(amount)+" received via Easypaisa. The same entry is now Complete.";
   $("successScreen").classList.remove("hidden");
+  activeView="complete";await loadEntries();
+  window.setTimeout(function(){$("successScreen").classList.add("hidden");},3200);
+ }catch(error){
+  $("paymentError").textContent="Could not complete this slot: "+(error.message||"Verify that the entry is still Pending and a slot is available.");
+ }finally{
+  button.disabled=false;button.textContent="✓ Paid & Complete";
+ }
+}
+function openBan(entry){
+ if(!entry||!entryIsComplete(entry))return;
+ activeBan=entry;$("banError").textContent="";
+ $("banText").textContent="Ban "+entry.full_name+" ("+entry.reference+")? This releases the active slot and removes the entry from Complete. Registration details and payment history will remain saved.";
+ $("banModal").classList.remove("hidden");
+}
+function closeBan(){$("banModal").classList.add("hidden");activeBan=null;}
+async function confirmBan(){
+ if(!activeBan)return;
+ var button=$("confirmBan");button.disabled=true;button.textContent="Banning…";$("banError").textContent="";
+ try{
+  var result=await sb.from("tournament_entries").update({status:"banned",assigned_slot:null}).eq("id",activeBan.id).in("status",["complete","confirmed"]).select("id,status").maybeSingle();
+  if(result.error)throw result.error;
+  if(!result.data||result.data.status!=="banned")throw new Error("Entry could not be banned. Refresh the register and try again.");
+  var label=activeBan.full_name;closeBan();activeView="banned";
+  setMessage(label+" has been banned. The active slot has been released.");
   await loadEntries();
-  window.setTimeout(function(){$("successScreen").classList.add("hidden");},2800);
- }catch(error){$("paymentError").textContent="Payment could not be recorded. The entry may no longer be Pending or no slot may be available."; }
- finally{btn.disabled=false;btn.textContent="Complete Entry · Book Slot";}
+ }catch(error){$("banError").textContent=error.message||"Ban action failed.";}
+ finally{button.disabled=false;button.textContent="Ban Entry";}
 }
 async function start(){
- if(!sb){setLive("DATABASE NOT CONFIGURED",false);setMessage("Supabase project URL and public key still need to be added to the site configuration.",true);return;}
- var sessionResult=await sb.auth.getSession();
- var session=sessionResult.data&&sessionResult.data.session;
- var user=session&&session.user;
- if(!session||!user||String(user.email||"").toLowerCase()!==managerEmail){goAccess();return;}
- $("refreshBtn").addEventListener("click",loadEntries);
- $("searchInput").addEventListener("input",render);$("statusFilter").addEventListener("change",render);
- $("cancelPayment").addEventListener("click",closePayment);$("confirmPayment").addEventListener("click",confirmPaid);
- $("paymentModal").addEventListener("click",function(e){if(e.target===$("paymentModal"))closePayment();});
- $("closeDetails").addEventListener("click",closeDetails);
- $("convertFromDetails").addEventListener("click",function(){if(activeDetails)moveToPending(activeDetails);});
- $("completeFromDetails").addEventListener("click",function(){if(activeDetails){var entry=activeDetails;closeDetails();openPayment(entry);}});
- $("detailsModal").addEventListener("click",function(e){if(e.target===$("detailsModal"))closeDetails();});
- $("logoutBtn").addEventListener("click",async function(){await sb.auth.signOut();sessionStorage.removeItem("tw_manager_gate_v2");goAccess();});
- await loadEntries();
+ if(!sb){setLive("DATABASE NOT CONFIGURED",false);setMessage("Supabase project URL and public key are missing.",true);return;}
  try{
+  var auth=await sb.auth.getUser();
+  var user=auth.data&&auth.data.user;
+  if(auth.error||!user||String(user.email||"").toLowerCase()!==managerEmail){goAccess();return;}
+  $("refreshBtn").addEventListener("click",loadEntries);
+  $("searchInput").addEventListener("input",render);
+  document.querySelectorAll("[data-view]").forEach(function(button){
+   button.addEventListener("click",function(){activeView=button.dataset.view;render();$("entriesSection").scrollIntoView({behavior:"smooth",block:"start"});});
+  });
+  $("closeDetails").addEventListener("click",closeDetails);
+  $("detailsModal").addEventListener("click",function(e){if(e.target===$("detailsModal"))closeDetails();});
+  $("cancelPayment").addEventListener("click",closePayment);
+  $("confirmPayment").addEventListener("click",confirmPaid);
+  $("paymentModal").addEventListener("click",function(e){if(e.target===$("paymentModal"))closePayment();});
+  $("cancelBan").addEventListener("click",closeBan);
+  $("confirmBan").addEventListener("click",confirmBan);
+  $("banModal").addEventListener("click",function(e){if(e.target===$("banModal"))closeBan();});
+  $("logoutBtn").addEventListener("click",async function(){await sb.auth.signOut();goAccess();});
+  await loadEntries();
   channel=sb.channel("tw-manager-live-register")
    .on("postgres_changes",{event:"*",schema:"public",table:"tournament_entries"},function(payload){
-    if(payload.eventType==="INSERT")setMessage("New registration received.");
+    if(payload.eventType==="INSERT")setMessage("New player registration received.");
     loadEntries();
-   }).subscribe(function(status){if(status==="SUBSCRIBED")setLive("LIVE UPDATES ACTIVE",true);else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")setLive("LIVE UPDATE RECONNECTING",false);});
- }catch(e){setLive("REFRESH AVAILABLE",false);}
+   })
+   .subscribe(function(status){
+    if(status==="SUBSCRIBED")setLive("LIVE UPDATES ACTIVE",true);
+    else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")setLive("LIVE UPDATE RECONNECTING",false);
+   });
+ }catch(error){
+  setLive("CONNECTION ISSUE",false);
+  setMessage("Manager panel could not start: "+(error.message||"Please sign in again."),true);
+ }
 }
 start();
 })();
 </script>
-</body></html>
+</body>
+</html>
