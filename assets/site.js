@@ -37,7 +37,36 @@ if(form){
    };
    var result=await sb.from("tournament_entries").insert(payload);
    if(result.error)throw result.error;
-   try{sessionStorage.setItem("wingsEntryReference",reference);}catch(e){}
+
+   // Keep the shared database as the source of truth and also email every
+   // tournament registration through the existing Web3Forms inbox.
+   var mailData=new FormData();
+   mailData.set("access_key","89494083-e938-47c9-8a3a-e56e018b6620");
+   mailData.set("subject","New tournament registration | "+reference);
+   mailData.set("from_name","THE WINGS TOURNAMENTS");
+   mailData.set("Registration reference",reference);
+   mailData.set("Tournament format",payload.tournament);
+   mailData.set("Player / team leader name",payload.full_name);
+   mailData.set("Team name",payload.team);
+   mailData.set("In-game name (IGN)",payload.ign);
+   mailData.set("Free Fire UID",payload.uid);
+   mailData.set("WhatsApp number",payload.whatsapp);
+   mailData.set("Email address",payload.email);
+   mailData.set("Teammate IGN and UID",payload.teammates);
+   mailData.set("Additional message",payload.notes);
+   var emailSent=false;
+   try{
+    var mailResponse=await fetch("https://api.web3forms.com/submit",{method:"POST",body:mailData});
+    var mailResult=await mailResponse.json().catch(function(){return {};});
+    emailSent=mailResponse.ok&&mailResult.success===true;
+    if(!emailSent)console.warn("Registration was saved to Supabase, but its Web3Forms email notification was not confirmed.",mailResult);
+   }catch(mailError){
+    console.warn("Registration was saved to Supabase, but the Web3Forms email notification failed.",mailError);
+   }
+   try{
+    sessionStorage.setItem("wingsEntryReference",reference);
+    sessionStorage.setItem("wingsRegistrationEmailSent",emailSent?"yes":"no");
+   }catch(e){}
    window.location.href="thank-you.html";
   }catch(err){
    fail("We could not process your entry just now. Please check your details and try again.");
