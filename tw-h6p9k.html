@@ -35,7 +35,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .title p{margin:0;color:var(--muted);font-size:12px;max-width:570px}
 .title-mark{border:1px solid #3c4852;padding:12px 16px;color:#bac5ce;font:800 8px ui-monospace,monospace;letter-spacing:1.3px;background:linear-gradient(145deg,#151d25,#0c1116);text-align:right}
 .title-mark strong{display:block;color:#fff;font-size:17px;letter-spacing:1px;margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:12px;animation:fadeUp .65s .05s both}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:12px;animation:fadeUp .65s .05s both}
 .stat{min-width:0;position:relative;text-align:left;padding:16px 17px 15px;color:var(--white);background:linear-gradient(145deg,#18212a,#10161c);border:1px solid #34414d;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .stat:before{content:"";position:absolute;left:0;top:0;width:54px;height:2px;background:var(--stat-accent,var(--orange));box-shadow:0 0 14px var(--stat-accent,var(--orange))}
 .stat:after{content:"";position:absolute;right:-26px;top:-42px;width:95px;height:95px;border-radius:50%;background:var(--stat-accent,var(--orange));opacity:.07;filter:blur(18px)}
@@ -63,7 +63,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .entry-card__name{font-size:19px;line-height:1.15;font-weight:900;letter-spacing:-.3px;margin-top:6px;overflow-wrap:anywhere}
 .entry-card__sub{color:#96a3ad;font-size:10px;margin-top:4px}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #53616d;color:#c4ced6;font:900 8px ui-monospace,monospace;letter-spacing:.75px;text-transform:uppercase;white-space:nowrap}
-.badge.incomplete{color:var(--amber);border-color:#8e6839;background:#8e68391a}.badge.pending{color:var(--blue);border-color:#476f91;background:#476f911a}.badge.complete,.badge.confirmed{color:var(--green);border-color:#3f8055;background:#3f80551a}.badge.banned,.badge.rejected{color:#ff9b9b;border-color:#82443f;background:#82443f1a}.badge.waitlisted{color:var(--purple);border-color:#735c89;background:#735c891a}
+.badge.incomplete{color:var(--amber);border-color:#8e6839;background:#8e68391a}.badge.pending{color:var(--blue);border-color:#476f91;background:#476f911a}.badge.complete,.badge.confirmed{color:var(--green);border-color:#3f8055;background:#3f80551a}.badge.banned,.badge.rejected{color:#ff9b9b;border-color:#82443f;background:#82443f1a}.badge.session_ended{color:#d9c3ff;border-color:#735c89;background:#735c891a}.badge.waitlisted{color:var(--purple);border-color:#735c89;background:#735c891a}
 .entry-card__chevron{flex:0 0 auto;color:#8b98a3;font-size:18px;transition:transform .2s}.entry-card.open .entry-card__chevron{transform:rotate(180deg);color:var(--orange)}
 .entry-card__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 17px 15px 20px}
 .entry-field{min-width:0;padding:9px 10px;background:#080e13a8;border:1px solid #27323b}
@@ -132,6 +132,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
  <button class="stat incomplete active" type="button" data-view="incomplete" aria-pressed="true"><span>Incomplete Entries</span><strong id="incompleteCount">0</strong><small>New form submissions · review</small></button>
  <button class="stat pending" type="button" data-view="pending" aria-pressed="false"><span>Pending Payment</span><strong id="pendingCount">0</strong><small>Converted · awaiting payment</small></button>
  <button class="stat complete" type="button" data-view="complete" aria-pressed="false"><span>Complete / Paid</span><strong id="completeCount">0</strong><small>Payment verified · slot assigned</small></button>
+ <button class="stat" style="--stat-accent:var(--purple)" type="button" data-view="session_ended" aria-pressed="false"><span>Session Ended</span><strong id="sessionEndedCount">0</strong><small>Finished games · ready to delete</small></button>
  <button class="stat banned" type="button" data-view="banned" aria-pressed="false"><span>Banned Entries</span><strong id="bannedCount">0</strong><small>Removed from active slots</small></button>
  <button class="stat all" type="button" data-view="all" aria-pressed="false"><span>All Entries</span><strong id="allCount">0</strong><small>Full registration register</small></button>
 </section>
@@ -181,6 +182,15 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
  </div>
 </div>
 
+<div class="modal hidden" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+ <div class="modal-card">
+  <div class="eyebrow">SESSION FINISHED / PERMANENT CLEANUP</div><h2 id="deleteTitle">Delete this entry?</h2>
+  <p id="deleteText">This permanently removes the finished session entry, including its registration and payment history. This action cannot be undone.</p>
+  <div class="modal-error" id="deleteError" role="alert"></div>
+  <div class="modal-actions"><button class="btn ghost" id="cancelDelete" type="button">Cancel</button><button class="btn danger" id="confirmDelete" type="button">Delete This Entry</button></div>
+ </div>
+</div>
+
 <div class="success-screen hidden" id="successScreen" aria-live="polite">
  <div class="success-card"><div class="check">✓</div><div class="eyebrow">PAYMENT RECORDED SUCCESSFULLY</div><h2>SLOT BOOKED</h2><span class="slot-big" id="successSlot">#001</span><p id="successText">Entry marked complete successfully.</p><span class="badge complete">ENTRY COMPLETE</span></div>
 </div>
@@ -193,12 +203,13 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 var ACCESS_ROUTE=[116,119,45,110,50,120,55,99,46,104,116,109,108];
 var sb=window.twGetSupabase?window.twGetSupabase():null;
 var managerEmail=String(window.TW_MANAGER_EMAIL||"").toLowerCase();
-var entries=[],activeView="incomplete",activePayment=null,activeBan=null,channel=null,refreshing=false;
+var entries=[],activeView="incomplete",activePayment=null,activeBan=null,activeDelete=null,channel=null,refreshing=false;
 var $=function(id){return document.getElementById(id);};
 var sectionInfo={
  incomplete:["Incomplete Entries","New player form submissions appear here. Review the full entry, then convert it to Pending."],
  pending:["Pending Payment","These entries have been converted from Incomplete and are waiting for payment verification."],
- complete:["Complete / Paid","Payments have been recorded and tournament slots have been assigned."],
+ complete:["Complete / Paid","Paid entries with an assigned tournament slot. View details, ban the entry or end its game session."],
+ session_ended:["Session Ended","Finished game sessions. Review details or permanently delete the entry to clean the register."],
  banned:["Banned Entries","Banned entries are removed from active slots. Their registration and payment history remains preserved."],
  all:["All Entries","Every registration, grouped by its current status."]
 };
@@ -311,12 +322,15 @@ function createCard(e,index){
   var complete=makeNode("button","btn success","Complete Slot");complete.type="button";complete.addEventListener("click",function(){openPayment(e);});actions.appendChild(complete);
  }else if(entryIsComplete(e)){
   var ban=makeNode("button","btn danger","Ban Entry");ban.type="button";ban.addEventListener("click",function(){openBan(e);});actions.appendChild(ban);
+  var endSession=makeNode("button","btn review","Session Ended");endSession.type="button";endSession.addEventListener("click",function(){markSessionEnded(e,endSession);});actions.appendChild(endSession);
+ }else if(e.status==="session_ended"){
+  var remove=makeNode("button","btn danger","Delete This Entry");remove.type="button";remove.addEventListener("click",function(){openDelete(e);});actions.appendChild(remove);
  }else if(e.status==="waitlisted"||e.status==="rejected"){
   var restore=makeNode("button","btn ghost","Move to Pending");restore.type="button";restore.addEventListener("click",function(){changeStatus(e,"pending");});actions.appendChild(restore);
  }
  card.appendChild(actions);
  var foot=makeNode("div","entry-card__foot");
- foot.appendChild(makeNode("span","",e.status==="pending"?"Payment pending":entryIsComplete(e)?"Slot "+(e.assigned_slot?"#"+e.assigned_slot:"assigned"):e.status==="banned"?"Entry banned":"Awaiting manager review"));
+ foot.appendChild(makeNode("span","",e.status==="pending"?"Payment pending":entryIsComplete(e)?"Slot "+(e.assigned_slot?"#"+e.assigned_slot:"assigned"):e.status==="session_ended"?"Session ended":e.status==="banned"?"Entry banned":"Awaiting manager review"));
  foot.appendChild(makeNode("span","",e.payment_amount?money(e.payment_amount):"—"));
  card.appendChild(foot);
  return card;
@@ -346,6 +360,7 @@ function updateCounts(){
  $("pendingCount").textContent=count("pending");
  $("completeCount").textContent=entries.filter(entryIsComplete).length;
  $("bannedCount").textContent=count("banned");
+ $("sessionEndedCount").textContent=count("session_ended");
  $("allCount").textContent=entries.length;
  var total=entries.reduce(function(sum,e){return sum+Number(e.payment_amount||0);},0);
  $("collectedCount").textContent=money(total);
@@ -469,6 +484,56 @@ async function confirmBan(){
  }catch(error){$("banError").textContent=error.message||"Ban action failed.";}
  finally{button.disabled=false;button.textContent="Ban Entry";}
 }
+async function markSessionEnded(entry,button){
+ if(!entry||!entryIsComplete(entry))return;
+ if(button){button.disabled=true;button.textContent="Ending session…";}
+ setMessage("Marking "+entry.reference+" as Session Ended…");
+ try{
+  var result=await sb.from("tournament_entries")
+   .update({status:"session_ended"})
+   .eq("id",entry.id)
+   .in("status",["complete","confirmed"])
+   .select("id,status")
+   .maybeSingle();
+  if(result.error)throw result.error;
+  if(!result.data||result.data.status!=="session_ended")throw new Error("This entry changed before the session could be ended. Refresh the register.");
+  activeView="session_ended";
+  setMessage(entry.full_name+" marked Session Ended. The entry is now available for final cleanup.");
+  await loadEntries();
+ }catch(error){
+  setMessage("Could not end this session: "+(error.message||"Please refresh and try again."),true);
+  if(button){button.disabled=false;button.textContent="Session Ended";}
+ }
+}
+function openDelete(entry){
+ if(!entry||entry.status!=="session_ended")return;
+ activeDelete=entry;
+ $("deleteError").textContent="";
+ $("deleteText").textContent="Permanently delete "+entry.full_name+" ("+entry.reference+")? This removes the finished registration and its payment history from the database. This cannot be undone.";
+ $("deleteModal").classList.remove("hidden");
+}
+function closeDelete(){$("deleteModal").classList.add("hidden");activeDelete=null;}
+async function confirmDelete(){
+ if(!activeDelete)return;
+ var button=$("confirmDelete");button.disabled=true;button.textContent="Deleting…";$("deleteError").textContent="";
+ try{
+  var result=await sb.from("tournament_entries")
+   .delete()
+   .eq("id",activeDelete.id)
+   .eq("status","session_ended")
+   .select("id")
+   .maybeSingle();
+  if(result.error)throw result.error;
+  if(!result.data)throw new Error("Entry was not deleted. Only Session Ended entries can be removed.");
+  var reference=activeDelete.reference;closeDelete();activeView="session_ended";
+  setMessage(reference+" permanently deleted after the session ended.");
+  await loadEntries();
+ }catch(error){
+  $("deleteError").textContent=error.message||"Could not delete this entry.";
+ }finally{
+  button.disabled=false;button.textContent="Delete This Entry";
+ }
+}
 async function start(){
  if(!sb){setLive("DATABASE NOT CONFIGURED",false);setMessage("Supabase project URL and public key are missing.",true);return;}
  try{
@@ -488,6 +553,9 @@ async function start(){
   $("cancelBan").addEventListener("click",closeBan);
   $("confirmBan").addEventListener("click",confirmBan);
   $("banModal").addEventListener("click",function(e){if(e.target===$("banModal"))closeBan();});
+  $("cancelDelete").addEventListener("click",closeDelete);
+  $("confirmDelete").addEventListener("click",confirmDelete);
+  $("deleteModal").addEventListener("click",function(e){if(e.target===$("deleteModal"))closeDelete();});
   $("logoutBtn").addEventListener("click",async function(){await sb.auth.signOut();goAccess();});
   await loadEntries();
   channel=sb.channel("tw-manager-live-register")
