@@ -28,9 +28,9 @@ After adding the variables, create a new Vercel deployment. Test one entry, then
 
 ## Manager entrance
 
-The current static-site manager entrance is in the separate file `tw-4n8q-ops.html`. On the About page, click the Founder & Owner card (Ammar Talib) 14 times continuously. Each click must happen within four seconds of the previous click; a gap of four seconds or more resets the counter to zero. The file opens its own access-code screen and then the local operations panel.
+The static-site manager entrance uses three separate no-index pages: a panel selector, an access verification page and the final welcome/dashboard page. On the About page, click the Founder & Owner card (Ammar Talib) 14 times continuously. Each click must happen within four seconds of the previous click; a gap of four seconds or more resets the counter to zero. Choose Ahmed Raza, enter the access code and the welcome dashboard opens.
 
-This static panel stores manually maintained records in the current browser's local storage. It includes search, status/slot management, CSV export, and JSON backup/restore. It does not automatically read registrations from other visitors' devices or synchronise records across browsers. The access gate is client-side and is not secure authentication; the access code can be recovered from the publicly served source file. Use a server-backed authenticated panel for sensitive or shared live records.
+This static panel stores manually maintained records in the current browser's local storage. It includes search, status/slot management, CSV export, and JSON backup/restore. It does not automatically read registrations from other visitors' devices or synchronise records across browsers. The access gate uses a salted client-side hash and obfuscated file routing, but it is still not server-enforced authentication. A determined visitor can inspect or reverse-engineer static browser code, and a six-digit hash can be brute-forced. Use a server-backed authenticated panel for sensitive or shared live records. Use a server-backed authenticated panel for sensitive or shared live records.
 
 
 ## Slot booking
