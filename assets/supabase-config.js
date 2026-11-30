@@ -2,8 +2,8 @@
    Project URL and publishable/anon key are designed for client-side use.
    Never put a Supabase service_role or secret key in this file.
 */
-window.TW_SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL_HERE";
-window.TW_SUPABASE_ANON_KEY = "PASTE_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
+window.TW_SUPABASE_URL = "https://efgbrpmdcyonbzanbdkx.supabase.co";
+window.TW_SUPABASE_ANON_KEY = "sb_publishable_bFuMstmNZaKyfmJUgz33vw_e_g9DzYA";
 window.TW_MANAGER_EMAIL = "thewings.tournaments@gmail.com";
 
 window.twGetSupabase = function () {
