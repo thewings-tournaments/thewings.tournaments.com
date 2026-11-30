@@ -1,40 +1,86 @@
-# THE WINGS TOURNAMENTS — backend setup
+# THE WINGS TOURNAMENTS — shared registration and manager setup
 
-The website uses a server-side API and a private Supabase database. The browser never receives the Supabase secret key or Ahmed Raza's manager access code.
+The public site remains on GitHub Pages. The shared register uses Supabase Free directly from the browser; this setup does not require Vercel.
 
-## 1. Create the database
-1. Create a Supabase project.
-2. Open SQL Editor.
-3. Run the complete file at database/schema.sql.
+## 1. Create a Supabase project
 
-## 2. Deploy with API support
-This repository contains Vercel serverless API routes in the api folder. Deploy the repository to Vercel and connect it to this GitHub repository. GitHub Pages is static hosting and cannot execute these API routes.
+1. Create a Supabase account and a new project on the Free plan.
+2. Choose a strong database password and save it privately.
+3. Wait for the project to finish provisioning.
 
-## 3. Add Vercel Environment Variables
-Under Project Settings → Environment Variables, add:
-- SUPABASE_URL — your Supabase project URL.
-- SUPABASE_SECRET_KEY — your Supabase sb_secret_ key. Keep it server-only.
-- MANAGER_ACCESS_CODE — the manager's six-digit numeric access code. Set it only in Vercel Environment Variables; do not put its value in GitHub files.
-- SESSION_SECRET — a random secret with at least 32 characters.
-- IP_HASH_SECRET — a separate random secret with at least 32 characters.
+Supabase Free currently includes a 500 MB database and can pause projects after a week of low activity. Check the current limits before launching a live tournament:
+- https://supabase.com/pricing
+- https://supabase.com/docs/guides/platform/free-project-pausing
 
-Form email delivery uses the Web3Forms access key embedded in the public player-entry and contact forms. The player form sends the email and attempts the manager database save in parallel. If the database is not configured, the email can still reach the tournament inbox for manual review; the manager panel will show entries only after the Supabase and Vercel backend is live. This access key is intended for browser-side form submissions; never place Supabase or manager secrets in the page.
+## 2. Create the tables and security policies
 
-Generate secrets on your own computer with: openssl rand -hex 32
-Never commit real keys or access codes to GitHub and never send them through chat.
+Open the Supabase project → SQL Editor.
 
-## 4. Redeploy
-After adding the variables, create a new Vercel deployment. Test one entry, then log in to the manager panel and confirm that the entry appears.
+Run these two files in this exact order:
+1. `database/schema.sql`
+2. `database/free-shared-manager.sql`
 
-## Manager entrance
+The second script updates the existing entries table, makes new public registrations default to `incomplete`, restricts public visitors to inserting application details only, allows the authorised manager account to read/review entries, and creates the atomic payment/slot-booking function.
 
-The static-site manager entrance uses three separate no-index pages: a panel selector, an access verification page and the final welcome/dashboard page. On the About page, click the Founder & Owner card (Ammar Talib) 14 times continuously. Each click must happen within four seconds of the previous click; a gap of four seconds or more resets the counter to zero. Choose Ahmed Raza, enter the access code and the welcome dashboard opens.
+Do not skip the second file. It contains the Row Level Security (RLS) policies and manager-only payment function.
 
-This static panel stores manually maintained records in the current browser's local storage. It includes search, status/slot management, CSV export, and JSON backup/restore. It does not automatically read registrations from other visitors' devices or synchronise records across browsers. The access gate uses a salted client-side hash and obfuscated file routing, but it is still not server-enforced authentication. A determined visitor can inspect or reverse-engineer static browser code, and a six-digit hash can be brute-forced. Use a server-backed authenticated panel for sensitive or shared live records. Use a server-backed authenticated panel for sensitive or shared live records.
+## 3. Create the private manager account
 
+In Supabase → Authentication → Users:
 
-## Slot booking
-Entries arrive as Pending. In the manager panel choose a status and enter a slot number to confirm and book it. The database prevents the same slot number from being confirmed twice in the same tournament format. Changing an entry to Pending, Waitlisted or Rejected releases its slot.
+1. Disable public user sign-ups in Authentication settings. The public tournament registration form does not require a player account.
+2. Add one user manually:
+   - Email: `thewings.tournaments@gmail.com`
+   - Password: the six-digit manager access code Ammar selected.
+3. Confirm the email for this user in the dashboard.
 
-## Important
-The GitHub repository now contains application code and the database schema. Live form storage and manager login are not active until the Supabase SQL is run, Vercel is deployed and the environment variables are configured. Do not use the manager panel for real entries before those steps are complete.
+The six-digit code is used as the password for this one Supabase Auth account. It is not embedded in the website source. Supabase Auth verifies it, and the database RLS policy permits only the designated manager email to read/update entries.
+
+## 4. Connect the public website to Supabase
+
+Open Supabase → Project Settings → API (or API Keys):
+
+- Copy the **Project URL**.
+- Copy the **publishable key** (or legacy **anon** public key).
+
+Edit `assets/supabase-config.js` and replace only these two placeholders:
+
+- `PASTE_SUPABASE_PROJECT_URL_HERE`
+- `PASTE_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE`
+
+Keep `TW_MANAGER_EMAIL` as `thewings.tournaments@gmail.com`.
+
+**Never paste a `service_role`, `sb_secret_`, or other secret key into the website.** The browser configuration is public by design; RLS is what restricts database access.
+
+Commit the configuration file to the GitHub repository. GitHub Pages will publish the update.
+
+## 5. How the tournament workflow works
+
+1. A player submits the registration form. A row is saved in the shared database with status `incomplete`.
+2. The manager panel receives the new row automatically while open (Supabase Realtime) and also has a Refresh control.
+3. After checking the application, Ahmed Raza chooses **Review → Pending**.
+4. The player sends the Easypaisa payment screenshot to the manager on WhatsApp.
+5. The manager checks the screenshot manually, opens **Mark Paid**, and enters the exact PKR amount received.
+6. **Paid · Book Slot** calls the database function. It stores the amount, records Easypaisa and payment time, assigns the next available slot for that tournament format, and changes the entry to `complete`.
+7. The panel shows a green **SLOT BOOKED** confirmation and the completed entry.
+
+Easypaisa is manually verified. The website does not connect to Easypaisa or automatically read WhatsApp screenshots.
+
+## 6. Test before accepting real payments
+
+1. Open the public site on one device and submit a test registration.
+2. Open About → Founder & Owner card, click 14 times within the four-second reset window, select Ahmed Raza, and enter the manager code.
+3. Confirm the test row appears as `incomplete`.
+4. Click **Review → Pending** and confirm its status changes.
+5. Use a test record to verify the amount and slot-booking flow. Do not mark an actual payment as received unless it has been checked.
+6. Delete test records or label them clearly before opening registration.
+
+## 7. Data and security notes
+
+- Registration rows are stored centrally in Supabase, not in a single browser's local storage.
+- The authorised manager can sign in on another device using the same manager account.
+- Public visitors can insert incomplete applications, but cannot read the register, set payment values, or book slots.
+- The hidden HTML filenames and 14-click entry are obscurity only. Supabase Auth and database RLS protect the actual manager data.
+- Keep the project owner account and database password private. Do not commit secret keys.
+- Supabase Free projects may pause after about seven days of low activity; visit the dashboard or use the database regularly and monitor Supabase notices.
+
