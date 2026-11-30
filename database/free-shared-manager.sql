@@ -103,17 +103,17 @@ begin
   -- Serialize slot selection for this tournament type.
   perform pg_advisory_xact_lock(hashtext(v_tournament));
 
-  select candidate
+  select slots.slot_no
     into v_slot
-    from generate_series(1,9999) as candidate
+    from generate_series(1,9999) as slots(slot_no)
    where not exists (
      select 1
        from public.tournament_entries e
       where e.tournament = v_tournament
-        and e.assigned_slot = candidate
+        and e.assigned_slot = slots.slot_no
         and e.status in ('complete','confirmed')
    )
-   order by candidate
+   order by slots.slot_no
    limit 1;
 
   if v_slot is null then
