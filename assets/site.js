@@ -51,9 +51,13 @@ if(form){
    mailData.set("In-game name (IGN)",payload.ign);
    mailData.set("Free Fire UID",payload.uid);
    mailData.set("WhatsApp number",payload.whatsapp);
+   if(payload.email)mailData.set("email",payload.email); // Web3Forms uses this as Reply-To when supplied.
    mailData.set("Email address",payload.email);
    mailData.set("Teammate IGN and UID",payload.teammates);
    mailData.set("Additional message",payload.notes);
+   mailData.set("Entry status","INCOMPLETE — awaiting manager review");
+   mailData.set("Form source","THE WINGS TOURNAMENTS player registration");
+   mailData.set("Submitted at",new Date().toISOString());
    async function sendRegistrationEmail(){
     var mailResponse=await fetch("https://api.web3forms.com/submit",{method:"POST",body:mailData});
     var mailResult=await mailResponse.json().catch(function(){return {};});
