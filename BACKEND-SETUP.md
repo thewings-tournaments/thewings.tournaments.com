@@ -34,7 +34,7 @@ In Supabase → Authentication → Users:
    - Password: the six-digit manager access code Ammar selected.
 3. Confirm the email for this user in the dashboard.
 
-The six-digit code is used as the password for this one Supabase Auth account. It is not embedded in the website source. Supabase Auth verifies it, and the database RLS policy permits only the designated manager email to read/update entries.
+The six-digit code is used as the password for this one Supabase Auth account. It is not embedded in the website source. Supabase Auth verifies it, and the database RLS policy permits only the designated manager email to read/update entries. A six-digit numeric password is weaker than a long password; keep sign-ups disabled and use the account only for this manager. Supabase recommends passwords of at least eight characters.
 
 ## 4. Connect the public website to Supabase
 
