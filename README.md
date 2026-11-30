@@ -1,30 +1,27 @@
 # THE WINGS TOURNAMENTS
 
-A dark, competitive Free Fire tournament website built around organised events, player registration and fair play.
+A competitive Free Fire tournament platform with player registration, shared entry management and manual Easypaisa payment confirmation.
 
 ## Public pages
-- Home — brand introduction, tournament formats and entry link.
-- Tournaments — available competition formats.
-- Rules — player entry and fair-play requirements.
+- Home — tournament introduction and formats.
+- Tournaments — Solo, Duo, Squad and Clash Squad.
+- Rules — player requirements and fair-play rules.
 - About — founder and tournament-management credits.
-- Contact — tournament support and general enquiries.
-- Player Registration — player and team registration.
+- Contact — tournament support.
+- Player Registration — public registration saved to the shared database.
 - Thank You — entry confirmation and reference.
 
-## Brand ownership
-- **Founded & owned by:** Ammar Talib
-- **Managed by:** Ahmed Raza
+## Ownership
+- Founded & owned by: Ammar Talib
+- Managed by: Ahmed Raza
 
-## Current hosting
-The public website is currently published through GitHub Pages:
-https://thewings-tournaments.github.io/thewings.tournaments.com/
+## Hosting and data
+The public website is hosted on GitHub Pages. The shared tournament register and manager authentication use Supabase. The current workflow is designed for Supabase Free and does not require Vercel.
 
-GitHub Pages currently hosts the public website. Server-side API routes and database services require the deployment configuration described in [BACKEND-SETUP.md](BACKEND-SETUP.md).
+Setup instructions: [BACKEND-SETUP.md](BACKEND-SETUP.md)
 
-## Development
-Shared site files are in `assets/`. Server API handlers are in `api/`, shared server-side helpers are in `lib/`, and the private Supabase schema is in `database/schema.sql`.
+## Private manager entry
+The About page Founder & Owner card opens the hidden three-stage management flow after 14 clicks, with a four-second reset window. Supabase Auth verifies the manager; database RLS limits access to the authorised manager account.
 
-Never commit database secret keys, manager access codes or session secrets.
-
-## Private operations file
-The About page Founder & Owner card opens a three-stage private management flow after 14 clicks, with a four-second reset window. The standalone panel keeps its manual register in the current browser and supports CSV/JSON backup and restore. It does not synchronise player registrations between devices. Because GitHub Pages serves static files, this client-side access gate is an obfuscation barrier, not server-enforced authentication.
+## Important
+The manager register is shared through Supabase, not browser local storage. Payment is confirmed manually after the Easypaisa receipt is checked on WhatsApp. Slot assignment and the Complete status are recorded by a database function.
