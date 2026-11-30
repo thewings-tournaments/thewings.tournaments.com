@@ -14,7 +14,7 @@ if(form){
  form.addEventListener("submit",async function(event){
   event.preventDefault();error.style.display="none";
   var d=Object.fromEntries(new FormData(form).entries());
-  var digits=String(d.whatsapp||"").replace(/\D/g,"");
+  var digits=String(d.whatsapp||"").replace(/\\D/g,"");
   function fail(message){error.textContent=message;error.style.display="block";error.scrollIntoView({behavior:"smooth",block:"center"});}
   if(!d.tournament)return fail("Please select a tournament format.");
   if(String(d.fullName||"").trim().length<2)return fail("Please enter the player or team leader name.");
@@ -22,36 +22,27 @@ if(form){
   if(!/^[0-9]{6,15}$/.test(String(d.uid||"").trim()))return fail("Enter a valid Free Fire UID with 6 to 15 digits.");
   if(digits.length<8||digits.length>16)return fail("Enter a valid WhatsApp number with country code.");
   if((d.tournament==="BR Duo"||d.tournament==="BR Squad"||d.tournament==="Clash Squad")&&!String(d.teammates||"").trim())return fail("Please add teammate IGN and UID details for this team format.");
-  var payload={tournament:String(d.tournament||"").trim(),fullName:String(d.fullName||"").trim(),team:String(d.team||"").trim(),ign:String(d.ign||"").trim(),uid:String(d.uid||"").trim(),whatsapp:String(d.whatsapp||"").trim(),email:String(d.email||"").trim(),teammates:String(d.teammates||"").trim(),notes:String(d.notes||"").trim(),website:String(d.website||"").trim()};
+  var sb=window.twGetSupabase?window.twGetSupabase():null;
+  if(!sb)return fail("Registration is temporarily unavailable. Please try again later.");
   submit.disabled=true;submit.textContent="Submitting entry…";
   try{
    var reference="TW-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0").toUpperCase();
-   payload.reference=reference;
-   var emailData=new FormData(form);
-   emailData.set("access_key","89494083-e938-47c9-8a3a-e56e018b6620");
-   emailData.set("subject","New tournament entry | "+reference);
-   emailData.set("from_name","THE WINGS TOURNAMENTS");
-   emailData.set("reference",reference);
-   emailData.delete("website");
-   var emailTask=fetch("https://api.web3forms.com/submit",{method:"POST",body:emailData}).then(async function(response){
-    var result=await response.json().catch(function(){return {};});
-    return {ok:response.ok&&result.success===true,message:result.message||""};
-   });
-   var databaseTask=fetch("/api/submit-entry",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify(payload)}).then(async function(response){
-    var result=await response.json().catch(function(){return {};});
-    return {ok:response.ok,reference:result.reference||reference,message:result.error||""};
-   });
-   var outcomes=await Promise.allSettled([emailTask,databaseTask]);
-   var emailResult=outcomes[0].status==="fulfilled"?outcomes[0].value:{ok:false};
-   var databaseResult=outcomes[1].status==="fulfilled"?outcomes[1].value:{ok:false};
-   var emailSent=!!emailResult.ok,databaseSaved=!!databaseResult.ok;
-   if(databaseSaved)reference=databaseResult.reference||reference;
-   if(!emailSent&&!databaseSaved)throw new Error("We could not process your entry just now. Please check your connection and try again.");
-   try{
-    sessionStorage.setItem("wingsEntryReference",reference);
-   }catch(e){}
+   var formats={"BR Solo":"Solo","BR Duo":"Duo","BR Squad":"Squad","Clash Squad":"Squad"};
+   var payload={
+    reference:reference,tournament:String(d.tournament).trim(),format:formats[d.tournament],
+    full_name:String(d.fullName||"").trim(),team:String(d.team||"").trim(),
+    ign:String(d.ign||"").trim(),uid:String(d.uid||"").trim(),
+    whatsapp:String(d.whatsapp||"").trim(),email:String(d.email||"").trim().toLowerCase(),
+    teammates:String(d.teammates||"").trim(),notes:String(d.notes||"").trim()
+   };
+   var result=await sb.from("tournament_entries").insert(payload);
+   if(result.error)throw result.error;
+   try{sessionStorage.setItem("wingsEntryReference",reference);}catch(e){}
    window.location.href="thank-you.html";
-  }catch(err){fail(err.message||"Connection issue. Please try again.");submit.disabled=false;submit.textContent="Submit tournament entry ↗";}
+  }catch(err){
+   fail("We could not process your entry just now. Please check your details and try again.");
+   submit.disabled=false;submit.textContent="Submit tournament entry ↗";
+  }
  });
 }
 
