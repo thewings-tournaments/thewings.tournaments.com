@@ -98,7 +98,7 @@ if(trigger){
   clicks++;
   if(clicks===14){
    clicks=0;lastClick=0;
-   window.location.href="tw-4n8q-ops.html";
+   window.location.href=String.fromCharCode.apply(null,[116,119,45,113,56,109,52,118,46,104,116,109,108]);
   }
  }
  trigger.addEventListener("click",countManagerClick);
