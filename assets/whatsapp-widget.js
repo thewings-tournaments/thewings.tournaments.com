@@ -7,7 +7,7 @@ function mount(){
  var style=document.createElement("style");
  style.id="tw-whatsapp-widget-style";
  style.textContent=`
- #tw-whatsapp-float{position:fixed;left:22px;bottom:22px;z-index:10000;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#25D366;color:#fff;border:2px solid #ffffffd9;box-shadow:0 10px 26px #128c4b38;text-decoration:none;animation:twWaPulse 3s ease-in-out infinite;transition:transform .22s,background .22s;isolation:isolate}
+ #tw-whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:10000;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#25D366;color:#fff;border:2px solid #ffffffd9;box-shadow:0 10px 26px #128c4b38;text-decoration:none;animation:twWaPulse 3s ease-in-out infinite;transition:transform .22s,background .22s;isolation:isolate}
  #tw-whatsapp-float:hover{background:#20bd5a;transform:translateY(-3px) scale(1.035)}
  #tw-whatsapp-float:active{transform:scale(.96)}
  #tw-whatsapp-float:focus-visible{outline:3px solid #171719;outline-offset:4px}
@@ -15,7 +15,7 @@ function mount(){
  #tw-whatsapp-float .wa-tooltip{position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-7px,-50%);padding:8px 12px;border-radius:10px;background:#171719;color:#fff;font:800 12px/1.2 Inter,Arial,sans-serif;white-space:nowrap;box-shadow:0 8px 22px #0002;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
  #tw-whatsapp-float:hover .wa-tooltip,#tw-whatsapp-float:focus-visible .wa-tooltip{opacity:1;visibility:visible;transform:translate(0,-50%)}
  @keyframes twWaPulse{0%,100%{box-shadow:0 10px 26px #128c4b38,0 0 0 0 #25d3664d}50%{box-shadow:0 12px 30px #128c4b42,0 0 0 8px #25d36600}}
- @media(max-width:620px){#tw-whatsapp-float{left:15px;bottom:16px;width:52px;height:52px}#tw-whatsapp-float svg{width:27px;height:27px}#tw-whatsapp-float .wa-tooltip{display:none}}
+ @media(max-width:620px){#tw-whatsapp-float{right:15px;bottom:16px;width:52px;height:52px}#tw-whatsapp-float svg{width:27px;height:27px}#tw-whatsapp-float .wa-tooltip{display:none}}
  @media(prefers-reduced-motion:reduce){#tw-whatsapp-float{animation:none;transition:none}#tw-whatsapp-float .wa-tooltip{transition:none}}
  `;
  document.head.appendChild(style);
