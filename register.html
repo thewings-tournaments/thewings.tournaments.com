@@ -15,7 +15,27 @@
 <div class="form-section">03 / ENTRY FEE &amp; PAYMENT</div>
 <div class="field"><label for="entryFeeDisplay">Entry fee · locked</label><input id="entryFeeDisplay" type="text" value="PKR 500" readonly aria-readonly="true"><small>This amount is fixed. It cannot be edited in the registration form.</small></div>
 <div class="field"><label for="easypaisaDisplay">Payment method</label><input id="easypaisaDisplay" type="text" value="Easypaisa" readonly aria-readonly="true"></div>
-<div class="payment-account wide"><div><span class="payment-account-label">SEND ENTRY FEE TO THIS EASYPAISA NUMBER</span><strong id="easypaisa-number">03304508593</strong><small>Account / wallet number · PKR 500</small></div><button class="button button-ghost" type="button" id="copy-easypaisa">Copy number</button></div>
+<section class="payment-account wide" aria-label="Easypaisa payment account">
+ <div class="ep-card-top">
+  <img class="ep-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Easypaisa_Digital_Bank_logo.png" alt="easypaisa digital bank logo">
+  <span class="ep-wallet-tag"><span class="ep-wallet-dot"></span> EASYPAISA WALLET</span>
+ </div>
+ <div class="ep-card-rule"></div>
+ <div class="ep-card-body">
+  <div class="ep-account-title">
+   <span>ACCOUNT TITLE</span>
+   <strong>Muhammad Talib</strong>
+  </div>
+  <div class="ep-account-number">
+   <span>EASYPAISA ACCOUNT / MOBILE WALLET NUMBER</span>
+   <strong id="easypaisa-number">03304508593</strong>
+  </div>
+  <div class="ep-card-bottom">
+   <div class="ep-transfer-note"><strong>TRANSFER PKR 500</strong><small>Use Easypaisa and send the payment receipt screenshot to The Wings team on WhatsApp.</small></div>
+   <button class="ep-copy-button" type="button" id="copy-easypaisa"><span aria-hidden="true">▢</span> COPY ACCOUNT NUMBER</button>
+  </div>
+ </div>
+</section>
 <div class="payment-warning wide"><strong>IMPORTANT — YOUR SLOT IS NOT LOCKED YET</strong><p>Submitting this form only sends your registration. Pay PKR 500 through Easypaisa, then send the receipt screenshot to The Wings official WhatsApp. The manager will verify the payment and assign your slot. Do not treat this form as a payment receipt.</p></div>
 <div class="fee-confirm-wrap wide"><button class="fee-confirm" id="confirm-fee" type="button" aria-pressed="false"><span class="fee-confirm-icon" aria-hidden="true">✓</span><span><strong>Confirm PKR 500 entry fee</strong><small>I understand the fixed fee and know my slot is confirmed only after payment verification.</small></span><span class="fee-confirm-state" id="fee-confirm-state">TAP TO CONFIRM</span></button></div>
 <div class="form-section">04 / OPTIONAL MESSAGE</div>
