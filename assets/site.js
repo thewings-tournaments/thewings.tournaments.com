@@ -10,118 +10,120 @@ if(menu&&nav){
 document.querySelectorAll("[data-year]").forEach(function(el){el.textContent=String(new Date().getFullYear());});
 var form=$("#registration");
 if(form){
- var submit=$("#submit-entry"),error=$("#form-error");
+ var submit=$("#submit-entry"),error=$("#form-error"),feeConfirm=$("#confirm-fee"),feeState=$("#fee-confirm-state");
+ submit.disabled=true;
+ function playConfirmationSound(){
+  try{
+   var AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass){if(navigator.vibrate)navigator.vibrate(28);return;}
+   var context=new AudioContextClass(),osc=context.createOscillator(),gain=context.createGain();
+   osc.type="sine";osc.frequency.setValueAtTime(740,context.currentTime);
+   osc.frequency.setValueAtTime(988,context.currentTime+.09);
+   gain.gain.setValueAtTime(.0001,context.currentTime);
+   gain.gain.exponentialRampToValueAtTime(.07,context.currentTime+.018);
+   gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+.24);
+   osc.connect(gain);gain.connect(context.destination);osc.start();osc.stop(context.currentTime+.25);
+   osc.onended=function(){context.close();};
+  }catch(soundError){if(navigator.vibrate)navigator.vibrate(28);}
+ }
+ if(feeConfirm){
+  feeConfirm.addEventListener("click",function(){
+   feeConfirm.setAttribute("aria-pressed","true");
+   feeConfirm.classList.add("is-confirmed");
+   feeState.textContent="CONFIRMED ✓";
+   feeConfirm.querySelector("strong").textContent="PKR 500 fee acknowledged";
+   submit.disabled=false;
+   submit.textContent="Submit BR Solo entry ↗";
+   playConfirmationSound();
+  });
+ }
  form.addEventListener("submit",async function(event){
   event.preventDefault();error.style.display="none";
   var d=Object.fromEntries(new FormData(form).entries());
-  var digits=String(d.whatsapp||"").replace(/\D/g,"");
-  function fail(message){error.textContent=message;error.style.display="block";error.scrollIntoView({behavior:"smooth",block:"center"});}
-  if(!d.tournament)return fail("Please select a tournament format.");
-  if(String(d.fullName||"").trim().length<2)return fail("Please enter the player or team leader name.");
-  if(!String(d.ign||"").trim())return fail("Please enter your in-game name.");
+  var digits=String(d.whatsapp||"").replace(/\\D/g,"");
+  function fail(message){
+   error.textContent=message;error.style.display="block";
+   error.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  if(d.website&&String(d.website).trim())return fail("We could not verify this submission. Please reload the form.");
+  if(d.tournament!=="BR Solo")return fail("Only Battle Royale Solo registration is open right now.");
+  if(String(d.fullName||"").trim().length<2)return fail("Please enter your full name.");
+  if(!String(d.ign||"").trim())return fail("Please enter your exact Free Fire in-game name.");
   if(!/^[0-9]{6,15}$/.test(String(d.uid||"").trim()))return fail("Enter a valid Free Fire UID with 6 to 15 digits.");
   if(digits.length<8||digits.length>16)return fail("Enter a valid WhatsApp number with country code.");
-  if((d.tournament==="BR Duo"||d.tournament==="BR Squad"||d.tournament==="Clash Squad")&&!String(d.teammates||"").trim())return fail("Please add teammate IGN and UID details for this team format.");
+  if(String(d.email||"").trim()&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(d.email).trim()))return fail("Please enter a valid email address or leave it blank.");
+  if(!feeConfirm||feeConfirm.getAttribute("aria-pressed")!=="true")return fail("Please confirm that you acknowledge the fixed PKR 500 entry fee before submitting.");
   var sb=window.twGetSupabase?window.twGetSupabase():null;
   if(!sb)return fail("Registration is temporarily unavailable. Please try again later.");
-  submit.disabled=true;submit.textContent="Submitting entry…";
+  submit.disabled=true;submit.textContent="Submitting BR Solo entry…";
   try{
    var reference="TW-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0").toUpperCase();
-   var formats={"BR Solo":"Solo","BR Duo":"Duo","BR Squad":"Squad","Clash Squad":"Squad"};
+   var playerName=String(d.fullName||"").trim();
+   var playerIgn=String(d.ign||"").trim();
+   var playerUid=String(d.uid||"").trim();
+   var playerWhatsapp=String(d.whatsapp||"").trim();
+   var playerEmail=String(d.email||"").trim().toLowerCase();
+   var playerNotes=String(d.notes||"").trim();
+   var acknowledgement="Player acknowledged the fixed PKR 500 BR Solo entry fee and was informed that the slot is not locked until Easypaisa payment and receipt are verified.";
+   var managerNotes=[playerNotes,acknowledgement].filter(Boolean).join("\\n\\n");
    var payload={
-    reference:reference,tournament:String(d.tournament).trim(),format:formats[d.tournament],
-    full_name:String(d.fullName||"").trim(),team:String(d.team||"").trim(),
-    ign:String(d.ign||"").trim(),uid:String(d.uid||"").trim(),
-    whatsapp:String(d.whatsapp||"").trim(),email:String(d.email||"").trim().toLowerCase(),
-    teammates:String(d.teammates||"").trim(),notes:String(d.notes||"").trim()
+    reference:reference,tournament:"BR Solo",format:"Solo",
+    full_name:playerName,team:"",ign:playerIgn,uid:playerUid,
+    whatsapp:playerWhatsapp,email:playerEmail,teammates:"",
+    notes:managerNotes,status:"pending"
    };
    var result=await sb.from("tournament_entries").insert(payload);
    if(result.error)throw result.error;
 
-   // Keep the shared database as the source of truth and also email every
-   // tournament registration through the existing Web3Forms inbox.
    var mailData=new FormData();
    mailData.set("access_key","89494083-e938-47c9-8a3a-e56e018b6620");
-   mailData.set("subject","New tournament registration | "+reference);
+   mailData.set("subject","New BR Solo entry — PKR 500 payment pending | "+reference);
    mailData.set("from_name","THE WINGS TOURNAMENTS");
    mailData.set("Registration reference",reference);
-   mailData.set("Tournament format",payload.tournament);
-   mailData.set("Player / team leader name",payload.full_name);
-   mailData.set("Team name",payload.team);
-   mailData.set("In-game name (IGN)",payload.ign);
-   mailData.set("Free Fire UID",payload.uid);
-   mailData.set("WhatsApp number",payload.whatsapp);
-   if(payload.email)mailData.set("email",payload.email); // Web3Forms uses this as Reply-To when supplied.
-   mailData.set("Email address",payload.email);
-   mailData.set("Teammate IGN and UID",payload.teammates);
-   mailData.set("Additional message",payload.notes);
-   mailData.set("Entry status","INCOMPLETE — awaiting manager review");
-   mailData.set("Form source","THE WINGS TOURNAMENTS player registration");
+   mailData.set("Tournament format","Battle Royale — Solo");
+   mailData.set("Player full name",playerName);
+   mailData.set("In-game name",playerIgn);
+   mailData.set("Free Fire UID",playerUid);
+   mailData.set("Player WhatsApp number",playerWhatsapp);
+   if(playerEmail)mailData.set("email",playerEmail);
+   mailData.set("Email address",playerEmail);
+   mailData.set("Entry fee","PKR 500 — fixed");
+   mailData.set("Payment method","Easypaisa");
+   mailData.set("Easypaisa account number","03304508593");
+   mailData.set("Payment status","NOT VERIFIED — waiting for receipt screenshot");
+   mailData.set("Entry status","PENDING PAYMENT — slot not locked");
+   mailData.set("Fee acknowledgement",acknowledgement);
+   mailData.set("Additional message",playerNotes);
+   mailData.set("Form source","THE WINGS TOURNAMENTS / BR Solo single-player registration");
    mailData.set("Submitted at",new Date().toISOString());
-   async function sendRegistrationEmail(){
-    var mailResponse=await fetch("https://api.web3forms.com/submit",{method:"POST",body:mailData});
-    var mailResult=await mailResponse.json().catch(function(){return {};});
-    if(!mailResponse.ok||mailResult.success!==true)throw new Error("Web3Forms did not confirm the email notification.");
-    return true;
-   }
    var emailSent=false;
    try{
-    await sendRegistrationEmail();
-    emailSent=true;
+    var mailResponse=await fetch("https://api.web3forms.com/submit",{method:"POST",body:mailData});
+    var mailResult=await mailResponse.json().catch(function(){return {};});
+    emailSent=mailResponse.ok&&mailResult.success===true;
+    if(!emailSent)console.warn("Registration saved in Supabase, but the notification email was not confirmed.");
    }catch(mailError){
-    console.warn("Registration was saved to Supabase, but the Web3Forms email notification was not confirmed.",mailError);
+    console.warn("Registration saved in Supabase, but the notification email could not be sent.",mailError);
    }
-   try{sessionStorage.setItem("wingsEntryReference",reference);}catch(e){}
-   if(!emailSent){
-    submit.disabled=true;submit.textContent="Entry saved";
-    function showRetryMessage(message){
-     error.textContent=message;
-     error.style.display="block";
-     error.appendChild(document.createTextNode(" "));
-     error.appendChild(retryEmail);
-     error.scrollIntoView({behavior:"smooth",block:"center"});
-    }
-    var retryEmail=document.createElement("button");
-    retryEmail.type="button";
-    retryEmail.className="button";
-    retryEmail.style.marginTop="10px";
-    retryEmail.textContent="Retry email notification ↻";
-    retryEmail.addEventListener("click",async function(){
-     retryEmail.disabled=true;retryEmail.textContent="Retrying email…";
-     try{
-      await sendRegistrationEmail();
-      try{sessionStorage.setItem("wingsRegistrationEmailSent","yes");}catch(e){}
-      window.location.href="thank-you.html";
-     }catch(retryError){
-      retryEmail.disabled=false;retryEmail.textContent="Retry email notification ↻";
-      showRetryMessage("Your entry is safely saved in the manager panel (Reference: "+reference+"), but the email is still unconfirmed. Do not submit the form again; retry the email notification.");
-     }
-    });
-    showRetryMessage("Your entry is saved in the manager panel (Reference: "+reference+"), but the email notification was not confirmed. Do not submit again; retry the email notification.");
-    return;
-   }
-   try{sessionStorage.setItem("wingsRegistrationEmailSent","yes");}catch(e){}
+   try{
+    sessionStorage.setItem("wingsEntryReference",reference);
+    sessionStorage.setItem("wingsEntryPlayer",playerName);
+    sessionStorage.setItem("wingsRegistrationEmailSent",emailSent?"yes":"no");
+   }catch(storageError){}
    window.location.href="thank-you.html";
   }catch(err){
-   console.error("THE WINGS registration database insert failed:",{
-    code:err&&err.code||null,
-    message:err&&err.message||String(err),
-    details:err&&err.details||null,
-    hint:err&&err.hint||null
+   console.error("THE WINGS BR Solo registration insert failed:",{
+    code:err&&err.code||null,message:err&&err.message||String(err),
+    details:err&&err.details||null,hint:err&&err.hint||null
    });
    var code=String(err&&err.code||"");
-   var userMessage="We could not save your entry. Please reload the registration page and try again.";
-   if(code==="42501"){
-    userMessage="The registration service denied this request. Please reload the page and try again. Your entry was not saved.";
-   }else if(code==="23505"){
-    userMessage="A registration reference conflict occurred. Please submit once more; a new reference will be generated.";
-   }else if(code==="23514"){
-    userMessage="Some submitted details do not match the tournament requirements. Please review the selected format and player details.";
-   }else if(err&&/failed to fetch|networkerror|load failed/i.test(String(err.message||""))){
-    userMessage="Connection problem while saving your entry. Check your internet connection and submit again.";
-   }
+   var userMessage="We could not save your entry. Please check your connection and try again.";
+   if(code==="42501")userMessage="The registration service denied this request. Please reload the page and try again. Your entry was not saved.";
+   else if(code==="23505")userMessage="A registration reference conflict occurred. Please submit once more; a new reference will be generated.";
+   else if(code==="23514")userMessage="The entry did not match the BR Solo registration rules. Please check the form details.";
+   else if(err&&/failed to fetch|networkerror|load failed/i.test(String(err.message||"")))userMessage="Connection problem while saving your entry. Check your internet connection and try again.";
    fail(userMessage+(code?" (Error code: "+code+")":""));
-   submit.disabled=false;submit.textContent="Submit tournament entry ↗";
+   submit.disabled=false;submit.textContent="Submit BR Solo entry ↗";
   }
  });
 }
@@ -157,7 +159,63 @@ if(contactForm){
 
 var reference=$("#entry-reference");
 if(reference){
- try{reference.textContent=sessionStorage.getItem("wingsEntryReference")||"ENTRY RECEIVED";}catch(e){}
+ var savedReference="ENTRY RECEIVED",savedPlayer="Player";
+ try{
+  savedReference=sessionStorage.getItem("wingsEntryReference")||savedReference;
+  savedPlayer=sessionStorage.getItem("wingsEntryPlayer")||savedPlayer;
+ }catch(e){}
+ reference.textContent=savedReference;
+}
+var easypaisaCopyButtons=["#copy-easypaisa","#copy-easypaisa-thanks"];
+easypaisaCopyButtons.forEach(function(selector){
+ var button=$(selector);
+ if(!button)return;
+ button.addEventListener("click",async function(){
+  var original=button.textContent;
+  try{
+   if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText("03304508593");
+   else{
+    var temp=document.createElement("textarea");temp.value="03304508593";
+    temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);
+    temp.select();var copied=document.execCommand("copy");temp.remove();
+    if(!copied)throw new Error("Copy unavailable");
+   }
+   button.textContent="Copied ✓";button.classList.add("is-copied");
+  }catch(copyError){button.textContent="Copy failed";button.classList.add("copy-failed");}
+  window.setTimeout(function(){button.textContent=original;button.classList.remove("is-copied","copy-failed");},1800);
+ });
+});
+var entryWhatsapp=$("#entry-whatsapp");
+if(entryWhatsapp){
+ var savedName="Player",savedRef="ENTRY RECEIVED",emailStatus="no";
+ try{
+  savedName=sessionStorage.getItem("wingsEntryPlayer")||savedName;
+  savedRef=sessionStorage.getItem("wingsEntryReference")||savedRef;
+  emailStatus=sessionStorage.getItem("wingsRegistrationEmailSent")||"no";
+ }catch(e){}
+ var message=[
+  "Hey The Wings Tournaments Team,",
+  "",
+  "I have submitted my entry for Battle Royale — Solo.",
+  "",
+  "Player Name: "+savedName,
+  "Registration Reference: "+savedRef,
+  "Entry Fee: PKR 500",
+  "Payment Method: Easypaisa",
+  "Easypaisa Account Number: 03304508593",
+  "",
+  "Please guide me about sending and verifying my Easypaisa payment so I can lock my entry slot. I will share my payment receipt screenshot here.",
+  "Please let me know the match timing, Room ID and Password once my payment is verified and my slot is confirmed.",
+  "",
+  "Thank you."
+ ].join("\\n");
+ entryWhatsapp.href="https://wa.me/923137450054?text="+encodeURIComponent(message);
+ var emailNotice=$("#registration-email-status");
+ if(emailNotice){
+  emailNotice.textContent=emailStatus==="yes"
+   ?"Your registration is saved in the manager panel and the email notification was sent."
+   :"Your registration is saved in the manager panel. The email notification was not confirmed, but you can continue with WhatsApp.";
+ }
 }
 var trigger=$("#manager-trigger");
 if(trigger){
