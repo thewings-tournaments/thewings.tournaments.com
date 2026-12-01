@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body class="home-page">
 <header class="site-header">
@@ -40,38 +40,37 @@
 </header>
 
 <main id="main">
- <section class="hero">
+ <section class="hero home-hero">
   <div class="wrap hero-grid">
    <div class="hero-copy">
-    <div class="eyebrow hero-kicker"><i aria-hidden="true"></i> FREE FIRE · COMPETITIVE ARENA <b>LIVE</b></div>
-    <h1>FREE FIRE<span>COMPETITIVE ARENA</span></h1>
-    <p>Join The Wings Tournaments and compete in organised Free Fire events. BR Solo registration is now open.</p>
+    <div class="eyebrow home-kicker">THE WINGS / FREE FIRE TOURNAMENTS</div>
+    <h1><span class="home-title-line">Drop in.</span><span class="home-title-line">Fight hard.</span><span class="home-title-line home-title-accent">Own the win.</span></h1>
+    <p>Welcome to The Wings Tournaments — a competitive arena for Free Fire players. Explore the available formats, enter the tournament and prove your game.</p>
     <div class="hero-actions">
-     <a class="button" href="register.html">Register now <span aria-hidden="true">↗</span></a>
+     <a class="button" href="register.html">Register for BR Solo <span aria-hidden="true">↗</span></a>
      <a class="button button-ghost" href="tournaments.html">View tournaments</a>
     </div>
-    <div class="hero-meta"><strong>BR SOLO</strong> &nbsp;·&nbsp; ENTRY PKR 500 &nbsp;·&nbsp; REGISTRATION OPEN</div>
    </div>
-   <div class="home-logo-panel">
-    <img src="thewings.png" alt="The Wings Tournaments official crest">
-    <span>THE WINGS / OFFICIAL</span>
+   <div class="home-poster-frame">
+    <div class="home-poster-label"><span>THE WINGS</span><span>OFFICIAL TOURNAMENT POSTER</span></div>
+    <img class="home-poster" src="thewingstournamentposter.png" alt="The Wings Tournaments official poster featuring founder Ammar Talib and manager Ahmed Raza">
    </div>
   </div>
  </section>
 
- <section class="section">
+ <section class="section home-modes-section">
   <div class="wrap">
    <div class="section-head">
     <div>
      <div class="eyebrow">Tournament selection</div>
      <h2>Choose your game mode</h2>
     </div>
-    <p>BR Solo is currently accepting registrations. Duo, Squad and Clash Squad are coming soon.</p>
+    <p>Pick your format and get ready for the arena. BR Solo is open now; other modes are being prepared.</p>
    </div>
    <div class="event-list">
     <div class="event-row">
      <div class="event-code">01</div>
-     <div><h3>Battle Royale — Solo</h3><p>One player per entry · PKR 500 · Slot locks after payment verification.</p></div>
+     <div><h3>Battle Royale — Solo</h3><p>One player per entry · PKR 500 · Payment verification required.</p></div>
      <a class="event-register-cta" href="register.html"><span>REGISTRATION OPEN</span><strong>REGISTER NOW ↗</strong></a>
     </div>
     <div class="event-row">
@@ -90,6 +89,45 @@
      <span class="event-status">COMING SOON</span>
     </div>
    </div>
+  </div>
+ </section>
+
+ <section class="section section-ink home-entry-section">
+  <div class="wrap">
+   <div class="section-head">
+    <div>
+     <div class="eyebrow">Your entry journey</div>
+     <h2>How to enter</h2>
+    </div>
+    <p>A clear process from registration to your confirmed tournament slot.</p>
+   </div>
+   <div class="feature-grid">
+    <article class="feature">
+     <div class="num">01</div>
+     <h3>Submit your entry</h3>
+     <p>Complete the BR Solo form with your correct player name, Free Fire UID and contact details.</p>
+    </article>
+    <article class="feature">
+     <div class="num">02</div>
+     <h3>Wait for review</h3>
+     <p>The manager reviews your application. Accepted entries are moved to Pending Payment.</p>
+    </article>
+    <article class="feature">
+     <div class="num">03</div>
+     <h3>Verify payment</h3>
+     <p>Send the PKR 500 Easypaisa receipt to our official WhatsApp. Your slot is assigned after verification.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="cta-band home-cta">
+  <div class="wrap cta-inner">
+   <div>
+    <h2>Ready to enter the arena?</h2>
+    <p>Submit your BR Solo entry and take your place in The Wings Tournaments.</p>
+   </div>
+   <a class="button" href="register.html">Register now ↗</a>
   </div>
  </section>
 </main>
@@ -115,6 +153,6 @@
 
 <script src="assets/site.js" defer></script>
 <script src="assets/whatsapp-widget.js?v=3" defer></script>
-<script src="assets/home-motion.js?v=2" defer></script>
+<script src="assets/home-motion.js?v=3" defer></script>
 </body>
 </html>
