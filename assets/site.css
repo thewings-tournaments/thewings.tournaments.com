@@ -264,3 +264,109 @@
  .thank-account .button{width:100%}
  .success-pending{margin:27px auto}
 }
+
+
+/* Soft, restrained motion treatment for the public homepage */
+.home-page{background:#090c10;overflow-x:hidden}
+.home-page .site-header{background:rgba(9,12,16,.88);border-bottom-color:#ffffff12}
+.home-page .hero{
+ background:
+  radial-gradient(ellipse at 77% 25%,rgba(196,91,53,.20),transparent 33%),
+  radial-gradient(ellipse at 18% 78%,rgba(67,94,113,.15),transparent 38%),
+  linear-gradient(125deg,#0b0f14 0%,#10171e 52%,#171716 100%);
+}
+.home-page .hero:before{
+ opacity:.18;
+ background-size:68px 68px;
+ mask-image:linear-gradient(90deg,transparent,#000 48%,transparent);
+ animation:homeGridDrift 34s linear infinite;
+}
+.home-page .hero:after{
+ opacity:.58;
+ border-color:#d08b6040;
+ box-shadow:0 0 0 35px #c9783810,0 0 0 75px #c9783808;
+ animation:homeOrbit 32s ease-in-out infinite alternate;
+}
+.home-page .hero-copy .eyebrow{animation:homeRise .65s .04s both}
+.home-page .hero h1{animation:homeRise .75s .12s both;text-shadow:0 8px 32px #0009}
+.home-page .hero-copy>p{animation:homeRise .75s .22s both}
+.home-page .hero-actions{animation:homeRise .75s .31s both}
+.home-page .hero-logo-wrap.hero-poster-wrap{
+ border-radius:7px;
+ border-color:#765047;
+ box-shadow:0 18px 48px #0007,0 0 36px #c45d3820;
+ animation:homeRise .85s .12s both,homeFloat 8s 1s ease-in-out infinite;
+ transition:box-shadow .35s ease,transform .35s ease;
+}
+.home-page .hero-logo-wrap.hero-poster-wrap:hover{
+ box-shadow:0 22px 58px #0009,0 0 45px #c45d382c;
+}
+.home-page .section-head{animation:homeRise .7s both}
+.home-page .event-list{border-top-color:#343d45}
+.home-page .event-row{
+ padding:22px 13px;
+ border-radius:6px;
+ transition:background .25s ease,transform .25s ease,border-color .25s ease;
+ animation:homeRise .65s both;
+}
+.home-page .event-row:nth-child(1){animation-delay:.05s}
+.home-page .event-row:nth-child(2){animation-delay:.10s}
+.home-page .event-row:nth-child(3){animation-delay:.15s}
+.home-page .event-row:nth-child(4){animation-delay:.20s}
+.home-page .event-row:hover{background:linear-gradient(90deg,#ffffff09,transparent);transform:translateX(4px)}
+.home-page .event-status{
+ display:inline-flex;align-items:center;justify-content:center;
+ border:1px solid #53634a;border-radius:999px;padding:7px 12px;
+ background:#17221a;color:#c6dfa9;letter-spacing:.7px;
+}
+.home-page .event-row:not(:first-child) .event-status{
+ color:#d4b58c;background:#1c1916;border-color:#58483a;
+}
+.home-page .feature{
+ border-radius:7px;
+ background:linear-gradient(145deg,#171e25,#11171d);
+ border-color:#34404a;
+ transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+ animation:homeRise .7s both;
+}
+.home-page .feature:nth-child(2){animation-delay:.09s}
+.home-page .feature:nth-child(3){animation-delay:.18s}
+.home-page .feature:hover{
+ transform:translateY(-5px);
+ border-color:#8a6852;
+ box-shadow:0 16px 34px #0005;
+}
+.home-page .feature:before{width:48px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--orange),transparent)}
+.home-page .cta-band{
+ background:linear-gradient(110deg,#792d27 0%,#a33c2d 48%,#7c3329 100%);
+}
+.home-page .cta-inner .button{border-radius:4px;clip-path:none}
+@keyframes homeRise{
+ from{opacity:0;transform:translateY(16px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes homeFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-7px)}
+}
+@keyframes homeOrbit{
+ from{transform:rotate(41deg) translate3d(0,0,0)}
+ to{transform:rotate(49deg) translate3d(-9px,8px,0)}
+}
+@keyframes homeGridDrift{
+ from{background-position:0 0}
+ to{background-position:68px 68px}
+}
+@media(max-width:700px){
+ .home-page .hero{background:radial-gradient(ellipse at 78% 22%,rgba(196,91,53,.19),transparent 36%),linear-gradient(125deg,#0b0f14,#12191f 58%,#171716)}
+ .home-page .hero:after{right:-190px;top:90px;opacity:.32}
+ .home-page .hero-logo-wrap.hero-poster-wrap{animation:homeRise .85s .12s both}
+ .home-page .event-row{padding:17px 9px}
+ .home-page .event-row:hover{transform:translateX(2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page .hero:before,.home-page .hero:after,.home-page .hero-copy .eyebrow,
+ .home-page .hero h1,.home-page .hero-copy>p,.home-page .hero-actions,
+ .home-page .hero-logo-wrap.hero-poster-wrap,.home-page .section-head,
+ .home-page .event-row,.home-page .feature{animation:none!important}
+}
