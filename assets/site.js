@@ -202,6 +202,7 @@ if(entryWhatsapp){
   "Registration Reference: "+savedRef,
   "Entry Fee: PKR 500",
   "Payment Method: Easypaisa",
+  "Account Title: Muhammad Talib",
   "Easypaisa Account Number: 03304508593",
   "",
   "Please review my registration and guide me about the PKR 500 Easypaisa payment so I can book my entry. I will send the payment receipt screenshot here as soon as I make the payment.",
