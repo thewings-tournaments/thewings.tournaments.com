@@ -1062,3 +1062,11 @@
   animation:none!important;transition:none!important;transform:none!important;opacity:1!important;
  }
 }
+
+/* Layering and orbital-motion refinements for tournament cards */
+.tournaments-page .tournament-orbit{animation-name:tournamentRing}
+.tournaments-page .tournament-card:before{z-index:2;pointer-events:none}
+.tournaments-page .tournament-card:after{z-index:2}
+.tournaments-page .tournament-card > *:not(.tournament-card-watermark){position:relative;z-index:3}
+.tournaments-page .tournament-card-watermark{z-index:1}
+@keyframes tournamentRing{to{transform:translateY(-50%) rotate(360deg)}}
