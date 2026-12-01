@@ -370,3 +370,95 @@
  .home-page .hero-logo-wrap.hero-poster-wrap,.home-page .section-head,
  .home-page .event-row,.home-page .feature{animation:none!important}
 }
+
+
+/* Easypaisa-branded transfer card — clear ownership and wallet identity */
+.payment-account{
+ display:block;
+ padding:0;
+ overflow:hidden;
+ border:1px solid #9bc947;
+ border-left:4px solid #32a852;
+ border-radius:9px;
+ background:#f8fff0;
+ box-shadow:0 14px 34px #0005,0 0 0 1px #9bc94722;
+ color:#17251a;
+}
+.payment-account .ep-card-top{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ padding:20px 24px 16px;
+ background:linear-gradient(105deg,#ffffff 0%,#f6ffeb 62%,#eaffd8 100%);
+}
+.payment-account .ep-logo{
+ display:block;width:min(290px,68%);height:auto;max-height:92px;object-fit:contain;object-position:left center;
+}
+.payment-account .ep-wallet-tag{
+ display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #a5ce73;
+ border-radius:999px;background:#effbdc;color:#2b6b25;
+ font:800 8px var(--mono);letter-spacing:.8px;white-space:nowrap;
+}
+.payment-account .ep-wallet-dot{
+ width:8px;height:8px;display:inline-block;border-radius:50%;background:#40ad45;
+ box-shadow:0 0 0 4px #40ad4520;
+}
+.payment-account .ep-card-rule{height:1px;margin:0 24px;background:linear-gradient(90deg,#aad27b,#dbecc5,transparent)}
+.payment-account .ep-card-body{padding:17px 24px 20px}
+.payment-account .ep-account-title,
+.payment-account .ep-account-number{display:grid;gap:4px}
+.payment-account .ep-account-title>span,
+.payment-account .ep-account-number>span{
+ color:#567149;font:800 8px var(--mono);letter-spacing:1.05px;
+}
+.payment-account .ep-account-title>strong{
+ color:#18251b;font:800 22px var(--head);letter-spacing:.5px;
+}
+.payment-account .ep-account-number{margin-top:15px}
+.payment-account .ep-account-number>strong{
+ color:#14251a;font:900 clamp(30px,4vw,41px)/1 var(--head);letter-spacing:1.5px;
+ font-variant-numeric:tabular-nums;
+}
+.payment-account .ep-card-bottom{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ margin-top:16px;padding-top:14px;border-top:1px solid #d3e7bd;
+}
+.payment-account .ep-transfer-note{display:grid;gap:4px;max-width:390px}
+.payment-account .ep-transfer-note>strong{
+ color:#2c762c;font:900 10px var(--mono);letter-spacing:1px;
+}
+.payment-account .ep-transfer-note>small{
+ color:#58704e;font-size:9px;line-height:1.65;
+}
+.payment-account .ep-copy-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;flex-shrink:0;
+ min-height:43px;padding:11px 16px;border:1px solid #15813e;border-radius:5px;
+ background:#168c42;color:#fff;cursor:pointer;
+ font:800 9px var(--mono);letter-spacing:.55px;
+ box-shadow:0 5px 14px #168c4222;transition:background .2s,transform .2s,box-shadow .2s;
+}
+.payment-account .ep-copy-button:hover{background:#0d7134;transform:translateY(-2px);box-shadow:0 8px 20px #168c4233}
+.payment-account .ep-copy-button:active{transform:scale(.98)}
+.payment-account .ep-copy-button.is-copied{background:#205a31;border-color:#205a31}
+.payment-account .ep-copy-button.copy-failed{background:#8d342c;border-color:#8d342c}
+.payment-account .ep-copy-button:focus-visible{outline:3px solid #193d24;outline-offset:3px}
+.ep-thanks-brand{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 5px;
+ padding:12px 14px;background:#f8fff0;border:1px solid #9bc947;border-radius:7px;
+}
+.ep-thanks-brand img{display:block;width:min(220px,60%);height:auto;max-height:65px;object-fit:contain;object-position:left center}
+.ep-thanks-brand span{font:800 8px var(--mono);letter-spacing:.8px;color:#357a30}
+.ep-thanks-owner{display:grid;gap:3px;margin-top:10px}
+.ep-thanks-owner span{font:800 8px var(--mono);letter-spacing:1px;color:#b8c5ad}
+.ep-thanks-owner strong{font:800 18px var(--head);color:#f5f1e6}
+@media(max-width:700px){
+ .payment-account .ep-card-top{align-items:flex-start;flex-direction:column;padding:17px 17px 13px;gap:11px}
+ .payment-account .ep-logo{width:min(270px,88%);max-height:82px}
+ .payment-account .ep-wallet-tag{font-size:7px}
+ .payment-account .ep-card-rule{margin:0 17px}
+ .payment-account .ep-card-body{padding:15px 17px 17px}
+ .payment-account .ep-account-title>strong{font-size:20px}
+ .payment-account .ep-account-number>strong{font-size:clamp(30px,9vw,38px)}
+ .payment-account .ep-card-bottom{align-items:stretch;flex-direction:column;gap:13px}
+ .payment-account .ep-copy-button{width:100%}
+ .ep-thanks-brand{align-items:flex-start;flex-direction:column}
+ .ep-thanks-brand img{width:min(230px,90%)}
+}
