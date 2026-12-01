@@ -213,7 +213,7 @@ var sectionInfo={
  banned:["Banned Entries","Banned entries are removed from active slots. Their registration and payment history remains preserved."],
  all:["All Entries","Every registration, grouped by its current status."]
 };
-var selectFields="id,reference,created_at,updated_at,tournament,format,full_name,team,ign,uid,whatsapp,email,teammates,notes,status,assigned_slot,payment_amount,payment_method,payment_received_at";
+var selectFields="id,reference,created_at,updated_at,tournament,format,full_name,ign,uid,whatsapp,email,notes,status,assigned_slot,payment_amount,payment_method,payment_received_at";
 function money(value){return "Rs. "+Number(value||0).toLocaleString("en-PK",{maximumFractionDigits:0});}
 function goAccess(){window.location.replace(String.fromCharCode.apply(null,ACCESS_ROUTE));}
 function setMessage(text,isError){$("panelMessage").textContent=text||"";$("panelMessage").style.color=isError?"#ff8d87":"#b9c4cd";}
@@ -251,13 +251,13 @@ function renderEntryDetails(container,e){
  addDetail(container,"Current status",String(e.status||"").toUpperCase());
  addDetail(container,"Tournament / match",e.tournament);
  addDetail(container,"Battle format",e.format);
- addDetail(container,"Player / team leader",e.full_name);
- addDetail(container,"Team name",e.team);
- addDetail(container,"In-game name (IGN)",e.ign);
+ addDetail(container,"Player full name",e.full_name);
+
+ addDetail(container,"In-game name",e.ign);
  addDetail(container,"Free Fire UID",e.uid);
  addDetail(container,"WhatsApp",e.whatsapp,false,phone?"https://wa.me/"+phone:null);
  addDetail(container,"Email address",e.email,false,email?"mailto:"+email:null);
- addDetail(container,"Teammate IGN and UID",e.teammates,true);
+
  addDetail(container,"Additional message / notes",e.notes,true);
  addDetail(container,"Assigned slot",e.assigned_slot?"#"+String(e.assigned_slot).padStart(3,"0"):"Not booked");
  addDetail(container,"Payment amount",e.payment_amount?money(e.payment_amount):"Not recorded");
@@ -286,7 +286,7 @@ function createCard(e,index){
  refline.appendChild(makeBadge(e.status));
  identity.appendChild(refline);
  identity.appendChild(makeNode("div","entry-card__name",e.full_name||"Unnamed player"));
- identity.appendChild(makeNode("div","entry-card__sub",(e.team?"Team: "+e.team+" · ":"")+(e.tournament||"Format not selected")+" · "+(e.format||"—")));
+ identity.appendChild(makeNode("div","entry-card__sub",(e.tournament||"Tournament not selected")+" · "+(e.format||"—")));
  toggle.appendChild(identity);
  toggle.appendChild(makeNode("span","entry-card__chevron","⌄"));
  toggle.addEventListener("click",function(){
@@ -300,13 +300,13 @@ function createCard(e,index){
  var email=String(e.email||"").trim();
  addCardField(grid,"Tournament / match",e.tournament);
  addCardField(grid,"Battle format",e.format);
- addCardField(grid,"In-game name (IGN)",e.ign);
+ addCardField(grid,"In-game name",e.ign);
  addCardField(grid,"Free Fire UID",e.uid);
  addCardField(grid,"WhatsApp",e.whatsapp,false,phone?"https://wa.me/"+phone:null);
  addCardField(grid,"Email address",e.email,false,email?"mailto:"+email:null);
- addCardField(grid,"Team name",e.team);
+
  addCardField(grid,"Submitted at",e.created_at?new Date(e.created_at).toLocaleString():"Not available");
- addCardField(grid,"Teammate IGN and UID",e.teammates,true);
+
  addCardField(grid,"Additional message / notes",e.notes,true);
  if(e.payment_amount)addCardField(grid,"Payment amount",money(e.payment_amount));
  if(e.payment_method)addCardField(grid,"Payment method",e.payment_method);
