@@ -124,13 +124,13 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 </header>
 
 <section class="title">
- <div><div class="eyebrow">TOURNAMENT CONTROL / PRIVATE WORKSPACE</div><h1>Welcome back,<br><span>Ahmed Raza.</span></h1><p>Review BR Solo entries, verify the fixed PKR 500 Easypaisa receipt and assign tournament slots from one live register.</p></div>
+ <div><div class="eyebrow">TOURNAMENT CONTROL / PRIVATE WORKSPACE</div><h1>Welcome back,<br><span>Ahmed Raza.</span></h1><p>Review every player entry, move registrations to payment, verify Easypaisa and assign slots from one live register.</p></div>
  <div class="title-mark">THE WINGS / OPERATIONS<strong>LIVE REGISTER</strong></div>
 </section>
 
 <section class="stats" aria-label="Entry status filters">
- <button class="stat incomplete" type="button" data-view="incomplete" aria-pressed="false"><span>Incomplete Entries</span><strong id="incompleteCount">0</strong><small>New form submissions · review</small></button>
- <button class="stat pending active" type="button" data-view="pending" aria-pressed="true"><span>Pending Payment</span><strong id="pendingCount">0</strong><small>Converted · awaiting payment</small></button>
+ <button class="stat incomplete active" type="button" data-view="incomplete" aria-pressed="true"><span>Incomplete Entries</span><strong id="incompleteCount">0</strong><small>New form submissions · review</small></button>
+ <button class="stat pending" type="button" data-view="pending" aria-pressed="false"><span>Pending Payment</span><strong id="pendingCount">0</strong><small>Converted · awaiting payment</small></button>
  <button class="stat complete" type="button" data-view="complete" aria-pressed="false"><span>Complete / Paid</span><strong id="completeCount">0</strong><small>Payment verified · slot assigned</small></button>
  <button class="stat" style="--stat-accent:var(--purple)" type="button" data-view="session_ended" aria-pressed="false"><span>Session Ended</span><strong id="sessionEndedCount">0</strong><small>Finished games · ready to delete</small></button>
  <button class="stat banned" type="button" data-view="banned" aria-pressed="false"><span>Banned Entries</span><strong id="bannedCount">0</strong><small>Removed from active slots</small></button>
@@ -162,14 +162,14 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 
 <div class="modal hidden" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
  <div class="modal-card wide">
-  <div class="eyebrow">PENDING PAYMENT / EASYPaisa</div><h2 id="paymentTitle">Verify receipt &amp; lock slot</h2>
+  <div class="eyebrow">PENDING PAYMENT / EASYPaisa</div><h2 id="paymentTitle">Complete this slot</h2>
   <p id="paymentPlayer">Confirm the player's details and the Easypaisa payment before completing the entry.</p>
   <div id="paymentEntryDetails" class="detail-grid"></div>
-  <label class="modal-label" for="paymentAmount">FIXED ENTRY FEE (PKR)</label>
-  <input class="amount-input" id="paymentAmount" type="number" min="500" max="500" step="1" value="500" inputmode="numeric" readonly aria-readonly="true">
+  <label class="modal-label" for="paymentAmount">AMOUNT RECEIVED (PKR)</label>
+  <input class="amount-input" id="paymentAmount" type="number" min="1" max="100000000" step="1" value="500" inputmode="numeric">
   <div class="modal-error" id="paymentError" role="alert"></div>
   <div class="modal-actions"><button class="btn ghost" id="cancelPayment" type="button">Cancel</button><button class="btn success" id="confirmPayment" type="button">✓ Paid &amp; Complete</button></div>
-  <div class="modal-footnote">The amount is locked at Rs. 500. Only click Paid &amp; Complete after checking the player's Easypaisa receipt screenshot on the official WhatsApp. The database records the fixed amount and assigns the slot together.</div>
+  <div class="modal-footnote">Default amount is Rs. 500. Change it to the exact amount received. Slot assignment and completion happen together after confirmation.</div>
  </div>
 </div>
 
@@ -203,17 +203,17 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 var ACCESS_ROUTE=[116,119,45,110,50,120,55,99,46,104,116,109,108];
 var sb=window.twGetSupabase?window.twGetSupabase():null;
 var managerEmail=String(window.TW_MANAGER_EMAIL||"").toLowerCase();
-var entries=[],activeView="pending",activePayment=null,activeBan=null,activeDelete=null,channel=null,refreshing=false;
+var entries=[],activeView="incomplete",activePayment=null,activeBan=null,activeDelete=null,channel=null,refreshing=false;
 var $=function(id){return document.getElementById(id);};
 var sectionInfo={
- incomplete:["Incomplete Entries","Older entries from the previous registration flow that still need review."],
- pending:["Pending Payment","New BR Solo entries appear here. Verify the PKR 500 Easypaisa receipt screenshot on WhatsApp before locking a slot."],
+ incomplete:["Incomplete Entries","New player form submissions appear here. Review the full entry, then convert it to Pending."],
+ pending:["Pending Payment","These entries have been converted from Incomplete and are waiting for payment verification."],
  complete:["Complete / Paid","Paid entries with an assigned tournament slot. View details, ban the entry or end its game session."],
  session_ended:["Session Ended","Finished game sessions. Review details or permanently delete the entry to clean the register."],
  banned:["Banned Entries","Banned entries are removed from active slots. Their registration and payment history remains preserved."],
  all:["All Entries","Every registration, grouped by its current status."]
 };
-var selectFields="id,reference,created_at,updated_at,tournament,format,full_name,ign,uid,whatsapp,email,notes,status,assigned_slot,payment_amount,payment_method,payment_received_at";
+var selectFields="id,reference,created_at,updated_at,tournament,format,full_name,team,ign,uid,whatsapp,email,teammates,notes,status,assigned_slot,payment_amount,payment_method,payment_received_at";
 function money(value){return "Rs. "+Number(value||0).toLocaleString("en-PK",{maximumFractionDigits:0});}
 function goAccess(){window.location.replace(String.fromCharCode.apply(null,ACCESS_ROUTE));}
 function setMessage(text,isError){$("panelMessage").textContent=text||"";$("panelMessage").style.color=isError?"#ff8d87":"#b9c4cd";}
@@ -251,13 +251,13 @@ function renderEntryDetails(container,e){
  addDetail(container,"Current status",String(e.status||"").toUpperCase());
  addDetail(container,"Tournament / match",e.tournament);
  addDetail(container,"Battle format",e.format);
- addDetail(container,"Player full name",e.full_name);
-
- addDetail(container,"In-game name",e.ign);
+ addDetail(container,"Player / team leader",e.full_name);
+ addDetail(container,"Team name",e.team);
+ addDetail(container,"In-game name (IGN)",e.ign);
  addDetail(container,"Free Fire UID",e.uid);
  addDetail(container,"WhatsApp",e.whatsapp,false,phone?"https://wa.me/"+phone:null);
  addDetail(container,"Email address",e.email,false,email?"mailto:"+email:null);
-
+ addDetail(container,"Teammate IGN and UID",e.teammates,true);
  addDetail(container,"Additional message / notes",e.notes,true);
  addDetail(container,"Assigned slot",e.assigned_slot?"#"+String(e.assigned_slot).padStart(3,"0"):"Not booked");
  addDetail(container,"Payment amount",e.payment_amount?money(e.payment_amount):"Not recorded");
@@ -286,7 +286,7 @@ function createCard(e,index){
  refline.appendChild(makeBadge(e.status));
  identity.appendChild(refline);
  identity.appendChild(makeNode("div","entry-card__name",e.full_name||"Unnamed player"));
- identity.appendChild(makeNode("div","entry-card__sub",(e.tournament||"Tournament not selected")+" · "+(e.format||"—")));
+ identity.appendChild(makeNode("div","entry-card__sub",(e.team?"Team: "+e.team+" · ":"")+(e.tournament||"Format not selected")+" · "+(e.format||"—")));
  toggle.appendChild(identity);
  toggle.appendChild(makeNode("span","entry-card__chevron","⌄"));
  toggle.addEventListener("click",function(){
@@ -300,13 +300,13 @@ function createCard(e,index){
  var email=String(e.email||"").trim();
  addCardField(grid,"Tournament / match",e.tournament);
  addCardField(grid,"Battle format",e.format);
- addCardField(grid,"In-game name",e.ign);
+ addCardField(grid,"In-game name (IGN)",e.ign);
  addCardField(grid,"Free Fire UID",e.uid);
  addCardField(grid,"WhatsApp",e.whatsapp,false,phone?"https://wa.me/"+phone:null);
  addCardField(grid,"Email address",e.email,false,email?"mailto:"+email:null);
-
+ addCardField(grid,"Team name",e.team);
  addCardField(grid,"Submitted at",e.created_at?new Date(e.created_at).toLocaleString():"Not available");
-
+ addCardField(grid,"Teammate IGN and UID",e.teammates,true);
  addCardField(grid,"Additional message / notes",e.notes,true);
  if(e.payment_amount)addCardField(grid,"Payment amount",money(e.payment_amount));
  if(e.payment_method)addCardField(grid,"Payment method",e.payment_method);
@@ -319,7 +319,7 @@ function createCard(e,index){
  if(e.status==="incomplete"){
   var convert=makeNode("button","btn review","Convert to Book a Slot");convert.type="button";convert.addEventListener("click",function(){moveToPending(e,convert);});actions.appendChild(convert);
  }else if(e.status==="pending"){
-  var complete=makeNode("button","btn success","Verify Receipt & Lock Slot");complete.type="button";complete.addEventListener("click",function(){openPayment(e);});actions.appendChild(complete);
+  var complete=makeNode("button","btn success","Complete Slot");complete.type="button";complete.addEventListener("click",function(){openPayment(e);});actions.appendChild(complete);
  }else if(entryIsComplete(e)){
   var ban=makeNode("button","btn danger","Ban Entry");ban.type="button";ban.addEventListener("click",function(){openBan(e);});actions.appendChild(ban);
   var endSession=makeNode("button","btn review","Session Ended");endSession.type="button";endSession.addEventListener("click",function(){markSessionEnded(e,endSession);});actions.appendChild(endSession);
@@ -414,7 +414,7 @@ function openPayment(entry){
  if(!entry||entry.status!=="pending")return;
  activePayment=entry;
  $("paymentAmount").value="500";$("paymentError").textContent="";
- $("paymentPlayer").textContent="Verify the Easypaisa payment for "+entry.full_name+" ("+entry.reference+"). Verify the player's PKR 500 Easypaisa receipt screenshot on The Wings WhatsApp before continuing. This action records the fixed fee and assigns the player's slot.";
+ $("paymentPlayer").textContent="Verify the Easypaisa payment for "+entry.full_name+" ("+entry.reference+"). The full original form details are shown below.";
  renderEntryDetails($("paymentEntryDetails"),entry);
  $("paymentModal").classList.remove("hidden");$("paymentAmount").focus();
 }
@@ -422,8 +422,8 @@ function closePayment(){$("paymentModal").classList.add("hidden");activePayment=
 async function confirmPaid(){
  if(!activePayment)return;
  var amount=Number($("paymentAmount").value);
- if(!Number.isSafeInteger(amount)||amount!==500){
-  $("paymentError").textContent="The BR Solo entry fee is fixed at Rs. 500. Verify the receipt before continuing.";return;
+ if(!Number.isSafeInteger(amount)||amount<1||amount>100000000){
+  $("paymentError").textContent="Enter the exact amount received (minimum Rs. 1).";return;
  }
  var button=$("confirmPayment");button.disabled=true;button.textContent="Recording payment…";$("paymentError").textContent="";
  try{
