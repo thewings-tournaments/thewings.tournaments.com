@@ -462,3 +462,8 @@
  .ep-thanks-brand{align-items:flex-start;flex-direction:column}
  .ep-thanks-brand img{width:min(230px,90%)}
 }
+
+/* Make the Easypaisa wallet identity card span the full payment section */
+.form-grid > .payment-account.wide{grid-column:1/-1}
+.payment-account .ep-card-rule{display:block}
+.payment-account .ep-card-body{display:block}
