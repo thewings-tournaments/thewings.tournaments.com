@@ -70,7 +70,7 @@ if(form){
     reference:reference,tournament:"BR Solo",format:"Solo",
     full_name:playerName,team:"",ign:playerIgn,uid:playerUid,
     whatsapp:playerWhatsapp,email:playerEmail,teammates:"",
-    notes:managerNotes,status:"pending"
+    notes:managerNotes,status:"incomplete"
    };
    var result=await sb.from("tournament_entries").insert(payload);
    if(result.error)throw result.error;
@@ -90,8 +90,8 @@ if(form){
    mailData.set("Entry fee","PKR 500 — fixed");
    mailData.set("Payment method","Easypaisa");
    mailData.set("Easypaisa account number","03304508593");
-   mailData.set("Payment status","NOT VERIFIED — waiting for receipt screenshot");
-   mailData.set("Entry status","PENDING PAYMENT — slot not locked");
+   mailData.set("Payment status","Not yet marked paid — awaiting manager review and payment instructions");
+   mailData.set("Entry status","INCOMPLETE — awaiting manager review; manager decides when to convert to Pending Payment");
    mailData.set("Fee acknowledgement",acknowledgement);
    mailData.set("Additional message",playerNotes);
    mailData.set("Form source","THE WINGS TOURNAMENTS / BR Solo single-player registration");
@@ -196,7 +196,7 @@ if(entryWhatsapp){
  var message=[
   "Hey The Wings Tournaments Team,",
   "",
-  "I have submitted my entry for Battle Royale — Solo.",
+  "I have submitted my entry for Battle Royale — Solo and would like to get my entry slot booked.",
   "",
   "Player Name: "+savedName,
   "Registration Reference: "+savedRef,
@@ -204,8 +204,8 @@ if(entryWhatsapp){
   "Payment Method: Easypaisa",
   "Easypaisa Account Number: 03304508593",
   "",
-  "Please guide me about sending and verifying my Easypaisa payment so I can lock my entry slot. I will share my payment receipt screenshot here.",
-  "Please let me know the match timing, Room ID and Password once my payment is verified and my slot is confirmed.",
+  "Please review my registration and guide me about the PKR 500 Easypaisa payment so I can book my entry. I will send the payment receipt screenshot here as soon as I make the payment.",
+  "Please also let me know the match timing and, after my payment is verified and my slot is confirmed, the Room ID and Password.",
   "",
   "Thank you."
  ].join("\n");
