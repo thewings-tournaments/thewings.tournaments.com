@@ -12,7 +12,7 @@ function mount(){
  #tw-whatsapp-float:active{transform:scale(.96)}
  #tw-whatsapp-float:focus-visible{outline:3px solid #171719;outline-offset:4px}
  #tw-whatsapp-float svg{width:29px;height:29px;display:block;fill:currentColor}
- #tw-whatsapp-float .wa-tooltip{position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-7px,-50%);padding:8px 12px;border-radius:10px;background:#171719;color:#fff;font:800 12px/1.2 Inter,Arial,sans-serif;white-space:nowrap;box-shadow:0 8px 22px #0002;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+ #tw-whatsapp-float .wa-tooltip{position:absolute;right:calc(100% + 12px);left:auto;top:50%;transform:translate(7px,-50%);padding:8px 12px;border-radius:10px;background:#171719;color:#fff;font:800 12px/1.2 Inter,Arial,sans-serif;white-space:nowrap;box-shadow:0 8px 22px #0002;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
  #tw-whatsapp-float:hover .wa-tooltip,#tw-whatsapp-float:focus-visible .wa-tooltip{opacity:1;visibility:visible;transform:translate(0,-50%)}
  @keyframes twWaPulse{0%,100%{box-shadow:0 10px 26px #128c4b38,0 0 0 0 #25d3664d}50%{box-shadow:0 12px 30px #128c4b42,0 0 0 8px #25d36600}}
  @media(max-width:620px){#tw-whatsapp-float{right:15px;bottom:16px;width:52px;height:52px}#tw-whatsapp-float svg{width:27px;height:27px}#tw-whatsapp-float .wa-tooltip{display:none}}
