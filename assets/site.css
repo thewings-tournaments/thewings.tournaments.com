@@ -467,3 +467,30 @@
 .form-grid > .payment-account.wide{grid-column:1/-1}
 .payment-account .ep-card-rule{display:block}
 .payment-account .ep-card-body{display:block}
+
+
+/* Direct BR Solo registration call-to-action */
+.event-register-cta{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;
+ min-width:222px;padding:11px 15px;
+ border:1px solid #6a9c55;border-left:3px solid #b7df79;border-radius:4px;
+ background:linear-gradient(125deg,#1b3825,#12231b);
+ color:#f6f8ee;text-decoration:none;white-space:nowrap;
+ box-shadow:0 6px 18px #0003;
+ transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.event-register-cta>span{
+ color:#b7df79;font:800 8px var(--mono);letter-spacing:1.1px;
+}
+.event-register-cta>strong{
+ color:#fff;font:900 10px var(--mono);letter-spacing:.65px;
+}
+.event-register-cta:hover{
+ transform:translateY(-2px);border-color:#ff9b38;border-left-color:#ff9b38;
+ background:linear-gradient(125deg,#274a2c,#173023);
+ box-shadow:0 9px 23px #0005,0 0 0 2px #ff9b3818;
+}
+.event-register-cta:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+@media(max-width:700px){
+ .event-register-cta{grid-column:2/-1;justify-self:start;min-width:0;width:min(100%,260px);margin-top:7px;white-space:normal}
+}
