@@ -40,7 +40,7 @@ if(form){
  form.addEventListener("submit",async function(event){
   event.preventDefault();error.style.display="none";
   var d=Object.fromEntries(new FormData(form).entries());
-  var digits=String(d.whatsapp||"").replace(/\\D/g,"");
+  var digits=String(d.whatsapp||"").replace(/\D/g,"");
   function fail(message){
    error.textContent=message;error.style.display="block";
    error.scrollIntoView({behavior:"smooth",block:"center"});
@@ -51,7 +51,7 @@ if(form){
   if(!String(d.ign||"").trim())return fail("Please enter your exact Free Fire in-game name.");
   if(!/^[0-9]{6,15}$/.test(String(d.uid||"").trim()))return fail("Enter a valid Free Fire UID with 6 to 15 digits.");
   if(digits.length<8||digits.length>16)return fail("Enter a valid WhatsApp number with country code.");
-  if(String(d.email||"").trim()&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(d.email).trim()))return fail("Please enter a valid email address or leave it blank.");
+  if(String(d.email||"").trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email).trim()))return fail("Please enter a valid email address or leave it blank.");
   if(!feeConfirm||feeConfirm.getAttribute("aria-pressed")!=="true")return fail("Please confirm that you acknowledge the fixed PKR 500 entry fee before submitting.");
   var sb=window.twGetSupabase?window.twGetSupabase():null;
   if(!sb)return fail("Registration is temporarily unavailable. Please try again later.");
@@ -65,7 +65,7 @@ if(form){
    var playerEmail=String(d.email||"").trim().toLowerCase();
    var playerNotes=String(d.notes||"").trim();
    var acknowledgement="Player acknowledged the fixed PKR 500 BR Solo entry fee and was informed that the slot is not locked until Easypaisa payment and receipt are verified.";
-   var managerNotes=[playerNotes,acknowledgement].filter(Boolean).join("\\n\\n");
+   var managerNotes=[playerNotes,acknowledgement].filter(Boolean).join("\n\n");
    var payload={
     reference:reference,tournament:"BR Solo",format:"Solo",
     full_name:playerName,team:"",ign:playerIgn,uid:playerUid,
@@ -208,7 +208,7 @@ if(entryWhatsapp){
   "Please let me know the match timing, Room ID and Password once my payment is verified and my slot is confirmed.",
   "",
   "Thank you."
- ].join("\\n");
+ ].join("\n");
  entryWhatsapp.href="https://wa.me/923137450054?text="+encodeURIComponent(message);
  var emailNotice=$("#registration-email-status");
  if(emailNotice){
