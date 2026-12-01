@@ -201,3 +201,66 @@
   outline:2px solid var(--orange);
   outline-offset:4px;
 }
+
+/* BR Solo fixed-fee registration and payment-verification experience */
+.payment-account{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:17px 18px;background:linear-gradient(110deg,#1d241d,#151c1c);
+ border:1px solid #536344;border-left:3px solid var(--green)
+}
+.payment-account>div{display:grid;gap:3px;min-width:0}
+.payment-account-label{font:700 8px var(--mono);letter-spacing:1.15px;color:#c6d99e}
+.payment-account strong{font:900 27px var(--head);letter-spacing:1px;color:#f3f3e9}
+.payment-account small{font-size:9px;color:#a9b2a3}
+.payment-account .button{white-space:nowrap}
+.payment-warning{padding:15px 17px;background:#281c16;border:1px solid #72503a;border-left:3px solid var(--orange)}
+.payment-warning strong{font:800 9px var(--mono);letter-spacing:1px;color:#ffc27a}
+.payment-warning p{margin:5px 0 0;color:#d4c4b4;font-size:10px;line-height:1.8}
+.fee-confirm-wrap{margin-top:1px}
+.fee-confirm{
+ width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px 16px;
+ color:var(--white);background:#101820;border:1px solid #52606c;cursor:pointer;
+ transition:background .2s,border-color .2s,transform .2s,box-shadow .2s
+}
+.fee-confirm:hover{border-color:var(--orange);transform:translateY(-1px)}
+.fee-confirm-icon{width:27px;height:27px;min-width:27px;display:grid;place-items:center;
+ border:1px solid #76828b;border-radius:50%;color:transparent;font-weight:900;transition:.2s}
+.fee-confirm>span:nth-child(2){display:grid;gap:3px;flex:1}
+.fee-confirm strong{font-size:11px;color:#f2f2ed}
+.fee-confirm small{font-size:9px;line-height:1.65;color:#aeb7bd}
+.fee-confirm-state{font:700 8px var(--mono);letter-spacing:.6px;color:#f2bf75;white-space:nowrap}
+.fee-confirm.is-confirmed{background:#15251b;border-color:#5c936a;box-shadow:0 0 0 2px #8acb8b15}
+.fee-confirm.is-confirmed .fee-confirm-icon{background:var(--green);border-color:var(--green);color:#121a13}
+.fee-confirm.is-confirmed .fee-confirm-state{color:#b7e6b9}
+.field input[readonly]{color:#e7ebdf;border-color:#58634c;background:#111812;cursor:default}
+.payment-account .button.is-copied{background:#286b42;border-color:#45935c;color:white}
+.payment-account .button.copy-failed{border-color:#a74c43;color:#ffb0a4}
+.success-pending{max-width:690px;margin:48px auto}
+.success-pending h1{margin-bottom:16px}
+.success-pending>p strong{color:#ffc27a}
+.success-pending .reference{display:grid;gap:5px;text-align:left}
+.success-pending .reference span{font:700 8px var(--mono);letter-spacing:1px;color:#909ba0}
+.success-pending .reference strong{font:800 11px var(--mono);color:var(--gold);overflow-wrap:anywhere}
+.payment-instructions{margin:22px 0;padding:20px;text-align:left;background:linear-gradient(145deg,#1b241d,#111918);border:1px solid #57684c;border-left:3px solid var(--green)}
+.thank-fee{display:block;font:900 42px/.95 var(--head);color:#d6efad;margin:9px 0 2px}
+.thank-method{font:700 9px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:#b8c5ad}
+.thank-account{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px;background:#080e0c;border:1px solid #3c4b3a}
+.thank-account strong{font:900 23px var(--head);letter-spacing:1px;color:#f5f1e6}
+.thank-account .button{padding:9px 12px;font-size:8px;white-space:nowrap}
+.payment-instructions p{font-size:10px;line-height:1.8;color:#b8c2b4;margin:12px 0 0}
+.whatsapp-entry-button{width:100%;background:#16804a;border-color:#16804a;margin-bottom:13px}
+.whatsapp-entry-button:hover{background:#21a45f;border-color:#21a45f;color:white}
+.whatsapp-support{padding:12px 14px;margin:0 0 15px;background:#12191e;border:1px solid #39444a;color:#9da8ad;font:700 8px var(--mono);letter-spacing:1px;line-height:1.8}
+.whatsapp-support strong{display:block;color:#d7e6d9;font-size:12px;letter-spacing:.7px}
+.whatsapp-support small{display:block;margin-top:5px;color:#9da8ad;font:500 9px var(--body);letter-spacing:0}
+.success-pending>.button.button-ghost{margin-top:5px}
+#registration-email-status{margin:12px 0;color:#9ca9a0;font-size:9px;line-height:1.7}
+@media(max-width:700px){
+ .payment-account{align-items:flex-start;flex-direction:column}
+ .payment-account .button{width:100%}
+ .fee-confirm{align-items:flex-start;flex-wrap:wrap}
+ .fee-confirm-state{margin-left:40px}
+ .thank-account{align-items:flex-start;flex-direction:column}
+ .thank-account .button{width:100%}
+ .success-pending{margin:27px auto}
+}
