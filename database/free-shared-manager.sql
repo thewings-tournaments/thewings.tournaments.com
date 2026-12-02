@@ -46,11 +46,6 @@ grant insert (
 
 -- Public visitors can submit only player/application fields.
 -- They cannot read entries or set status, payment, or slot fields.
-grant insert (
-  reference, tournament, format, full_name, team, ign, uid,
-  whatsapp, email, teammates, notes
-) on public.tournament_entries to anon;
-
 drop policy if exists public_can_submit_incomplete_entry on public.tournament_entries;
 create policy public_can_submit_incomplete_entry
 on public.tournament_entries
