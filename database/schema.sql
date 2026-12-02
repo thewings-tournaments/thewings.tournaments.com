@@ -7,7 +7,7 @@ create table if not exists public.tournament_entries (
  reference text not null unique,
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now(),
- tournament text not null check(tournament in ('BR Solo','BR Duo','BR Squad','Clash Squad')),
+ tournament text not null check(tournament in ('BR Solo - 150','BR Solo - 500','BR Solo - 130','BR Solo - 75','BR Solo','BR Duo','BR Squad','Clash Squad')),
  format text not null check(format in ('Solo','Duo','Squad')),
  full_name text not null,
  team text not null default '',
