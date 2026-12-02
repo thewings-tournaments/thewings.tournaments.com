@@ -31,7 +31,7 @@ if(form){
    var playerName=String(d.fullName||"").trim(),playerIgn=String(d.ign||"").trim(),playerUid=String(d.uid||"").trim();
    var playerWhatsapp=String(d.whatsapp||"").trim(),playerEmail=String(d.email||"").trim().toLowerCase(),playerNotes=String(d.notes||"").trim();
    var managerNotes=["PACKAGE: BR SOLO / ENTRY PKR 150 / WINNING PRIZE PKR 2,000",playerNotes].filter(Boolean).join("\n\n").slice(0,900);
-   var payload={reference:reference,tournament:"BR Solo - 150",format:"Solo",full_name:playerName,team:"",ign:playerIgn,uid:playerUid,whatsapp:playerWhatsapp,email:playerEmail,teammates:"",notes:managerNotes,status:"incomplete"};
+   var payload={reference:reference,tournament:"BR Solo - 150",format:"Solo",full_name:playerName,team:"",ign:playerIgn,uid:playerUid,whatsapp:playerWhatsapp,email:playerEmail,teammates:"",notes:managerNotes};
    var result=await sb.from("tournament_entries").insert(payload);
    if(result.error)throw result.error;
    var mailData=new FormData();
