@@ -1120,3 +1120,38 @@
 
 /* Ensure no caption strip appears above the homepage poster */
 .home-page .home-poster-label{display:none!important}
+
+/* THE WINGS tournament tier and post-submission payment flow */
+.event-row-open{border-color:#8d463b;box-shadow:inset 3px 0 0 var(--red)}
+.event-tier-copy{min-width:0}
+.event-tier-detail{display:flex;flex-wrap:wrap;gap:6px 18px;margin:7px 0 0;color:#aab2b7;font:700 8px var(--mono);letter-spacing:.7px}
+.event-tier-detail span{display:inline-flex;gap:6px;align-items:center}
+.event-tier-detail strong{color:#f3c77d;font-size:10px}
+.form-shell .register-event-summary{display:flex;justify-content:space-between;gap:16px;padding:15px 23px;background:#10151a;border-bottom:1px solid #ffffff18}
+.register-event-summary>div{display:grid;gap:4px}
+.register-event-summary span{font:700 8px var(--mono);letter-spacing:1px;color:#939da4}
+.register-event-summary strong{font:800 13px var(--head);letter-spacing:.5px;color:#f1eee7}
+.register-event-summary .register-open-tag{color:#f08b70}
+.optional-label{font-size:8px;color:#879199;font-weight:600}
+.form-submit .button:disabled{opacity:.65;cursor:wait}
+.form-note{border-left-color:var(--red)}
+.form-error{padding:10px 12px;background:#2a1717;border:1px solid #783c37}
+.form-head span{color:#f1bd74}
+.thank-prize-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff18;color:#b9c7af;font:700 8px var(--mono);letter-spacing:.8px}
+.thank-prize-line strong{color:#f0c77b;font:900 20px var(--head);letter-spacing:.5px}
+.payment-step-copy{margin-top:15px;padding:15px;background:#0d1310;border:1px solid #394937}
+.payment-step-copy>strong{font:800 8px var(--mono);letter-spacing:1px;color:#d6efad}
+.payment-step-copy ol{margin:8px 0 0;padding-left:20px}
+.payment-step-copy li{padding:4px 0;color:#c0c9bc;font-size:9px;line-height:1.75}
+.payment-step-copy li::marker{color:#b6d88a}
+.payment-verification-note{padding-top:11px;border-top:1px solid #ffffff18}
+.payment-ok-button{width:100%;margin:0 0 4px}
+.payment-ok-button:disabled{opacity:1;border-color:#4f805b;color:#b8e1b9;background:#142219}
+.payment-ok-status{min-height:18px;margin:0 0 8px;color:#bad6b7;font-size:9px;line-height:1.6}
+.success-home-link{margin-top:8px}
+.form-body{padding:22px}
+.formats-coming{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:16px;padding:13px 16px;background:#11161b;border:1px solid #313a42}
+.formats-coming strong{font:800 8px var(--mono);letter-spacing:1px;color:#e78a69}
+.formats-coming span{font-size:10px;color:#aeb5ba}
+@media(max-width:700px){.form-shell .register-event-summary{padding:13px 15px;align-items:flex-start;flex-direction:column}.event-tier-detail{gap:6px 12px}}
+@media(max-width:620px){.formats-coming{align-items:flex-start;flex-direction:column;gap:5px}}
