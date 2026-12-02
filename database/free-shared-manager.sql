@@ -14,7 +14,7 @@ alter table public.tournament_entries
 
 alter table public.tournament_entries
   add constraint tournament_entries_status_check
-  check (status in ('incomplete','pending','complete','waitlisted','rejected','confirmed'));
+  check (status in ('incomplete','pending','complete','waitlisted','rejected','confirmed','banned','session_ended'));
 
 alter table public.tournament_entries
   drop constraint if exists tournament_entries_payment_amount_check;
@@ -59,7 +59,8 @@ with check (
 
 -- Only the one designated manager account can read/update records.
 grant select on public.tournament_entries to authenticated;
-grant update (status) on public.tournament_entries to authenticated;
+grant update (status, assigned_slot, payment_amount, payment_method, payment_received_at) on public.tournament_entries to authenticated;
+grant delete on public.tournament_entries to authenticated;
 
 drop policy if exists manager_can_read_entries on public.tournament_entries;
 create policy manager_can_read_entries
@@ -74,12 +75,21 @@ for update to authenticated
 using (lower(coalesce(auth.jwt()->>'email','')) = 'thewings.tournaments@gmail.com')
 with check (lower(coalesce(auth.jwt()->>'email','')) = 'thewings.tournaments@gmail.com');
 
+drop policy if exists manager_can_delete_session_ended_entry on public.tournament_entries;
+create policy manager_can_delete_session_ended_entry
+on public.tournament_entries
+for delete to authenticated
+using (
+  lower(coalesce(auth.jwt()->>'email','')) = 'thewings.tournaments@gmail.com'
+  and status = 'session_ended'
+);
+
 -- Atomically verify a pending entry, take the next free slot for its format,
 -- save the amount received, and mark the entry complete.
 create or replace function public.mark_entry_paid(p_entry_id uuid, p_amount integer)
 returns table(entry_id uuid, slot_number integer, amount_received integer)
 language plpgsql
-security definer
+security invoker
 set search_path = public, auth
 as $$
 declare
