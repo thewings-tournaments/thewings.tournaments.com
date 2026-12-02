@@ -34,6 +34,16 @@ create index if not exists tournament_entries_payment_status_idx
 alter table public.tournament_entries enable row level security;
 revoke all on public.tournament_entries from anon, authenticated;
 
+-- A browser submission must never set status, slot, or payment fields.
+revoke insert on public.tournament_entries from anon, authenticated;
+revoke insert (id, reference, created_at, updated_at, tournament, format, full_name, team,
+  ign, uid, whatsapp, email, teammates, notes, status, assigned_slot,
+  payment_amount, payment_method, payment_received_at) on public.tournament_entries from anon, authenticated;
+grant insert (
+  reference, tournament, format, full_name, team, ign, uid,
+  whatsapp, email, teammates, notes
+) on public.tournament_entries to anon;
+
 -- Public visitors can submit only player/application fields.
 -- They cannot read entries or set status, payment, or slot fields.
 grant insert (
