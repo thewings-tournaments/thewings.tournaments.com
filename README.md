@@ -1,6 +1,6 @@
 # THE WINGS TOURNAMENTS
 
-A competitive Free Fire tournament platform with player registration, shared entry management and manual Easypaisa payment confirmation.
+A competitive Free Fire tournament platform with shared player registration, post-submission Easypaisa instructions and manager-verified slot booking. The current open BR Solo tier is PKR 150 entry with a PKR 2,000 winning prize.
 
 ## Public pages
 - Home — tournament introduction and formats.
