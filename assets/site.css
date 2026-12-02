@@ -1155,3 +1155,16 @@
 .formats-coming span{font-size:10px;color:#aeb5ba}
 @media(max-width:700px){.form-shell .register-event-summary{padding:13px 15px;align-items:flex-start;flex-direction:column}.event-tier-detail{gap:6px 12px}}
 @media(max-width:620px){.formats-coming{align-items:flex-start;flex-direction:column;gap:5px}}
+
+/* Compact multilingual payment steps shown after a successful registration */
+.payment-languages{margin-top:14px;background:#0d1310;border:1px solid #394937}
+.payment-language{padding:10px 13px;border-bottom:1px solid #29372c}
+.payment-language:last-child{border-bottom:0}
+.payment-language h3{margin:0 0 5px;color:#d6efad;font:800 8px var(--mono);letter-spacing:1px}
+.payment-language ol{display:grid;gap:2px;margin:0;padding-left:18px}
+.payment-language li{padding:1px 0;color:#c0c9bc;font-size:9px;line-height:1.65}
+.payment-language li::marker{color:#b6d88a}
+.payment-language-urdu{text-align:right}
+.payment-language-urdu ol{padding-left:0;padding-right:19px}
+.payment-language-urdu li{font-family:var(--body);font-size:10px;line-height:1.7}
+.payment-language-urdu h3{font-family:var(--body);font-size:10px;letter-spacing:0}
