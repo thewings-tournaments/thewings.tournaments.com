@@ -166,10 +166,10 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
   <p id="paymentPlayer">Confirm the player's details and the Easypaisa payment before completing the entry.</p>
   <div id="paymentEntryDetails" class="detail-grid"></div>
   <label class="modal-label" for="paymentAmount">AMOUNT RECEIVED (PKR)</label>
-  <input class="amount-input" id="paymentAmount" type="number" min="1" max="100000000" step="1" value="500" inputmode="numeric">
+  <input class="amount-input" id="paymentAmount" type="number" min="1" max="100000000" step="1" value="150" inputmode="numeric">
   <div class="modal-error" id="paymentError" role="alert"></div>
   <div class="modal-actions"><button class="btn ghost" id="cancelPayment" type="button">Cancel</button><button class="btn success" id="confirmPayment" type="button">✓ Paid &amp; Complete</button></div>
-  <div class="modal-footnote">Default amount is Rs. 500. Change it to the exact amount received. Slot assignment and completion happen together after confirmation.</div>
+  <div class="modal-footnote">The default amount matches the selected entry tier. Verify the exact receipt amount before confirming; slot booking happens only after successful verification.</div>
  </div>
 </div>
 
@@ -413,7 +413,9 @@ async function changeStatus(entry,status){
 function openPayment(entry){
  if(!entry||entry.status!=="pending")return;
  activePayment=entry;
- $("paymentAmount").value="500";$("paymentError").textContent="";
+ var feeMatch=String(entry.tournament||"").match(/(150|500|130|75)$/);
+ var requiredFee=feeMatch?Number(feeMatch[1]):500;
+ $("paymentAmount").value=String(requiredFee);$("paymentError").textContent="";
  $("paymentPlayer").textContent="Verify the Easypaisa payment for "+entry.full_name+" ("+entry.reference+"). The full original form details are shown below.";
  renderEntryDetails($("paymentEntryDetails"),entry);
  $("paymentModal").classList.remove("hidden");$("paymentAmount").focus();
