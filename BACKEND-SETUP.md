@@ -16,13 +16,13 @@ Supabase Free currently includes a 500 MB database and can pause projects after 
 
 Open the Supabase project → SQL Editor.
 
-Run these two files in this exact order:
+For a fresh project, run these two files in this exact order:
 1. `database/schema.sql`
 2. `database/free-shared-manager.sql`
 
-The second script updates the existing entries table, makes new public registrations default to `incomplete`, restricts public visitors to inserting application details only, allows the authorised manager account to read/review entries, and creates the atomic payment/slot-booking function.
+For a project that already used the older single-tier setup, run `database/2026-12-02-pricing-and-entry-flow.sql` once to upgrade the tournament keys, fee validation and public entry policy.
 
-Do not skip the second file. It contains the Row Level Security (RLS) policies and manager-only payment function.
+The second script adds payment tracking, makes new public registrations default to `incomplete`, restricts public visitors to the open BR Solo application, allows the authorised manager to review entries, and creates the manager-only payment/slot-booking function. The upgrade script updates existing projects to the current BR Solo price tiers and exact amount checks.
 
 ## 3. Create the private manager account
 
@@ -56,24 +56,24 @@ Commit the configuration file to the GitHub repository. GitHub Pages will publis
 
 ## 5. How the tournament workflow works
 
-1. A player submits the registration form. A row is saved in the shared database with status `incomplete`.
-2. The manager panel receives the new row automatically while open (Supabase Realtime) and also has a Refresh control.
-3. After checking the application, Ahmed Raza chooses **Review → Pending**.
-4. The player sends the Easypaisa payment screenshot to the manager on WhatsApp.
-5. The manager checks the screenshot manually, opens **Mark Paid**, and enters the exact PKR amount received.
-6. **Paid · Book Slot** calls the database function. It stores the amount, records Easypaisa and payment time, assigns the next available slot for that tournament format, and changes the entry to `complete`.
-7. The panel shows a green **SLOT BOOKED** confirmation and the completed entry.
+1. The player submits the BR Solo form with name, IGN, UID, WhatsApp and optional email/notes. There are no payment fields or payment confirmation in the form.
+2. The database saves the application as `incomplete`; the confirmation page then displays PKR 150, the PKR 2,000 prize and Easypaisa transfer details.
+3. The player transfers PKR 150, copies the transaction receipt screenshot and sends it through the confirmation page's official WhatsApp button.
+4. Ahmed Raza reviews the entry in the manager panel and chooses **Review → Pending**.
+5. The manager checks the screenshot and uses **Paid · Book Slot**. The suggested amount matches the selected tier, and the database function rejects any amount that does not match that tier.
+6. After exact payment verification, the function records Easypaisa, assigns the next slot for that entry tier and marks the entry `complete`.
+7. The manager panel displays the booked slot. Form submission alone never locks a slot.
 
 Easypaisa is manually verified. The website does not connect to Easypaisa or automatically read WhatsApp screenshots.
 
 ## 6. Test before accepting real payments
 
-1. Open the public site on one device and submit a test registration.
-2. Open About → Founder & Owner card, click 14 times within the four-second reset window, select Ahmed Raza, and enter the manager code.
-3. Confirm the test row appears as `incomplete`.
-4. Click **Review → Pending** and confirm its status changes.
-5. Use a test record to verify the amount and slot-booking flow. Do not mark an actual payment as received unless it has been checked.
-6. Delete test records or label them clearly before opening registration.
+1. Submit a test BR Solo PKR 150 registration. Confirm the form contains no payment details and the saved entry appears as `incomplete`.
+2. Confirm the thank-you page displays PKR 150, the PKR 2,000 prize, the Easypaisa card, copy button, WhatsApp screenshot button and OK acknowledgement.
+3. Open About → Founder & Owner card, click 14 times within the four-second reset window, select Ahmed Raza, and enter the manager code.
+4. Confirm the new entry appears, move it to Pending, and test the payment function using a test row and the exact PKR 150 amount.
+5. Confirm an incorrect amount is rejected and the slot is assigned only after exact payment verification. Do not mark a real payment as received unless the screenshot has been checked.
+6. Remove or clearly label test entries before accepting real registrations.
 
 ## 7. Data and security notes
 
