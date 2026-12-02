@@ -8,6 +8,12 @@ alter table public.tournament_entries
   alter column status set default 'incomplete';
 
 alter table public.tournament_entries
+  drop constraint if exists tournament_entries_status_check;
+alter table public.tournament_entries
+  add constraint tournament_entries_status_check
+  check (status in ('incomplete','pending','complete','waitlisted','rejected','confirmed','banned','session_ended'));
+
+alter table public.tournament_entries
   drop constraint if exists tournament_entries_tournament_check;
 alter table public.tournament_entries
   add constraint tournament_entries_tournament_check
@@ -39,10 +45,22 @@ with check (
   and payment_received_at is null
 );
 
+grant update (status, assigned_slot, payment_amount, payment_method, payment_received_at) on public.tournament_entries to authenticated;
+grant delete on public.tournament_entries to authenticated;
+
+drop policy if exists manager_can_delete_session_ended_entry on public.tournament_entries;
+create policy manager_can_delete_session_ended_entry
+on public.tournament_entries
+for delete to authenticated
+using (
+  lower(coalesce(auth.jwt()->>'email','')) = 'thewings.tournaments@gmail.com'
+  and status = 'session_ended'
+);
+
 create or replace function public.mark_entry_paid(p_entry_id uuid, p_amount integer)
 returns table(entry_id uuid, slot_number integer, amount_received integer)
 language plpgsql
-security definer
+security invoker
 set search_path = public, auth
 as $$
 declare
