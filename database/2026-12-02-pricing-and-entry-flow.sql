@@ -4,6 +4,16 @@
 
 begin;
 
+-- Keep public inserts limited to player-provided application fields.
+revoke insert on public.tournament_entries from anon, authenticated;
+revoke insert (id, reference, created_at, updated_at, tournament, format, full_name, team,
+  ign, uid, whatsapp, email, teammates, notes, status, assigned_slot,
+  payment_amount, payment_method, payment_received_at) on public.tournament_entries from anon, authenticated;
+grant insert (
+  reference, tournament, format, full_name, team, ign, uid,
+  whatsapp, email, teammates, notes
+) on public.tournament_entries to anon;
+
 alter table public.tournament_entries
   alter column status set default 'incomplete';
 
