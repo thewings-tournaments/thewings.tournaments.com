@@ -184,7 +184,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 
 <div class="modal hidden" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
  <div class="modal-card">
-  <div class="eyebrow">SESSION FINISHED / PERMANENT CLEANUP</div><h2 id="deleteTitle">Delete this entry?</h2>
+  <div class="eyebrow">MANAGER ACTION / PERMANENT CLEANUP</div><h2 id="deleteTitle">Delete this entry?</h2>
   <p id="deleteText">This permanently removes the finished session entry, including its registration and payment history. This action cannot be undone.</p>
   <div class="modal-error" id="deleteError" role="alert"></div>
   <div class="modal-actions"><button class="btn ghost" id="cancelDelete" type="button">Cancel</button><button class="btn danger" id="confirmDelete" type="button">Delete This Entry</button></div>
@@ -320,6 +320,7 @@ function createCard(e,index){
   var convert=makeNode("button","btn review","Convert to Book a Slot");convert.type="button";convert.addEventListener("click",function(){moveToPending(e,convert);});actions.appendChild(convert);
  }else if(e.status==="pending"){
   var complete=makeNode("button","btn success","Complete Slot");complete.type="button";complete.addEventListener("click",function(){openPayment(e);});actions.appendChild(complete);
+  var deletePending=makeNode("button","btn danger","Delete Pending Entry");deletePending.type="button";deletePending.addEventListener("click",function(){openDelete(e);});actions.appendChild(deletePending);
  }else if(entryIsComplete(e)){
   var ban=makeNode("button","btn danger","Ban Entry");ban.type="button";ban.addEventListener("click",function(){openBan(e);});actions.appendChild(ban);
   var endSession=makeNode("button","btn review","Session Ended");endSession.type="button";endSession.addEventListener("click",function(){markSessionEnded(e,endSession);});actions.appendChild(endSession);
@@ -487,32 +488,54 @@ async function markSessionEnded(entry,button){
  }
 }
 function openDelete(entry){
- if(!entry||entry.status!=="session_ended")return;
+ var isPending=!!entry&&entry.status==="pending";
+ var isUnpaidPending=isPending&&entry.assigned_slot==null&&entry.payment_amount==null&&entry.payment_method==null&&entry.payment_received_at==null;
+ var isFinished=!!entry&&entry.status==="session_ended";
+ if(!isUnpaidPending&&!isFinished)return;
  activeDelete=entry;
  $("deleteError").textContent="";
- $("deleteText").textContent="Permanently delete "+entry.full_name+" ("+entry.reference+")? This removes the finished registration and its payment history from the database. This cannot be undone.";
+ $("deleteTitle").textContent=isPending?"Delete pending entry?":"Delete this entry?";
+ $("confirmDelete").textContent=isPending?"Delete Pending Entry":"Delete This Entry";
+ $("deleteText").textContent=isPending
+  ?"Permanently delete "+entry.full_name+" ("+entry.reference+")? This entry is still awaiting payment, has no recorded payment and has no assigned slot. This cannot be undone."
+  :"Permanently delete "+entry.full_name+" ("+entry.reference+")? This removes the finished registration and its payment history from the database. This cannot be undone.";
  $("deleteModal").classList.remove("hidden");
 }
 function closeDelete(){$("deleteModal").classList.add("hidden");activeDelete=null;}
 async function confirmDelete(){
  if(!activeDelete)return;
- var button=$("confirmDelete");button.disabled=true;button.textContent="Deleting…";$("deleteError").textContent="";
+ var entry=activeDelete;
+ var isPending=entry.status==="pending";
+ var button=$("confirmDelete");
+ var buttonLabel=isPending?"Delete Pending Entry":"Delete This Entry";
+ button.disabled=true;button.textContent="Deleting…";$("deleteError").textContent="";
  try{
-  var result=await sb.from("tournament_entries")
+  var request=sb.from("tournament_entries")
    .delete()
-   .eq("id",activeDelete.id)
-   .eq("status","session_ended")
-   .select("id")
-   .maybeSingle();
+   .eq("id",entry.id)
+   .eq("status",entry.status);
+  if(isPending){
+   request=request
+    .is("assigned_slot",null)
+    .is("payment_amount",null)
+    .is("payment_method",null)
+    .is("payment_received_at",null);
+  }
+  var result=await request.select("id").maybeSingle();
   if(result.error)throw result.error;
-  if(!result.data)throw new Error("Entry was not deleted. Only Session Ended entries can be removed.");
-  var reference=activeDelete.reference;closeDelete();activeView="session_ended";
-  setMessage(reference+" permanently deleted after the session ended.");
+  if(!result.data)throw new Error(isPending
+   ?"Entry was not deleted. Only unpaid Pending entries with no assigned slot can be removed."
+   :"Entry was not deleted. Only Session Ended entries can be removed.");
+  var reference=entry.reference;
+  closeDelete();activeView=entry.status;
+  setMessage(isPending
+   ?reference+" unpaid Pending entry permanently deleted."
+   :reference+" permanently deleted after the session ended.");
   await loadEntries();
  }catch(error){
   $("deleteError").textContent=error.message||"Could not delete this entry.";
  }finally{
-  button.disabled=false;button.textContent="Delete This Entry";
+  button.disabled=false;button.textContent=buttonLabel;
  }
 }
 async function start(){
