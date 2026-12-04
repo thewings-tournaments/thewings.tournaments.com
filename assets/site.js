@@ -23,7 +23,19 @@ if(form){
   if(!/^[0-9]{6,15}$/.test(String(d.uid||"").trim()))return fail("Enter a valid Free Fire UID with 6 to 15 digits.");
   if(digits.length<8||digits.length>16)return fail("Enter a valid WhatsApp number with country code.");
   if(String(d.email||"").trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email).trim()))return fail("Please enter a valid email address or leave it blank.");
-  var sb=window.twGetSupabase?window.twGetSupabase():null;
+  // Public tournament entries must always use the anon role.
+  // The shared site client persists the manager's login session; reusing it here
+  // can turn a public registration into an authenticated insert and trigger RLS 42501.
+  var sb=null;
+  try{
+   if(window.supabase&&typeof window.supabase.createClient==="function"&&window.TW_SUPABASE_URL&&window.TW_SUPABASE_ANON_KEY){
+    sb=window.supabase.createClient(String(window.TW_SUPABASE_URL),String(window.TW_SUPABASE_ANON_KEY),{
+     auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
+    });
+   }
+  }catch(clientError){
+   console.error("Public registration client could not start:",clientError);
+  }
   if(!sb)return fail("Registration is temporarily unavailable. Please try again later.");
   submit.disabled=true;submit.textContent="Submitting your entry…";
   try{
